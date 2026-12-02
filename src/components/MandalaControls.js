@@ -3,12 +3,12 @@
 import { randomSeed } from '@/lib/seedrandom';
 import {
   PATTERNS, RING_STYLES, TEMPLE_STYLES, GLYPH_SETS, GLYPH_FIGURES, FIGURE_LABELS,
-  figureFor, normalizeGlyphSet, isDreamtGlyphSet,
+  figureFor, normalizeGlyphSet, isDreamtGlyphSet, dreamHeights,
 } from '@/lib/mandala';
 import { ESCHER_DESIGNS, ESCHER_CATEGORIES, escherDesignsIn, escherTones } from '@/lib/escher';
 import { EXPERIMENTAL_DESIGNS, EXPERIMENTAL_CATEGORIES, experimentalDesignsIn, normalizeExperimental } from '@/lib/experimental';
-import SealControls, { SEAL_MODE_LABELS, sealLayoutLabel } from './SealControls';
-import { SEAL_MODES, SEAL_LAYOUTS, sealLayoutFor } from '@/lib/mandala';
+import SealControls, { sealLayoutLabel } from './SealControls';
+import { SEAL_LAYOUTS, sealLayoutFor } from '@/lib/mandala';
 
 export default function MandalaControls({ params, onChange, lastCommit, variant = 'mandala' }) {
   const update = (patch) => onChange({ ...params, ...patch });
@@ -23,8 +23,10 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
   // The Eye of Horus / Ra has a 2x2 pupil at its own height (James, 2026-11-13).
   const hasPupil = isGlyphs && normalizeGlyphSet(params.glyphSet) === 'hieroglyphs'
     && ['horus', 'ra'].includes(figureFor('hieroglyphs', params.figure));
-  // The mathcastles glyphs are drawn exactly as dreamt: no heights to set, no grain (2026-11-18).
+  // The mathcastles glyphs are drawn as dreamt (2026-11-18), no grain; since 2026-12-02 their background and
+  // drawing heights can be set (James: "toggle the background and drawing heights for these glyphs").
   const isDreamt = isGlyphs && isDreamtGlyphSet(params.glyphSet);
+  const dreamOwn = isDreamt ? dreamHeights(figureFor('mathcastles', params.figure)) : null;
   const escher = ESCHER_DESIGNS[params.escherDesign] ? params.escherDesign : Object.keys(ESCHER_DESIGNS)[0];
   const tones = escherTones(escher, params.escherTones);
 
@@ -85,6 +87,18 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
             <Slider label="ground height" isHeight value={params.glyphGround} min={0} max={9} onChange={(glyphGround) => update({ glyphGround })} />
             {hasPupil && (
               <Slider label="pupil height" isHeight value={params.glyphPupil} min={0} max={9} onChange={(glyphPupil) => update({ glyphPupil })} />
+            )}
+          </>
+        )}
+
+        {isDreamt && (
+          <>
+            <Slider label="background height" isHeight value={params.dreamBack ?? dreamOwn.back} min={0} max={9} onChange={(dreamBack) => update({ dreamBack })} />
+            <Slider label="drawing height" isHeight value={params.dreamDraw ?? dreamOwn.top} min={0} max={9} onChange={(dreamDraw) => update({ dreamDraw })} />
+            {(params.dreamBack != null || params.dreamDraw != null) && (
+              <button type="button" className="text-xs opacity-60 hover:opacity-100 self-start" onClick={() => update({ dreamBack: null, dreamDraw: null })}>
+                [as dreamt]
+              </button>
             )}
           </>
         )}
@@ -236,8 +250,8 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
 //              mirror / half-turn / none (in the digits, a sealed message needs four-fold or less)
 // Picking a higher level resets the levels under it to their first choice.
 // The seal is not one of the heightmap patterns since 2026-11-19 (James: "separate the seal
-// function out from the normal heightmaps"): the seal maker (/seal/make) shows only its mode and
-// layout, and the heightmap designer's pattern menu leaves the seal out.
+// function out from the normal heightmaps"): the seal maker (/seal/make) shows only its layout (its
+// mode is the maker's step 1 since 2026-12-02), and the heightmap designer's pattern menu leaves the seal out.
 function PatternMenu({ params, update, escher, variant }) {
   const opts = (values, label = (v) => v) => values.map((v) => ({ value: String(v), label: label(v) }));
   const levels = variant === 'seal' ? [] : [{
@@ -274,13 +288,14 @@ function PatternMenu({ params, update, escher, variant }) {
       label: 'glyph set',
       value: set,
       options: opts(GLYPH_SETS),
-      onChange: (glyphSet) => update({ glyphSet, figure: figureFor(glyphSet, null) }),
+      onChange: (glyphSet) => update({ glyphSet, figure: figureFor(glyphSet, null), dreamBack: null, dreamDraw: null }),
     });
     levels.push({
       label: set === 'nazca' ? 'figure' : set === 'mathcastles' ? 'dream' : 'glyph',
       value: figureFor(set, params.figure),
       options: opts(GLYPH_FIGURES[set], (f) => FIGURE_LABELS[f] ?? f),
-      onChange: (figure) => update({ figure }),
+      // each mathcastles dream has its own heights, so a new one starts as dreamt
+      onChange: (figure) => update({ figure, dreamBack: null, dreamDraw: null }),
     });
   } else if (params.algorithm === 'escher') {
     const category = ESCHER_DESIGNS[escher].category;
@@ -312,13 +327,8 @@ function PatternMenu({ params, update, escher, variant }) {
       onChange: (experimentalDesign) => update({ experimentalDesign }),
     });
   } else if (params.algorithm === 'seal') {
-    // Another mode or layout means another seal: back to the example until sealed again.
-    levels.push({
-      label: 'mode',
-      value: params.sealMode,
-      options: opts(SEAL_MODES, (m) => SEAL_MODE_LABELS[m]),
-      onChange: (sealMode) => update({ sealMode, sealLayout: sealLayoutFor(sealMode, params.sealLayout), sealHeightmap: null }),
-    });
+    // Another layout means another seal: back to the example until sealed again. What to seal (the mode) is step 1
+    // of the seal maker since 2026-12-02 (SealKindChoice, above the parcel), so the panel no longer repeats it.
     levels.push({
       label: 'layout',
       value: sealLayoutFor(params.sealMode, params.sealLayout),

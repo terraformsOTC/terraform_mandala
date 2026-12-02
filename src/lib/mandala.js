@@ -69,6 +69,8 @@ export const DEFAULTS = {
   sealPetal: null,        // the flower's petal height (its top); null = as drawn (James, 2026-11-19)
   sealBud: null,          // the flower's bud (centre) height; null = as drawn
   sealCorona: null,       // the flower's corona (the ring between bud and petals) height; null = as drawn
+  dreamBack: null,   // mathcastles glyphs: the background's height; null = as dreamt (James, 2026-12-02)
+  dreamDraw: null,   // mathcastles glyphs: the drawing's top height (the rest follow it); null = as dreamt
   grain: 0,          // 0 off, 1 on
   spokeCount: 3,
   twist: 2,
@@ -87,7 +89,9 @@ export const HIEROGLYPHS = ['horus', 'ra', 'ankh', 'moon', 'frog'];
 export const NAZCA_FIGURES = ['hummingbird', 'monkey', 'spider', 'condor'];
 export const MATHCASTLES_FIGURES = ['p1955', 'p7341', 'p6454'];
 export const GLYPH_FIGURES = { hieroglyphs: HIEROGLYPHS, nazca: NAZCA_FIGURES, mathcastles: MATHCASTLES_FIGURES };
-export const FIGURE_LABELS = { horus: 'eye of horus', ra: 'eye of ra', ankh: 'ankh', moon: 'moon god', frog: 'frog', p1955: '#1955', p7341: '#7341', p6454: '#6454' };
+// The mathcastles dreams are named for what they show (James, 2026-12-02); they were #1955 / #7341 / #6454, the
+// parcels they were dreamt on, which the footer credit still names.
+export const FIGURE_LABELS = { horus: 'eye of horus', ra: 'eye of ra', ankh: 'ankh', moon: 'moon god', frog: 'frog', p1955: 'Mathcastles logo', p7341: 'HyperCastle', p6454: 'Flower' };
 // A set drawn exactly as dreamt: its heights can't be set and grain doesn't apply.
 export const isDreamtGlyphSet = (set) => normalizeGlyphSet(set) === 'mathcastles';
 export const PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'escher', 'experimental', 'seal'];
@@ -145,7 +149,7 @@ export function generateMandala(opts = {}) {
 
   let grid;
   if (isGlyph && glyphSet === 'mathcastles') {
-    const hm = MATHCASTLES_DREAMS[figure].rows.join('');
+    const hm = dreamtHeightmap(figure, opts.dreamBack, opts.dreamDraw);
     grid = Array.from({ length: SIDE }, (_, r) => hm.slice(r * SIDE, (r + 1) * SIDE).split(''));
   } else if (isGlyph) {
     const dream = glyphSet === 'nazca' ? NAZCA_DREAMS[figure] : HIEROGLYPH_DREAMS[figure] ?? HORUS_DREAM;
@@ -1251,7 +1255,11 @@ const NAZCA_DREAMS = {
 // extruded up and right three steps like the third drawing's relief (side faces 4..2,
 // rimmed in 6). Earlier drawings: ankh.py, ankh2.py (relief in perspective), ankh3.py
 // (outline only against the ground).
+// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
+// connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const ANKH_DREAM = [
+    '00000000000000000000000000000000',
     '00000000063333333333333360000000',
     '00000006999999999999994336600000',
     '00000699986999999968899943366000',
@@ -1267,16 +1275,14 @@ const ANKH_DREAM = [
     '00000009936964336993696460000000',
     '00000000993996439936964600000000',
     '00000000099399699369666000000000',
-    '00066666629966993996600066666660',
-    '09999664333696699943366669994336',
-    '09966999999999999999999996696436',
-    '09936699999999999999999966396660',
-    '09999966600009994336066699996000',
+    '00066666629966993996600066666600',
+    '00999664333696699943366669994360',
+    '00966999999999999999999996696460',
+    '00936699999999999999999966396600',
+    '00999966600009994336066699996000',
     '00000000000009999436000000000000',
-    '00000000000009699436000000000000',
     '00000000000069599436000000000000',
     '00000000000099569433600000000000',
-    '00000000000099449643600000000000',
     '00000000000099449943600000000000',
     '00000000000096339943600000000000',
     '00000000000693339943600000000000',
@@ -1284,6 +1290,7 @@ const ANKH_DREAM = [
     '00000000000992222964360000000000',
     '00000000000992222994660000000000',
     '00000000000999999996000000000000',
+    '00000000000000000000000000000000',
 ].join('');
 
 // The moon god, Gardiner C22 𓁳 (U+13073): a seated falcon-headed god wearing the moon, a
@@ -1297,7 +1304,11 @@ const ANKH_DREAM = [
 // The one exception: the disk on its head is raised (James, 2026-11-13), shaded from its
 // rim (2) to its middle like the Nazca fills, and symmetric about column 17.5 (the traced
 // interior was lopsided; ~/ops/mandala-nazca/round9/moon_disk.py).
+// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
+// connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const MOON_DREAM = [
+    '00000000000000000000000000000000',
     '00000000000000069999600000000000',
     '00000000000000992222990000000000',
     '00000000069006923333299009600000',
@@ -1316,7 +1327,6 @@ const MOON_DREAM = [
     '00000000000000096099669960690000',
     '00000000000000690960000096690000',
     '00000000000000999900000069690000',
-    '00000000000000969900000009690000',
     '00000699960000999000000009990000',
     '00006900099000009000000009000000',
     '00006900009900069000000009000000',
@@ -1325,11 +1335,11 @@ const MOON_DREAM = [
     '00000990000000996000000009000000',
     '00000090000000090000000009000000',
     '00000099000000000000000009000000',
-    '00000069000000000000000009000000',
     '00000009600000000000000009000000',
     '00009999000000000000000009990000',
-    '00996000000000000000000000069900',
-    '00999999999999999999999999999900',
+    '00096000000000000000000000069000',
+    '00099999999999999999999999999000',
+    '00000000000000000000000000000000',
 ].join('');
 
 // The frog, Gardiner I7 𓆏 (U+1318F), Heqet's sign (James, 2026-11-12: "add a drawing for
@@ -1339,36 +1349,39 @@ const MOON_DREAM = [
 // size, so lower ink thresholds keep them whole. A line drawing like Horus and the moon
 // god (James, 2026-11-12, after a version with ramps inside): enclosed spaces are ground,
 // the eye one line cell placed by hand. frog.py `frog-lines`.
+// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
+// connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const FROG_DREAM = [
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
-    '09999999990000000000000000000000',
-    '99000066099000000000000000000000',
-    '99000000009990000000000000000000',
-    '99999900000099990000000000000000',
-    '09999990000000099990000000000000',
-    '06999990000000000069960000000000',
-    '00990099000000000000099000000000',
-    '00099000000000000000009900000000',
-    '00009000000000000000000696000000',
-    '00006900000000000000000009600000',
-    '00000900000000000000000000960000',
-    '00000990000000000000000090096000',
-    '00000090000000000000000069009000',
-    '00000099090000000000000000966900',
-    '00000009996090000000000000096900',
-    '00000000999090000000000000009690',
-    '00000000099090000000999990009990',
-    '00000000069090000009900099900996',
-    '00000000096690000009906990996999',
-    '00009000090969906096990099909999',
-    '06999996999900999999699900999099',
-    '09999699909000999996999999909999',
-    '99999999990000699999999999906990',
-    '00009900000000000696000009999000',
+    '00999999990000000000000000000000',
+    '09900066099990000000000000000000',
+    '09999900000099990000000000000000',
+    '00999990000000099900000000000000',
+    '00699990000000000699600000000000',
+    '00090099000000000000990000000000',
+    '00099000000000000000099000000000',
+    '00009000000000000000006960000000',
+    '00006900000000000000000099600000',
+    '00000990000000000000000900960000',
+    '00000090000000000000000690090000',
+    '00000099090000000000000009669000',
+    '00000009996090000000000000969000',
+    '00000000999090000000000000096900',
+    '00000000099090000009999900099900',
+    '00000000069090000099000999009960',
+    '00000000096690000099069909969990',
+    '00009000090969960969900999099990',
+    '00699996999900999996999009990990',
+    '00999699909000999969999999099990',
+    '09999999990000699999999999069900',
+    '00009900000000006960000099990000',
+    '00000000000000000000000000000000',
+    '00000000000000000000000000000000',
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
     '00000000000000000000000000000000',
@@ -1380,6 +1393,36 @@ const HIEROGLYPH_DREAMS = { horus: HORUS_DREAM, ra: HORUS_DREAM, ankh: ANKH_DREA
 // their commitDreamToCanvas calldata (read from chain; ~/ops/reference-dreams/dreams.json) and
 // drawn exactly as dreamt, plain heights rather than glyph codes, so 9 is empty as on-chain.
 // The footer credits each dreamer and links the dream (page.js).
+// A mathcastles dream's own heights (James, 2026-12-02: "toggle the background and drawing heights for these
+// glyphs"): its background is its commonest height (9, empty, for the logo and HyperCastle; 8 for the Flower), its
+// drawing every other cell, and the drawing's top its highest height.
+export function dreamHeights(figure) {
+  const hm = MATHCASTLES_DREAMS[figure].rows.join('');
+  const n = Array(10).fill(0);
+  for (const c of hm) n[c]++;
+  const back = n.indexOf(Math.max(...n));
+  let top = -1;
+  for (const c of hm) if (Number(c) !== back) top = Math.max(top, Number(c));
+  return { back, top };
+}
+
+// The dream at the heights asked for: the background set to `back`; the drawing moved as a whole so its top is
+// `draw` (its tones keep their steps, clamped to 0-9, so 0 lays it flat), as the seal flower's sliders do. null = as
+// dreamt. A drawing cell that lands on the background's height merges into it, as a glyph's line can.
+export function dreamtHeightmap(figure, back = null, draw = null) {
+  const hm = MATHCASTLES_DREAMS[figure].rows.join('');
+  const own = dreamHeights(figure);
+  const b = back == null ? own.back : clampInt(back, 0, 9);
+  const shift = draw == null ? 0 : clampInt(draw, 0, 9) - own.top;
+  if (b === own.back && shift === 0) return hm;
+  let out = '';
+  for (const c of hm) {
+    const h = Number(c);
+    out += h === own.back ? b : Math.min(9, Math.max(0, h + shift));
+  }
+  return out;
+}
+
 export const MATHCASTLES_DREAMS = {
   p1955: {
     token: 1955,

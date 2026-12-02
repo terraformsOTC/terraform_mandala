@@ -33,6 +33,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/', has: [{ type: 'query', key: 'algo', value: 'seal' }], destination: '/seal/make', permanent: false },
+      // The antenna steps moved into /info with the mandala and seal explanations (2026-12-02).
+      { source: '/antenna', destination: '/info#antenna', permanent: true },
     ];
   },
   async headers() {

@@ -19,18 +19,20 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
           <a className="md:my-0 no-underline" href="/">[terraform mandala]</a>
         </div>
         <div className="flex items-center gap-4">
-          {/* Shown on phones too: the decoder works there (the designer does not). */}
+          {/* Shown on phones too: the decoder works there (the designer does not). /seal is the choice of
+              decode or make (2026-12-02). */}
           <a
             href="/seal"
             className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline inline whitespace-nowrap"
           >
             [seal]
           </a>
+          {/* How it works: the mandala, seals and the antenna on one page (2026-12-02; was [antenna info]). */}
           <a
-            href="/antenna"
-            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden md:inline whitespace-nowrap"
+            href="/info"
+            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline inline whitespace-nowrap"
           >
-            [antenna info]
+            [info]
           </a>
           <a
             href="https://terraformestimator.xyz"

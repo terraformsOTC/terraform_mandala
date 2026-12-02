@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// The public seal decoder (James, 2026-11-17: "publish a decoder, where someone could feed
+// The public seal decoder, /seal/decode (at /seal until 2026-12-02) (James, 2026-11-17: "publish a decoder, where someone could feed
 // the heightmap in to get the original message or secret"). Needs no wallet. Secrets, texts,
 // salts and files given here stay in this tab: decoding and checking run in the browser, and
 // a reveal link carries its secret in the URL fragment (#…), which browsers never send.
@@ -94,8 +94,8 @@ export default function SealDecoder() {
     return null;
   }
 
-  // A reveal link: /seal#tx=…&secret=… | &salt=…&text=… | &text=… | &item=… — the fragment
-  // never leaves the browser. Decode, fill the fields and check at once.
+  // A reveal link: /seal/decode#tx=…&secret=… | &salt=…&text=… | &text=… | &item=… (old /seal#… links are
+  // forwarded here by SealLinkForward) — the fragment never leaves the browser. Decode, fill the fields and check at once.
   useEffect(() => {
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const target = h.get('tx') || h.get('parcel');
@@ -127,15 +127,11 @@ export default function SealDecoder() {
 
   return (
     <div className="flex flex-col gap-4 text-sm">
-      <h1 className="text-lg opacity-90">[seal decoder]</h1>
+      <h1 className="text-2xl">decode a seal</h1>
       <p className="opacity-75 leading-relaxed">
-        A <strong>seal</strong> is a message stored in a parcel&apos;s heightmap, the 1,024 digits its owner commits
-        on-chain. It hides in the grain of a drawing, or fills the digits as patterned noise. It can be an{' '}
-        <strong>inscription</strong> anyone can read, a <strong>sealed message</strong> that only its secret opens, a{' '}
-        <strong>commitment</strong> to a text or file, or a <strong>list</strong> revealed one line at a time. The commit
-        transaction dates it.
+        Paste a parcel number, a commit transaction or a drawing&apos;s digits. Secrets, texts and files you give here
+        to open or check a seal stay in this tab.
       </p>
-      <a href="/seal/make" className="btn-primary btn-sm text-xs no-underline self-start">[make a seal]</a>
 
       <label className="flex flex-col gap-1">
         <span className="text-xs opacity-60 uppercase tracking-wider">parcel number, commit transaction, or heightmap</span>
@@ -213,55 +209,11 @@ export default function SealDecoder() {
         </div>
       )}
 
-      <section className="mt-6 pt-4 border-t border-current border-opacity-10 flex flex-col gap-2 opacity-80 leading-relaxed">
-        <h2 className="text-base">How it works</h2>
-        <p>What each kind stores:</p>
-        <ul className="list-disc pl-5 flex flex-col gap-1">
-          <li><strong>Inscription</strong>: the text itself.</li>
-          <li><strong>Sealed message</strong>: the text, encrypted under keys derived from a random 32-byte secret and
-            padded so its length is hidden. No other secret can open it.</li>
-          <li><strong>Salted commitment</strong>: SHA-256 of the content with a random 16-byte salt, so even a short
-            text cannot be guessed.</li>
-          <li><strong>Plain hash</strong>: SHA-256 of the content, what sha256sum prints. Anyone can test guesses
-            against it.</li>
-          <li><strong>List</strong>: the Merkle root of salted lines, so each line can be revealed alone.</li>
-        </ul>
-        <p>
-          <strong>In the grain</strong> (the flower layouts), each cell&apos;s parity, odd or even, is one bit. A public
-          syndrome-trellis code reads a 48 to 112-byte frame from those bits, and sealing moves the fewest speckles
-          by one height, so the drawing stays as drawn. The flower is parcel #6454&apos;s; a sealed message goes in
-          the sunflower, whose larger field holds it.
-        </p>
-        <p>
-          <strong>In the digits</strong> (the symmetric layouts), the frame is written as one decimal number and repeated
-          by the layout&apos;s symmetry: up to 425 bytes with none, 56 in eight-fold. A changed digit breaks the symmetry
-          or the frame&apos;s check.
-        </p>
-        <h2 className="text-base mt-2">Decode it yourself</h2>
-        <p>
-          The full format is at the top of <a href="/seal/seal.mjs">seal.mjs</a>, the file this page runs.{' '}
-          <a href="/seal/decode.mjs">decode.mjs</a> reads a parcel or a commit transaction from any Ethereum node
-          (Node 18+, nothing to install). Test vectors: <a href="/seal/vectors.json">vectors.json</a>.
-        </p>
-        <pre className="whitespace-pre-wrap p-2 text-xs" style={BOX}>{`node decode.mjs 4290
-node decode.mjs 0x<commit transaction> --secret <secret>
-node decode.mjs 0x<commit transaction> --text "the secret" --salt <salt>
-node decode.mjs 0x<commit transaction> --file ./document.pdf
-node decode.mjs 0x<commit transaction> --item tfs1:…`}</pre>
-        <h2 className="text-base mt-2">On-chain</h2>
-        <p>
-          The decoder also runs on Ethereum, as two read-only contracts that nobody owns or can change. Grain:{' '}
-          <strong>TerraformGrainReader</strong>,{' '}
-          <code className="break-all">0xe6A9893749600e26cfEEce10982Cd6ddC0fE93EF</code>{' '}
-          <a href="https://etherscan.io/address/0xe6a9893749600e26cfeece10982cd6ddc0fe93ef#readContract" target="_blank" rel="noopener noreferrer">[etherscan ↗]</a>.
-          Digits: <strong>TerraformSealReader</strong>,{' '}
-          <code className="break-all">0xF0ecd91e78E0042C1b81945BC8FFB3E7D0E3B623</code>{' '}
-          <a href="https://etherscan.io/address/0xf0ecd91e78e0042c1b81945bc8ffb3e7d0e3b623#readContract" target="_blank" rel="noopener noreferrer">[etherscan ↗]</a>.
-          Each reads a parcel&apos;s drawing from the Terraforms contract. Call <code>decode</code>, <code>textOf</code>,{' '}
-          <code>open</code> or a <code>verify</code> function for free from Etherscan&apos;s Read Contract tab, any
-          Ethereum node or another contract.
-        </p>
-      </section>
+      {/* How seals work, the format, the reference decoder and the on-chain readers: /info#seals (2026-12-02). */}
+      <p className="mt-6 pt-4 border-t border-current border-opacity-10 opacity-70 leading-relaxed">
+        <a href="/info#seals">How seals work</a>, and how to decode one yourself or on-chain.{' '}
+        <a href="/seal/make">[make a seal]</a>
+      </p>
     </div>
   );
 }

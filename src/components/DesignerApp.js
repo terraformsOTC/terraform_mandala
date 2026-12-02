@@ -7,13 +7,14 @@ import ParcelGrid from '@/components/ParcelGrid';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import MandalaDesigner, { defaultParams } from '@/components/MandalaDesigner';
 import { Footer } from '@/components/shared';
+import SealKindChoice from '@/components/SealKindChoice';
 import { DEFAULTS, PATTERNS, TEMPLE_STYLES, RING_STYLES, WHEEL_SPINS, SEAL_MODES, SEAL_LAYOUTS, sealLayoutFor, normalizeGlyphSet, figureFor, MATHCASTLES_DREAMS } from '@/lib/mandala';
 import { ESCHER_DESIGNS, escherTones } from '@/lib/escher';
 import { EXPERIMENTAL_DESIGNS, normalizeExperimental } from '@/lib/experimental';
 
 const SEARCH_PARAM_KEYS = [
   'token', 'seed', 'variance', 'peak', 'start', 'order', 'min',
-  'algo', 'rings', 'terraces', 'style', 'ring', 'spokes', 'twist', 'spin', 'glyph', 'line', 'edge', 'ground', 'pupil', 'eye', 'figure', 'grain', 'escher', 'tones', 'renderer', 'antenna',
+  'algo', 'rings', 'terraces', 'style', 'ring', 'spokes', 'twist', 'spin', 'glyph', 'line', 'edge', 'ground', 'pupil', 'eye', 'figure', 'back', 'draw', 'grain', 'escher', 'tones', 'renderer', 'antenna',
   'exp', 'shift', 'flow', 'bg', 'seal', 'salt', 'layout', 'petal', 'corona', 'bud',
 ];
 
@@ -223,6 +224,10 @@ function DesignerInner({ variant }) {
     if (params.glyphEdge !== DEFAULTS.glyphEdge) next.set('edge', String(params.glyphEdge));
     if (params.glyphGround !== DEFAULTS.glyphGround) next.set('ground', String(params.glyphGround));
     if (params.glyphPupil !== DEFAULTS.glyphPupil) next.set('pupil', String(params.glyphPupil));
+    if (params.algorithm === 'glyphs' && params.glyphSet === 'mathcastles') {
+      if (params.dreamBack != null) next.set('back', String(params.dreamBack));
+      if (params.dreamDraw != null) next.set('draw', String(params.dreamDraw));
+    }
     // A glyph is written only when it isn't its set's first (the set's default).
     if (params.figure !== figureFor(params.glyphSet, null)) next.set('figure', params.figure);
     if (params.grain !== DEFAULTS.grain) next.set('grain', String(params.grain));
@@ -257,14 +262,22 @@ function DesignerInner({ variant }) {
 
         {isSealApp ? (
           <>
-            <h1 className="text-2xl mb-4">seal maker</h1>
-            <p className="text-sm opacity-75 mb-3 max-w-3xl">
-              Hide a message or a commitment in a drawing, then commit it to a dreaming parcel you own: connect your
-              wallet (top right), pick the parcel, write, commit. Everything happens in this tab; your text, secret and
-              salts are never sent anywhere.
+            {/* Three steps (James, 2026-12-02: streamline the seal flow): what to seal, your parcel, then
+                write, seal and commit in the designer below. */}
+            <h1 className="text-2xl mb-4">make a seal</h1>
+            <p className="text-sm opacity-75 mb-2 max-w-3xl">
+              Everything happens in this tab: your text, secret and salts are never sent anywhere.{' '}
+              <a href="/info#seals">How seals work</a> · <a href="/seal/decode">[decode a seal]</a>
             </p>
-            <p className="text-sm mb-3">
-              <a href="/seal">[decode a seal]</a>
+            <StepHeading n={1} title="what to seal" />
+            <SealKindChoice
+              value={params.sealMode}
+              onChange={(sealMode) => setParams((p) => ({ ...p, sealMode, sealLayout: sealLayoutFor(sealMode, p.sealLayout), sealHeightmap: null }))}
+            />
+            <StepHeading n={2} title="your parcel" />
+            <p className="text-sm opacity-75 max-w-3xl">
+              Connect the wallet that owns a dreaming parcel (top right) and pick it from your parcels, or enter its
+              number to try the seal on it first.
             </p>
           </>
         ) : (
@@ -326,8 +339,9 @@ function DesignerInner({ variant }) {
           </section>
         )}
 
+        {isSealApp && selectedTokenId != null && <StepHeading n={3} title="write it, seal it, commit it" />}
         {selectedTokenId != null && (
-          <section className="mt-10 pt-6 border-t border-current border-opacity-10">
+          <section className={isSealApp ? 'mt-2' : 'mt-10 pt-6 border-t border-current border-opacity-10'}>
             {animLoading && !animData && (
               <p className="text-sm opacity-70">[loading parcel animation data…]</p>
             )}
@@ -353,6 +367,16 @@ function DesignerInner({ variant }) {
   );
 }
 
+// The seal maker's numbered steps (2026-12-02).
+function StepHeading({ n, title }) {
+  return (
+    <h2 className="mt-10 mb-3 pt-6 border-t border-current border-opacity-10 flex items-baseline gap-3">
+      <span className="text-xs opacity-60 uppercase tracking-wider">step {n}</span>
+      <span className="text-lg">{title}</span>
+    </h2>
+  );
+}
+
 // The Nazca glyphs are our own drawings, so they credit no one (James, 2026-11-05).
 function footerCredit(params) {
   if (params.algorithm === 'rings' && params.ringStyle === 'wheel') return <WheelCredit />;
@@ -361,7 +385,7 @@ function footerCredit(params) {
     if (sealLayoutFor(params.sealMode, params.sealLayout) === 'flower') {
       return <FlowerCredit small={params.sealMode === 'sealed'} changed={params.sealPetal != null || params.sealCorona != null || params.sealBud != null} />;
     }
-    return <>Decode seals, and read the format, at <a href="/seal">/seal</a>.</>;
+    return <>Decode seals at <a href="/seal/decode">/seal/decode</a>; how they work, and the format, at <a href="/info#seals">/info</a>.</>;
   }
   // Experimental designs are our own drawings; the footer names what each is after.
   if (params.algorithm === 'experimental') {
@@ -372,12 +396,12 @@ function footerCredit(params) {
   if (params.algorithm === 'glyphs' && normalizeGlyphSet(params.glyphSet) === 'hieroglyphs' && ['horus', 'ra'].includes(figureFor('hieroglyphs', params.figure))) return <HorusCredit />;
   // The mathcastles glyphs copy dreams: credit the dreamer and link the dream (2026-11-18).
   if (params.algorithm === 'glyphs' && normalizeGlyphSet(params.glyphSet) === 'mathcastles') {
-    return <DreamCredit dream={MATHCASTLES_DREAMS[figureFor('mathcastles', params.figure)]} />;
+    return <DreamCredit dream={MATHCASTLES_DREAMS[figureFor('mathcastles', params.figure)]} changed={params.dreamBack != null || params.dreamDraw != null} />;
   }
   return null;
 }
 
-function DreamCredit({ dream }) {
+function DreamCredit({ dream, changed = false }) {
   return (
     <>
       This glyph copies the{' '}
@@ -386,7 +410,7 @@ function DreamCredit({ dream }) {
       <a href={`https://terraformexplorer.xyz/dreamers/${dream.dreamer}`} target="_blank" rel="noopener noreferrer">
         {dream.dreamer.slice(0, 6)}…{dream.dreamer.slice(-4)} ↗
       </a>
-      , cell for cell.
+      {changed ? ', at the heights set here' : ', cell for cell'}.
     </>
   );
 }
@@ -401,7 +425,7 @@ function FlowerCredit({ small, changed = false }) {
       <a href={`https://terraformexplorer.xyz/dreamers/${dream.dreamer}`} target="_blank" rel="noopener noreferrer">
         {dream.dreamer.slice(0, 6)}…{dream.dreamer.slice(-4)} ↗
       </a>
-      {small || changed ? '' : ', cell for cell'}{changed ? ', at the heights set here' : ''}; the seal hides in its grain. Decode seals at <a href="/seal">/seal</a>.
+      {small || changed ? '' : ', cell for cell'}{changed ? ', at the heights set here' : ''}; the seal hides in its grain. Decode seals at <a href="/seal/decode">/seal/decode</a>.
     </>
   );
 }
@@ -485,6 +509,8 @@ function paramsFromUrl(searchParams) {
     glyphEdge: num('edge', 0, 9, DEFAULTS.glyphEdge),
     glyphGround: num('ground', 0, 9, DEFAULTS.glyphGround),
     glyphPupil: num('pupil', 0, 9, DEFAULTS.glyphPupil),
+    dreamBack: num('back', 0, 9, null),
+    dreamDraw: num('draw', 0, 9, null),
     figure: figureFor(glyphSet, figureParam),
     escherDesign,
     escherTones: escherTones(escherDesign, tonesParam),

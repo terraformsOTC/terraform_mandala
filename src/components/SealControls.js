@@ -339,7 +339,7 @@ function counter(kind, src, { cap, stored, items, layout, tooLong, cover }) {
 }
 
 function revealLinks(s, c) {
-  const base = `${typeof window !== 'undefined' ? window.location.origin : 'https://terraformmandala.xyz'}/seal#tx=${c.txHash}`;
+  const base = `${typeof window !== 'undefined' ? window.location.origin : 'https://terraformmandala.xyz'}/seal/decode#tx=${c.txHash}`;
   const q = (k, v) => `&${k}=${encodeURIComponent(v)}`;
   if (s.kind === 'sealed') return [{ label: 'opens it', url: base + q('secret', s.reveal.secret) }];
   if (s.kind === 'commitment') return [{ label: 'proves it', url: base + q('salt', s.reveal.salt) + (s.source === 'text' ? q('text', s.text) : '') }];
@@ -366,7 +366,7 @@ function revealFile(s, c, links) {
     L.push('', 'REVEAL LINKS — publishing a link reveals what it holds:');
     for (const l of links) L.push(`${l.label}: ${l.url}`);
   }
-  L.push('', 'Decode or verify at https://terraformmandala.xyz/seal — the format and a reference decoder are there.');
+  L.push('', 'Decode or verify at https://terraformmandala.xyz/seal/decode — how seals work, the format and a reference decoder: https://terraformmandala.xyz/info#seals');
   return L.join('\n');
 }
 
