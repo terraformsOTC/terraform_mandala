@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getContract } from '@/lib/contract';
 import { enforce } from '@/lib/rateLimit';
+import { parseTokenUriJson } from '@/lib/tokenUriJson';
 
 const CACHE_MAX = 500;
 const CACHE_TTL_MS = 5 * 60_000;
@@ -67,7 +68,8 @@ async function fetchSvg(tokenId) {
   if (!uri.startsWith('data:application/json;base64,')) {
     throw new Error('unexpected tokenURI format');
   }
-  const json = JSON.parse(Buffer.from(uri.slice(29), 'base64').toString());
+  // tolerant: v2 parcels' JSON breaks from 2026-12-17 19:04:09 UTC (see tokenUriJson.js)
+  const json = parseTokenUriJson(Buffer.from(uri.slice(29), 'base64').toString());
   const image = json.image || '';
   if (image.startsWith('data:image/svg+xml;base64,')) {
     return Buffer.from(image.slice(26), 'base64').toString();
