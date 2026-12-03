@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEAL_DEMO_TEXT } from '@/lib/sealDemos';
-import { SEAL_COVERS, coverFor, coverSize, coverLabel, isMiniLayout, grainCover, coverTops } from '@/lib/sealCovers';
+import { SEAL_COVERS, coverFor, coverSize, coverLabel, isMiniLayout, grainCover, coverTops, miniTops } from '@/lib/sealCovers';
 
 // Seals (James, 2026-11-17): write a commitment, a plain hash, a sealed message, an
 // inscription or a committed list into the heightmap; the commit panel then puts it on-chain
@@ -12,14 +12,15 @@ import { SEAL_COVERS, coverFor, coverSize, coverLabel, isMiniLayout, grainCover,
 // The flower layout (James, 2026-11-19: "We are only going with messages encoded in grain") hides
 // the seal in the grain of #6454's flower instead of writing it into the digits: the flower as
 // dreamt for anything readable or fixed-size, the smaller flower for a sealed message
-// (sealCovers.js), each with a fresh speckle for every seal. Since 2026-12-03 (a test, James) the mini glyphs are
-// grain layouts too: the glyph stays as drawn and only its ground's speckle moves.
+// (sealCovers.js), each with a fresh speckle for every seal. Since 2026-12-03 (a test, James) small drawings (glyphs and
+// math drawings) are grain layouts too: the drawing stays as drawn, at the heights set here, and only its ground's
+// speckle moves.
 const loadSeal = () => import('@/lib/seal');
 
 export const SEAL_MODE_LABELS = { commitment: 'commitment', sealed: 'sealed message', inscription: 'inscription', list: 'list commitment' };
 export const SEAL_LAYOUT_LABELS = { flower: 'flower', eighth: 'eight-fold', quarter: 'four-fold', pinwheel: 'pinwheel', mirror: 'mirror', rotation: 'half-turn', plain: 'none' };
-// A sealed message goes into the sunflower (James, 2026-11-19: "change the name to sunflower"); a mini glyph is
-// named for its glyph ("mini frog").
+// A sealed message goes into the sunflower (James, 2026-11-19: "change the name to sunflower"); a small drawing is
+// named for what it is ("trefoil knot"; James, 2026-12-03: "remove the 'mini' prefix").
 export const sealLayoutLabel = (layout, mode) => (layout === 'flower' && mode === 'sealed' ? 'sunflower'
   : isMiniLayout(layout) ? coverLabel(layout) : SEAL_LAYOUT_LABELS[layout]);
 const COVER_TRIES = 8;   // fresh speckles to try before a grain seal gives up (every kind fitted 30/30 at the first)
@@ -45,7 +46,7 @@ const GRAIN_HELP = {
 const GRAIN_NOTE = {
   flower: 'Hidden in the grain: the flower stays as dreamt on #6454; only speckles in its field move, by one height.',
   miniflower: 'Hidden in the sunflower\'s grain, which holds an encrypted message. Every seal draws the petals a little differently, so each is unique; only speckles move, by one height.',
-  mini: 'Hidden in the grain around the drawing: it stays as drawn; only speckles in its ground move, by one height.',
+  mini: 'Hidden in the grain around the drawing: the drawing stays as set here; only speckles in its ground and along its edge change.',
 };
 
 export default function SealControls({ params, update, lastCommit }) {
@@ -105,7 +106,7 @@ export default function SealControls({ params, update, lastCommit }) {
 
   // Everything a seal is made of: when any of it changes, a seal made before is for other content.
   const contentKey = JSON.stringify([kind, layout, src, kind === 'list' ? items : src === 'file' ? file?.sha256 ?? null : src === 'digest' ? digest.trim() : text,
-    params.sealPetal ?? null, params.sealCorona ?? null, params.sealBud ?? null]);
+    params.sealPetal ?? null, params.sealCorona ?? null, params.sealBud ?? null, params.sealDrawing ?? null, params.sealSpeckle ?? null]);
   // The drawing on show is this panel's seal only while the heightmap is still the one it made, for
   // the content now in the panel.
   const current = sealed && params.sealHeightmap === sealed.heightmap && sealed.key === contentKey ? sealed : null;
@@ -154,7 +155,9 @@ export default function SealControls({ params, update, lastCommit }) {
         // A fresh speckle for every seal; when the trellis cannot reach a frame in it, another.
         let base = null;
         for (let t = 0; t < COVER_TRIES && !enc; t++) {
-          base = grainCover(cover, undefined, { petal: params.sealPetal, corona: params.sealCorona, bud: params.sealBud });
+          base = grainCover(cover, undefined, isMini
+            ? { drawing: params.sealDrawing, speckle: params.sealSpeckle }
+            : { petal: params.sealPetal, corona: params.sealCorona, bud: params.sealBud });
           try {
             enc = await Sl.encodeGrain({ ...input, heightmap: base.heightmap, alt: base.alt, size: coverSize(cover, kind) });
           } catch (e) {
@@ -209,14 +212,16 @@ export default function SealControls({ params, update, lastCommit }) {
           onSelect={(v) => update({ sealSalt: v, sealHeightmap: null })}
         />
       )}
-      {isGrain && !isMini && (
+      {isGrain && (
         <PartHeights
-          tops={coverTops(cover)}
-          petal={params.sealPetal}
-          corona={params.sealCorona}
-          bud={params.sealBud}
           // a seal is drawn at its heights: other heights mean sealing again
           onChange={(patch) => update({ ...patch, sealHeightmap: null })}
+          parts={isMini
+            ? [['drawing height', 'sealDrawing', params.sealDrawing, miniTops(layout.slice(5)).drawing, 9],
+              ['edge speckle height', 'sealSpeckle', params.sealSpeckle, miniTops(layout.slice(5)).speckle, 8]]
+            : [['petal height', 'sealPetal', params.sealPetal, coverTops(cover).petal, 9],
+              ['corona height', 'sealCorona', params.sealCorona, coverTops(cover).corona, 9],
+              ['bud height', 'sealBud', params.sealBud, coverTops(cover).bud, 9]]}
         />
       )}
       <p className="opacity-70 leading-relaxed">{(isGrain && GRAIN_HELP[kind]) || HELP[kind]}</p>
@@ -267,7 +272,7 @@ export default function SealControls({ params, update, lastCommit }) {
       {!current && (
         <p className="opacity-50 leading-relaxed">
           {isMini
-            ? <>On show: the {coverLabel(cover)}, not sealed yet.</>
+            ? <>On show: the {coverLabel(cover)}{params.sealDrawing != null || params.sealSpeckle != null ? ' at these heights' : ''}, not sealed yet.</>
             : isGrain && (params.sealPetal != null || params.sealCorona != null || params.sealBud != null)
               ? <>On show: the {coverLabel(cover)} at these heights, not sealed yet.</>
               : <>On show: an example inscription, &ldquo;{SEAL_DEMO_TEXT}&rdquo;{isGrain ? ` in the ${coverLabel(cover)}'s grain` : ''}.</>}
@@ -379,11 +384,12 @@ function revealFile(s, c, links) {
 }
 
 // The flower's three heights (James, 2026-11-19: "toggle the petal and central seed bud heights
-// separately", then the zone between them: the corona). Each slider is the part's top height; the
-// part moves as a whole (rims and gradient keep their steps until they reach 0), so 0 lays it flat.
-// null = as drawn.
-function PartHeights({ tops, petal, corona, bud, onChange }) {
-  const row = (label, key, value, top) => (
+// separately", then the zone between them: the corona), and a small drawing's two (2026-12-03: the drawing, and the
+// speckle along its edge; miniCover.js). Each slider is the part's top height; the part moves as a whole (rims and
+// gradient keep their steps until they reach 0), so 0 lays it flat. An edge speckle stops at 8: a grain cell is
+// never empty. null = as drawn. parts: [label, param, value, top as drawn, highest].
+function PartHeights({ parts, onChange }) {
+  const row = ([label, key, value, top, max]) => (
     <div className="flex flex-col gap-1">
       <span className="opacity-60 uppercase tracking-wider">
         {label} — {value ?? top}{value == null ? ' (as drawn)' : value === 9 ? ' (empty)' : ''}
@@ -391,14 +397,12 @@ function PartHeights({ tops, petal, corona, bud, onChange }) {
           <button type="button" className="ml-2 opacity-70 hover:opacity-100 normal-case" onClick={() => onChange({ [key]: null })}>[as drawn]</button>
         )}
       </span>
-      <input type="range" min={0} max={9} step={1} value={value ?? top} aria-label={label} onChange={(e) => onChange({ [key]: Number(e.target.value) })} style={{ width: '100%' }} />
+      <input type="range" min={0} max={max} step={1} value={value ?? top} aria-label={label} onChange={(e) => onChange({ [key]: Number(e.target.value) })} style={{ width: '100%' }} />
     </div>
   );
   return (
     <div className="flex flex-col gap-2">
-      {row('petal height', 'sealPetal', petal, tops.petal)}
-      {row('corona height', 'sealCorona', corona, tops.corona)}
-      {row('bud height', 'sealBud', bud, tops.bud)}
+      {parts.map((part) => <div key={part[1]}>{row(part)}</div>)}
     </div>
   );
 }

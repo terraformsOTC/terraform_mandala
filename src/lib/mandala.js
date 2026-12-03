@@ -4,6 +4,7 @@ import { SEAL_DEMOS, SEAL_DEMO_VARIANTS } from './sealDemos.js';
 import { fieldOf, partsOf, withHeights, SUNFLOWER_PARTS, miniFlowerRows } from './sunflower.js';
 import { makeRng } from './seedrandom.js';
 import { MINI_GLYPHS } from './miniGlyphs.js';
+import { miniCover } from './miniCover.js';
 import { validate } from './heightmap.js';
 
 // 32x32 heightmap generator. Every pattern but the wheel and the glyphs is
@@ -70,6 +71,8 @@ export const DEFAULTS = {
   sealPetal: null,        // the flower's petal height (its top); null = as drawn (James, 2026-11-19)
   sealBud: null,          // the flower's bud (centre) height; null = as drawn
   sealCorona: null,       // the flower's corona (the ring between bud and petals) height; null = as drawn
+  sealDrawing: null,      // a small drawing's top height (miniCover.js; James, 2026-12-03); null = as drawn
+  sealSpeckle: null,      // a small drawing's edge speckle height (the grain touching it); null = as drawn (the ground's, 8)
   dreamBack: null,   // mathcastles glyphs: the background's height; null = as dreamt (James, 2026-12-02)
   dreamDraw: null,   // mathcastles glyphs: the drawing's top height (the rest follow it); null = as dreamt
   grain: 0,          // 0 off, 1 on
@@ -165,11 +168,9 @@ export function generateMandala(opts = {}) {
     // until then the layout's example. Its symmetry and integrity are seal.js's to check.
     const layout = sealLayoutFor(opts.sealMode, SEAL_LAYOUTS.includes(opts.sealLayout) ? opts.sealLayout : DEFAULTS.sealLayout);
     const demo = layout === 'flower' ? (opts.sealMode === 'sealed' ? 'miniflower' : 'flower') : layout;
-    // A mini glyph has no example seal: until sealed, it shows its ground speckled as a seal would leave it.
-    const miniDemo = () => {
-      const r = makeRng(layout);
-      return MINI_GLYPHS[layout.slice(5)].rows.join('').split('').map((h) => (h === '8' && r() < 0.5 ? '7' : h)).join('');
-    };
+    // A small drawing has no example seal: until sealed, it shows itself at the heights asked for, its ground
+    // speckled as a seal would leave it.
+    const miniDemo = () => miniCover(layout.slice(5), makeRng(layout), { drawing: opts.sealDrawing, speckle: opts.sealSpeckle }).heightmap;
     let hm = /^[0-9]{1024}$/.test(opts.sealHeightmap ?? '') ? opts.sealHeightmap : isMiniSealLayout(layout) ? miniDemo() : SEAL_DEMOS[demo];
     // Before anything is sealed, the flower demo shows the petal and bud heights asked for (a seal
     // made with [seal it] is drawn at them already). Only the drawing's own cells move, never the

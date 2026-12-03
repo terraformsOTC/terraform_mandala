@@ -354,6 +354,8 @@ export function defaultParams() {
     sealPetal: null,
     sealCorona: null,
     sealBud: null,
+    sealDrawing: null,
+    sealSpeckle: null,
     grain: DEFAULTS.grain,
     spokeCount: DEFAULTS.spokeCount,
     twist: DEFAULTS.twist,
