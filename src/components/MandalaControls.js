@@ -2,11 +2,12 @@
 
 import { randomSeed } from '@/lib/seedrandom';
 import {
-  PATTERNS, RING_STYLES, TEMPLE_STYLES, GLYPH_SETS, GLYPH_FIGURES, FIGURE_LABELS,
+  RING_STYLES, TEMPLE_STYLES, GLYPH_SETS, GLYPH_FIGURES, FIGURE_LABELS,
   figureFor, normalizeGlyphSet, isDreamtGlyphSet, dreamHeights,
 } from '@/lib/mandala';
-import { ESCHER_DESIGNS, ESCHER_CATEGORIES, escherDesignsIn, escherTones } from '@/lib/escher';
-import { EXPERIMENTAL_DESIGNS, EXPERIMENTAL_CATEGORIES, experimentalDesignsIn, normalizeExperimental } from '@/lib/experimental';
+import { ESCHER_DESIGNS, escherTones } from '@/lib/escher';
+import { EXPERIMENTAL_DESIGNS, normalizeExperimental } from '@/lib/experimental';
+import { DRAWING_CATEGORIES, drawingKey, drawingCategoryOf, drawingsIn, drawingLabel, drawingPatch } from '@/lib/drawings';
 import SealControls, { sealLayoutLabel } from './SealControls';
 import { SEAL_LAYOUTS, sealLayoutFor } from '@/lib/mandala';
 
@@ -56,7 +57,7 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
       </Field>
       )}
 
-      <PatternMenu params={params} update={update} escher={escher} variant={variant} />
+      <PatternMenu params={params} update={update} variant={variant} />
 
       <div className="flex flex-col gap-2">
         {/* Glyphs and Escher designs set their own heights below; peak and min do not apply. */}
@@ -243,22 +244,27 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
 //   glyphs   › hieroglyphs › eye of horus / eye of ra / ankh / moon god / frog
 //            › nazca       › hummingbird / monkey / spider / condor
 //            › mathcastles › #1955 / #7341 (2026-11-18) / #6454 (2026-11-19)
-//   escher   › spirals / tessellations › design
-//   experimental › winners / runners-up › design (2026-11-17)
+//   drawings › spirals / tessellations / knots & curves / fractals & mazes / film & games › design
+//              (2026-12-03: the escher designs and the experimental drawings in one menu, by category;
+//              drawings.js. Each design keeps its family's controls and URL keys, algo=escher|experimental.)
 //   seal     › commitment / sealed message / inscription / list › flower (grain; a sealed message
 //              uses the smaller flower; 2026-11-19, the default) / eight-fold / four-fold / pinwheel /
-//              mirror / half-turn / none (in the digits, a sealed message needs four-fold or less)
+//              none (in the digits, a sealed message needs four-fold or less; mirror and half-turn left the
+//              menu 2026-12-03)
 // Picking a higher level resets the levels under it to their first choice.
 // The seal is not one of the heightmap patterns since 2026-11-19 (James: "separate the seal
 // function out from the normal heightmaps"): the seal maker (/seal/make) shows only its layout (its
 // mode is the maker's step 1 since 2026-12-02), and the heightmap designer's pattern menu leaves the seal out.
-function PatternMenu({ params, update, escher, variant }) {
+// The pattern menu's first level: escher and experimental are one entry, "drawings" (2026-12-03).
+const MENU_PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'drawings'];
+
+function PatternMenu({ params, update, variant }) {
   const opts = (values, label = (v) => v) => values.map((v) => ({ value: String(v), label: label(v) }));
   const levels = variant === 'seal' ? [] : [{
     label: 'pattern',
-    value: params.algorithm,
-    options: opts(PATTERNS.filter((p) => p !== 'seal')),
-    onChange: (algorithm) => update({ algorithm }),
+    value: params.algorithm === 'escher' || params.algorithm === 'experimental' ? 'drawings' : params.algorithm,
+    options: opts(MENU_PATTERNS),
+    onChange: (algorithm) => update(algorithm === 'drawings' ? drawingPatch(DRAWING_CATEGORIES[0][1][0]) : { algorithm }),
   }];
 
   if (params.algorithm === 'classic') {
@@ -297,34 +303,20 @@ function PatternMenu({ params, update, escher, variant }) {
       // each mathcastles dream has its own heights, so a new one starts as dreamt
       onChange: (figure) => update({ figure, dreamBack: null, dreamDraw: null }),
     });
-  } else if (params.algorithm === 'escher') {
-    const category = ESCHER_DESIGNS[escher].category;
+  } else if (params.algorithm === 'escher' || params.algorithm === 'experimental') {
+    const key = drawingKey(params);
+    const category = drawingCategoryOf(key);
     levels.push({
       label: 'category',
       value: category,
-      options: opts(ESCHER_CATEGORIES),
-      onChange: (c) => update({ escherDesign: escherDesignsIn(c)[0], escherTones: null }),
+      options: opts(DRAWING_CATEGORIES.map(([c]) => c)),
+      onChange: (c) => update(drawingPatch(drawingsIn(c)[0])),
     });
     levels.push({
       label: 'design',
-      value: escher,
-      options: opts(escherDesignsIn(category), (id) => ESCHER_DESIGNS[id].label),
-      onChange: (escherDesign) => update({ escherDesign, escherTones: null }),
-    });
-  } else if (params.algorithm === 'experimental') {
-    const exp = normalizeExperimental(params.experimentalDesign);
-    const category = EXPERIMENTAL_DESIGNS[exp].category;
-    levels.push({
-      label: 'set',
-      value: category,
-      options: opts(EXPERIMENTAL_CATEGORIES),
-      onChange: (c) => update({ experimentalDesign: experimentalDesignsIn(c)[0] }),
-    });
-    levels.push({
-      label: 'design',
-      value: exp,
-      options: opts(experimentalDesignsIn(category), (id) => EXPERIMENTAL_DESIGNS[id].label),
-      onChange: (experimentalDesign) => update({ experimentalDesign }),
+      value: key,
+      options: opts(drawingsIn(category), drawingLabel),
+      onChange: (k) => update(drawingPatch(k)),
     });
   } else if (params.algorithm === 'seal') {
     // Another layout means another seal: back to the example until sealed again. What to seal (the mode) is step 1

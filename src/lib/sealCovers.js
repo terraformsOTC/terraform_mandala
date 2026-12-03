@@ -13,20 +13,37 @@
 //               every seal (James, 2026-11-19: "implement a range of changes to the flowers within the
 //               bounds you've just set, so each flower drawing for a sealed secret is in fact
 //               different"): one of MINI_FLOWER_VARIANTS tweaks of it, below.
+//   mini-<glyph> (2026-12-03, a test James asked for: "add mini versions of the glyphs we have") a designer glyph
+//               at about the sunflower's scale (miniGlyphs.js). Its ground, every 8, is the field, speckled at
+//               p = 0.5; every kind fits (a 96-byte frame at most), and a sealed message is always sealed at 96,
+//               as in the sunflower.
 // A cover's speckle is fresh for every seal (and redrawn when a seal does not fit it); decoding
 // needs only the drawing.
 import { MATHCASTLES_DREAMS } from './mandala.js';
 import { fieldOf, partsOf, withHeights, partTops, SUNFLOWER_PARTS, MINI_FLOWER_ROWS, MINI_FLOWER_VARIANTS, miniFlowerRows } from './sunflower.js';
+import { MINI_GLYPHS } from './miniGlyphs.js';
 
 export { fieldOf, partsOf, withHeights, partTops, SUNFLOWER_PARTS, MINI_FLOWER_ROWS, MINI_FLOWER_VARIANTS, miniFlowerRows };
+
+export const MINI_LAYOUTS = Object.keys(MINI_GLYPHS).map((id) => `mini-${id}`);
+export const isMiniLayout = (layout) => MINI_LAYOUTS.includes(layout);
 
 export const SEAL_COVERS = {
   flower: { rows: MATHCASTLES_DREAMS.p6454.rows, p: 0.15, frame: 64, size: null },
   miniflower: { rows: MINI_FLOWER_ROWS, p: 0.5, frame: 96, size: 96 },
+  ...Object.fromEntries(Object.entries(MINI_GLYPHS).map(([id, g]) => [`mini-${id}`, { rows: g.rows, p: 0.5, frame: 96, size: null, label: `mini ${g.label}` }])),
 };
 // frame: the largest grain frame the cover holds (its text capacity, seal.js grainTextCapacity);
-// size: the frame every seal in it uses (null: the smallest that fits).
+// size: the frame every seal in it uses (null: the smallest that fits; a sealed message in a mini glyph: 96).
 export const coverForMode = (mode) => (mode === 'sealed' ? 'miniflower' : 'flower');
+/** The cover a grain layout seals into: the flower layout's by kind, a mini glyph's its own. */
+export const coverFor = (layout, mode) => (layout === 'flower' ? coverForMode(mode) : layout);
+/** The frame size a seal of this kind uses in this cover (undefined: the smallest that fits). */
+export const coverSize = (cover, mode) => SEAL_COVERS[cover].size ?? (isMiniLayout(cover) && mode === 'sealed' ? 96 : undefined);
+/** A cover's name for people: flower, sunflower, mini eye of horus, ... */
+export const coverLabel = (cover) => (cover === 'miniflower' ? 'sunflower' : cover === 'flower' ? 'flower' : SEAL_COVERS[cover].label);
+// A mini glyph's field is all its ground (8), inside the figure too; a flower's is the 8s that reach the border.
+const fieldFor = (name, rows) => (isMiniLayout(name) ? rows.join('').split('').map((h) => h === '8') : fieldOf(rows));
 
 /** A random number in [0, 1) from the platform's CSPRNG. */
 export function freshRandom() {
@@ -49,8 +66,8 @@ export function grainCover(name, rnd = freshRandom, heights = {}) {
   const { p } = SEAL_COVERS[name];
   const variant = name === 'miniflower' ? Math.min(MINI_FLOWER_VARIANTS - 1, Math.floor(rnd() * MINI_FLOWER_VARIANTS)) : null;
   const drawn = variant === null ? SEAL_COVERS[name].rows : miniFlowerRows(variant);
-  const field = fieldOf(drawn);
-  const rows = withHeights(drawn, field, partsFor(name), heights);
+  const field = fieldFor(name, drawn);
+  const rows = isMiniLayout(name) ? drawn : withHeights(drawn, field, partsFor(name), heights);
   const hm = rows.join('').split('').map((v, i) => (field[i] && rnd() < p ? '7' : v));
   return { heightmap: hm.join(''), alt: hm.map((v, i) => (field[i] ? (v === '8' ? 7 : 8) : null)), drawing: rows.join(''), variant };
 }

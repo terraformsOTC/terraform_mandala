@@ -231,13 +231,19 @@ function DesignerInner({ variant }) {
     // A glyph is written only when it isn't its set's first (the set's default).
     if (params.figure !== figureFor(params.glyphSet, null)) next.set('figure', params.figure);
     if (params.grain !== DEFAULTS.grain) next.set('grain', String(params.grain));
-    if (params.escherDesign !== DEFAULTS.escherDesign) next.set('escher', params.escherDesign);
-    const tones = escherTones(params.escherDesign, params.escherTones);
-    if (tones.join() !== ESCHER_DESIGNS[params.escherDesign].tones.join()) next.set('tones', tones.join(','));
-    if (params.experimentalDesign !== DEFAULTS.experimentalDesign) next.set('exp', params.experimentalDesign);
-    if (params.expShift) next.set('shift', String(params.expShift));
-    if (params.expReverse) next.set('flow', 'reverse');
-    if (params.expGround) next.set('bg', 'ground');
+    // Each drawing family writes its own keys only while one of its designs is on show (2026-12-03: one
+    // "drawings" menu switches between the two, and a link should name only the drawing it shows).
+    if (params.algorithm === 'escher') {
+      if (params.escherDesign !== DEFAULTS.escherDesign) next.set('escher', params.escherDesign);
+      const tones = escherTones(params.escherDesign, params.escherTones);
+      if (tones.join() !== ESCHER_DESIGNS[params.escherDesign].tones.join()) next.set('tones', tones.join(','));
+    }
+    if (params.algorithm === 'experimental') {
+      if (params.experimentalDesign !== DEFAULTS.experimentalDesign) next.set('exp', params.experimentalDesign);
+      if (params.expShift) next.set('shift', String(params.expShift));
+      if (params.expReverse) next.set('flow', 'reverse');
+      if (params.expGround) next.set('bg', 'ground');
+    }
     if (renderer !== DEFAULT_RENDERER) next.set('renderer', renderer);
     if (antenna) next.set('antenna', antenna);
     const qs = next.toString();
@@ -266,8 +272,7 @@ function DesignerInner({ variant }) {
                 write, seal and commit in the designer below. */}
             <h1 className="text-2xl mb-4">make a seal</h1>
             <p className="text-sm opacity-75 mb-2 max-w-3xl">
-              Everything happens in this tab: your text, secret and salts are never sent anywhere.{' '}
-              <a href="/info#seals">How seals work</a> · <a href="/seal/decode">[decode a seal]</a>
+              Everything happens in this tab: your text, secret and salts are never sent anywhere.
             </p>
             <StepHeading n={1} title="what to seal" />
             <SealKindChoice
@@ -385,6 +390,9 @@ function footerCredit(params) {
     if (sealLayoutFor(params.sealMode, params.sealLayout) === 'flower') {
       return <FlowerCredit small={params.sealMode === 'sealed'} changed={params.sealPetal != null || params.sealCorona != null || params.sealBud != null} />;
     }
+    // The mini glyphs (2026-12-03) are shrunk copies of the designer's glyphs: credit the dreamt ones as the designer does.
+    if (params.sealLayout === 'mini-horus' || params.sealLayout === 'mini-ra') return <HorusCredit />;
+    if (params.sealLayout === 'mini-hypercastle') return <DreamCredit dream={MATHCASTLES_DREAMS.p7341} mini />;
     return <>Decode seals at <a href="/seal/decode">/seal/decode</a>; how they work, and the format, at <a href="/info#seals">/info</a>.</>;
   }
   // Experimental designs are our own drawings; the footer names what each is after.
@@ -401,7 +409,7 @@ function footerCredit(params) {
   return null;
 }
 
-function DreamCredit({ dream, changed = false }) {
+function DreamCredit({ dream, changed = false, mini = false }) {
   return (
     <>
       This glyph copies the{' '}
@@ -410,7 +418,7 @@ function DreamCredit({ dream, changed = false }) {
       <a href={`https://terraformexplorer.xyz/dreamers/${dream.dreamer}`} target="_blank" rel="noopener noreferrer">
         {dream.dreamer.slice(0, 6)}…{dream.dreamer.slice(-4)} ↗
       </a>
-      {changed ? ', at the heights set here' : ', cell for cell'}.
+      {mini ? ', shrunk to sit in a seal\'s grain' : changed ? ', at the heights set here' : ', cell for cell'}.
     </>
   );
 }

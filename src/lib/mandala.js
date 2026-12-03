@@ -3,6 +3,7 @@ import { generateExperimental, EXPERIMENTAL_DEFAULT } from './experimental.js';
 import { SEAL_DEMOS, SEAL_DEMO_VARIANTS } from './sealDemos.js';
 import { fieldOf, partsOf, withHeights, SUNFLOWER_PARTS, miniFlowerRows } from './sunflower.js';
 import { makeRng } from './seedrandom.js';
+import { MINI_GLYPHS } from './miniGlyphs.js';
 import { validate } from './heightmap.js';
 
 // 32x32 heightmap generator. Every pattern but the wheel and the glyphs is
@@ -64,7 +65,7 @@ export const DEFAULTS = {
   expGround: 0,      // 1: empty cells (9) become ground (0)
   sealMode: 'commitment', // seal.js (James, 2026-11-17): commitment | sealed | inscription | list
   sealSalt: 1,            // commitment only: 1 salted, 0 a plain SHA-256 (James: "add it as a toggle")
-  sealLayout: 'flower',   // flower (in its grain; James 2026-11-19, the default) | eighth | quarter | pinwheel | mirror | rotation | plain
+  sealLayout: 'flower',   // flower (in its grain; James 2026-11-19, the default) | mini-<glyph> (grain) | eighth | quarter | pinwheel | plain
   sealHeightmap: null,    // the user's sealed drawing (never in the URL); null = the example
   sealPetal: null,        // the flower's petal height (its top); null = as drawn (James, 2026-11-19)
   sealBud: null,          // the flower's bud (centre) height; null = as drawn
@@ -97,8 +98,10 @@ export const isDreamtGlyphSet = (set) => normalizeGlyphSet(set) === 'mathcastles
 export const PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'escher', 'experimental', 'seal'];
 export const SEAL_MODES = ['commitment', 'sealed', 'inscription', 'list'];
 // flower: hidden in the grain of #6454's flower (sealCovers.js; a sealed message uses the smaller
-// flower); the others write the seal into the digits.
-export const SEAL_LAYOUTS = ['flower', 'eighth', 'quarter', 'pinwheel', 'mirror', 'rotation', 'plain'];
+// flower); mini-<glyph>: in the grain of a mini glyph (miniGlyphs.js, 2026-12-03); the others write the seal into
+// the digits. Mirror and half-turn left the maker on 2026-12-03 (James); seal.js still reads both.
+export const SEAL_LAYOUTS = ['flower', ...Object.keys(MINI_GLYPHS).map((id) => `mini-${id}`), 'eighth', 'quarter', 'pinwheel', 'plain'];
+export const isMiniSealLayout = (layout) => typeof layout === 'string' && layout.startsWith('mini-') && SEAL_LAYOUTS.includes(layout);
 // A sealed message needs more room than the eight-fold layout has (seal.js).
 export const sealLayoutFor = (mode, layout) => (mode === 'sealed' && layout === 'eighth' ? 'quarter' : layout);
 
@@ -162,7 +165,12 @@ export function generateMandala(opts = {}) {
     // until then the layout's example. Its symmetry and integrity are seal.js's to check.
     const layout = sealLayoutFor(opts.sealMode, SEAL_LAYOUTS.includes(opts.sealLayout) ? opts.sealLayout : DEFAULTS.sealLayout);
     const demo = layout === 'flower' ? (opts.sealMode === 'sealed' ? 'miniflower' : 'flower') : layout;
-    let hm = /^[0-9]{1024}$/.test(opts.sealHeightmap ?? '') ? opts.sealHeightmap : SEAL_DEMOS[demo];
+    // A mini glyph has no example seal: until sealed, it shows its ground speckled as a seal would leave it.
+    const miniDemo = () => {
+      const r = makeRng(layout);
+      return MINI_GLYPHS[layout.slice(5)].rows.join('').split('').map((h) => (h === '8' && r() < 0.5 ? '7' : h)).join('');
+    };
+    let hm = /^[0-9]{1024}$/.test(opts.sealHeightmap ?? '') ? opts.sealHeightmap : isMiniSealLayout(layout) ? miniDemo() : SEAL_DEMOS[demo];
     // Before anything is sealed, the flower demo shows the petal and bud heights asked for (a seal
     // made with [seal it] is drawn at them already). Only the drawing's own cells move, never the
     // grain; so the demo then no longer reads as an inscription, and the maker says so.

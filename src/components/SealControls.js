@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEAL_DEMO_TEXT } from '@/lib/sealDemos';
-import { SEAL_COVERS, coverForMode, grainCover, coverTops } from '@/lib/sealCovers';
+import { SEAL_COVERS, coverFor, coverSize, coverLabel, isMiniLayout, grainCover, coverTops } from '@/lib/sealCovers';
 
 // Seals (James, 2026-11-17): write a commitment, a plain hash, a sealed message, an
 // inscription or a committed list into the heightmap; the commit panel then puts it on-chain
@@ -12,13 +12,16 @@ import { SEAL_COVERS, coverForMode, grainCover, coverTops } from '@/lib/sealCove
 // The flower layout (James, 2026-11-19: "We are only going with messages encoded in grain") hides
 // the seal in the grain of #6454's flower instead of writing it into the digits: the flower as
 // dreamt for anything readable or fixed-size, the smaller flower for a sealed message
-// (sealCovers.js), each with a fresh speckle for every seal.
+// (sealCovers.js), each with a fresh speckle for every seal. Since 2026-12-03 (a test, James) the mini glyphs are
+// grain layouts too: the glyph stays as drawn and only its ground's speckle moves.
 const loadSeal = () => import('@/lib/seal');
 
 export const SEAL_MODE_LABELS = { commitment: 'commitment', sealed: 'sealed message', inscription: 'inscription', list: 'list commitment' };
 export const SEAL_LAYOUT_LABELS = { flower: 'flower', eighth: 'eight-fold', quarter: 'four-fold', pinwheel: 'pinwheel', mirror: 'mirror', rotation: 'half-turn', plain: 'none' };
-// A sealed message goes into the sunflower (James, 2026-11-19: "change the name to sunflower").
-export const sealLayoutLabel = (layout, mode) => (layout === 'flower' && mode === 'sealed' ? 'sunflower' : SEAL_LAYOUT_LABELS[layout]);
+// A sealed message goes into the sunflower (James, 2026-11-19: "change the name to sunflower"); a mini glyph is
+// named for its glyph ("mini frog").
+export const sealLayoutLabel = (layout, mode) => (layout === 'flower' && mode === 'sealed' ? 'sunflower'
+  : isMiniLayout(layout) ? coverLabel(layout) : SEAL_LAYOUT_LABELS[layout]);
 const COVER_TRIES = 8;   // fresh speckles to try before a grain seal gives up (every kind fitted 30/30 at the first)
 // The drawing follows the message (James, 2026-11-19: "The heightmap grain with the secret sealed in
 // it should change as I change the message"): this long after the content stops changing, it is
@@ -37,11 +40,12 @@ const HELP = {
   list: 'One secret per line, committed as one fingerprint (a Merkle root). Reveal any line on its own; the others stay hidden.',
 };
 const GRAIN_HELP = {
-  inscription: 'Your text goes on-chain as it is. The flower looks unchanged, but anyone with the decoder can read it.',
+  inscription: 'Your text goes on-chain as it is. The drawing looks unchanged, but anyone with the decoder can read it.',
 };
 const GRAIN_NOTE = {
   flower: 'Hidden in the grain: the flower stays as dreamt on #6454; only speckles in its field move, by one height.',
   miniflower: 'Hidden in the sunflower\'s grain, which holds an encrypted message. Every seal draws the petals a little differently, so each is unique; only speckles move, by one height.',
+  mini: 'Hidden in the grain around the glyph: the glyph stays as drawn; only speckles in its ground move, by one height.',
 };
 
 export default function SealControls({ params, update, lastCommit }) {
@@ -49,8 +53,9 @@ export default function SealControls({ params, update, lastCommit }) {
   const salted = params.sealSalt !== 0;
   const kind = mode === 'commitment' && !salted ? 'hash' : mode;   // seal.js's mode
   const layout = params.sealLayout;
-  const isGrain = layout === 'flower';
-  const cover = isGrain ? coverForMode(kind) : null;
+  const isMini = isMiniLayout(layout);
+  const isGrain = layout === 'flower' || isMini;
+  const cover = isGrain ? coverFor(layout, kind) : null;
   const [text, setText] = useState('');
   const [source, setSource] = useState('text'); // text | file | digest (commitment, hash)
   const [file, setFile] = useState(null);       // { name, bytes, sha256 }
@@ -151,13 +156,13 @@ export default function SealControls({ params, update, lastCommit }) {
         for (let t = 0; t < COVER_TRIES && !enc; t++) {
           base = grainCover(cover, undefined, { petal: params.sealPetal, corona: params.sealCorona, bud: params.sealBud });
           try {
-            enc = await Sl.encodeGrain({ ...input, heightmap: base.heightmap, alt: base.alt, size: SEAL_COVERS[cover].size ?? undefined });
+            enc = await Sl.encodeGrain({ ...input, heightmap: base.heightmap, alt: base.alt, size: coverSize(cover, kind) });
           } catch (e) {
             if (!/too small/.test(e.message)) throw e;
           }
         }
-        if (!enc) throw new Error("the flower's grain could not hold this seal; try again, or pick a digit layout");
-        // Read it straight back: a grain seal, and only grain cells moved (the flower is as dreamt).
+        if (!enc) throw new Error(`the ${coverLabel(cover)}'s grain could not hold this seal; try again, or pick a digit layout`);
+        // Read it straight back: a grain seal, and only grain cells moved (the drawing is as drawn).
         dec = await Sl.findSeal(enc.heightmap);
         ok = dec && dec.carrier === 'grain' && dec.mode === kind && dec.size === enc.size && dec.fillerIntact
           && [...enc.heightmap].every((v, i) => v === base.heightmap[i] || (base.alt[i] != null && Number(v) === base.alt[i]));
@@ -204,7 +209,7 @@ export default function SealControls({ params, update, lastCommit }) {
           onSelect={(v) => update({ sealSalt: v, sealHeightmap: null })}
         />
       )}
-      {isGrain && (
+      {isGrain && !isMini && (
         <PartHeights
           tops={coverTops(cover)}
           petal={params.sealPetal}
@@ -215,7 +220,7 @@ export default function SealControls({ params, update, lastCommit }) {
         />
       )}
       <p className="opacity-70 leading-relaxed">{(isGrain && GRAIN_HELP[kind]) || HELP[kind]}</p>
-      {isGrain && <p className="opacity-60 leading-relaxed">{GRAIN_NOTE[cover]}</p>}
+      {isGrain && <p className="opacity-60 leading-relaxed">{GRAIN_NOTE[isMini ? 'mini' : cover]}</p>}
       {usesSource && (
         <Toggle
           label="content"
@@ -261,9 +266,11 @@ export default function SealControls({ params, update, lastCommit }) {
 
       {!current && (
         <p className="opacity-50 leading-relaxed">
-          {isGrain && (params.sealPetal != null || params.sealCorona != null || params.sealBud != null)
-            ? <>On show: the {cover === 'miniflower' ? 'sunflower' : 'flower'} at these heights, not sealed yet.</>
-            : <>On show: an example inscription, &ldquo;{SEAL_DEMO_TEXT}&rdquo;{isGrain ? ` in the ${cover === 'miniflower' ? 'sunflower' : 'flower'}'s grain` : ''}.</>}
+          {isMini
+            ? <>On show: the {coverLabel(cover)}, not sealed yet.</>
+            : isGrain && (params.sealPetal != null || params.sealCorona != null || params.sealBud != null)
+              ? <>On show: the {coverLabel(cover)} at these heights, not sealed yet.</>
+              : <>On show: an example inscription, &ldquo;{SEAL_DEMO_TEXT}&rdquo;{isGrain ? ` in the ${coverLabel(cover)}'s grain` : ''}.</>}
           {' '}Write yours and it is sealed in when you pause.
         </p>
       )}
@@ -326,7 +333,8 @@ export default function SealControls({ params, update, lastCommit }) {
 }
 
 function counter(kind, src, { cap, stored, items, layout, tooLong, cover }) {
-  const where = layout === 'flower' ? `the ${cover === 'miniflower' ? 'sunflower' : 'flower'}'s grain` : `the ${SEAL_LAYOUT_LABELS[layout]} layout`;
+  const grain = layout === 'flower' || isMiniLayout(layout);
+  const where = grain ? `the ${coverLabel(cover)}'s grain` : `the ${SEAL_LAYOUT_LABELS[layout]} layout`;
   if (kind === 'list') return `${items.length} item${items.length === 1 ? '' : 's'} (up to 256) — only their fingerprint is stored`;
   if (kind === 'commitment' || kind === 'hash') {
     if (src === 'digest') return 'the digest itself is stored';
@@ -334,7 +342,7 @@ function counter(kind, src, { cap, stored, items, layout, tooLong, cover }) {
   }
   if (!stored) return '…';
   const note = stored.bytes < stored.raw ? ` (compressed from ${stored.raw})` : '';
-  const advice = layout === 'flower' ? ' — too long for the grain: shorten it, or pick a digit layout' : ' — too long: pick a layout with less symmetry';
+  const advice = grain ? ' — too long for the grain: shorten it, or pick a digit layout' : ' — too long: pick a layout with less symmetry';
   return `${stored.bytes}${note} / ${cap} bytes in ${where}${tooLong ? advice : ''}`;
 }
 
@@ -350,7 +358,7 @@ function revealLinks(s, c) {
 
 function revealFile(s, c, links) {
   const L = ['TERRAFORM SEAL — keep this file private until you reveal.', `mode: ${s.kind}`,
-    s.grain ? `layout: ${s.grain.cover === 'miniflower' ? 'sunflower' : 'flower'} — in the grain of ${s.grain.cover === 'miniflower' ? 'the sunflower' : "#6454's flower"} (${s.grain.size}-byte frame)` : `layout: ${s.layout}`];
+    s.grain ? `layout: ${coverLabel(s.grain.cover)} — in the grain of ${s.grain.cover === 'miniflower' ? 'the sunflower' : s.grain.cover === 'flower' ? "#6454's flower" : `the ${coverLabel(s.grain.cover)}`} (${s.grain.size}-byte frame)` : `layout: ${s.layout}`];
   if (c) L.push(`parcel: #${c.tokenId}`, `transaction: ${c.txHash}`, `https://etherscan.io/tx/${c.txHash}`);
   else L.push('transaction: (not committed yet: save this file again after committing)');
   if (s.kind === 'sealed') L.push(`secret: ${s.reveal.secret}`);
