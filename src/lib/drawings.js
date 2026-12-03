@@ -1,4 +1,4 @@
-// The "drawings" pattern (James, 2026-12-03: "Group the escher and experimental drawings all into
+// The "math" pattern (named "drawings" for its first hours; James, 2026-12-03: "Group the escher and experimental drawings all into
 // one group, and resort by category. For example all the spirals should go together. All the
 // tesselations should go together. All the trefoil and knot like ones should go together.").
 // One menu entry over the two families, which keep their own engines, controls and URL keys:

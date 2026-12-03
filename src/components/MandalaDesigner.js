@@ -70,7 +70,7 @@ export default function MandalaDesigner({
       <div className="flex flex-col gap-4">
         <h2 className="text-lg opacity-90">[animation controls]</h2>
         <MandalaControls params={params} onChange={onParamsChange} lastCommit={lastCommit} variant={variant} />
-        <HeightmapInspector heightmap={generated.heightmap} />
+        <HeightmapInspector heightmap={generated.heightmap} part="array" />
         <CommitPanel
           tokenId={animData?.tokenId}
           heightmap={generated.heightmap}
@@ -110,15 +110,22 @@ export default function MandalaDesigner({
 
         {animData && <ParcelMeta animData={animData} />}
 
-        <ParcelPreview
-          animData={viewData}
-          heightmap={generated.heightmap}
-        />
-        <ExportGifButton
-          animData={viewData}
-          heightmap={generated.heightmap}
-          tokenId={animData?.tokenId}
-        />
+        {/* The ascii visualisation sits beside the preview, top-aligned, where the column is wide enough
+            (James, 2026-12-03: "level with the parcel animation preview" on a laptop); it wraps below it otherwise. */}
+        <div className="flex flex-wrap gap-6 items-start">
+          <div className="flex flex-col gap-3 items-start">
+            <ParcelPreview
+              animData={viewData}
+              heightmap={generated.heightmap}
+            />
+            <ExportGifButton
+              animData={viewData}
+              heightmap={generated.heightmap}
+              tokenId={animData?.tokenId}
+            />
+          </div>
+          <HeightmapInspector heightmap={generated.heightmap} part="ascii" />
+        </div>
       </div>
     </div>
   );

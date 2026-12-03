@@ -45,7 +45,7 @@ const GRAIN_HELP = {
 const GRAIN_NOTE = {
   flower: 'Hidden in the grain: the flower stays as dreamt on #6454; only speckles in its field move, by one height.',
   miniflower: 'Hidden in the sunflower\'s grain, which holds an encrypted message. Every seal draws the petals a little differently, so each is unique; only speckles move, by one height.',
-  mini: 'Hidden in the grain around the glyph: the glyph stays as drawn; only speckles in its ground move, by one height.',
+  mini: 'Hidden in the grain around the drawing: it stays as drawn; only speckles in its ground move, by one height.',
 };
 
 export default function SealControls({ params, update, lastCommit }) {

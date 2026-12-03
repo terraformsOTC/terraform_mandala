@@ -244,7 +244,7 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
 //   glyphs   › hieroglyphs › eye of horus / eye of ra / ankh / moon god / frog
 //            › nazca       › hummingbird / monkey / spider / condor
 //            › mathcastles › #1955 / #7341 (2026-11-18) / #6454 (2026-11-19)
-//   drawings › spirals / tessellations / knots & curves / fractals & mazes / film & games › design
+//   math     › spirals / tessellations / knots & curves / fractals & mazes / film & games › design
 //              (2026-12-03: the escher designs and the experimental drawings in one menu, by category;
 //              drawings.js. Each design keeps its family's controls and URL keys, algo=escher|experimental.)
 //   seal     › commitment / sealed message / inscription / list › flower (grain; a sealed message
@@ -255,16 +255,17 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
 // The seal is not one of the heightmap patterns since 2026-11-19 (James: "separate the seal
 // function out from the normal heightmaps"): the seal maker (/seal/make) shows only its layout (its
 // mode is the maker's step 1 since 2026-12-02), and the heightmap designer's pattern menu leaves the seal out.
-// The pattern menu's first level: escher and experimental are one entry, "drawings" (2026-12-03).
-const MENU_PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'drawings'];
+// The pattern menu's first level: escher and experimental are one entry (2026-12-03), "math" (James, the same day:
+// "rename drawings to math").
+const MENU_PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'math'];
 
 function PatternMenu({ params, update, variant }) {
   const opts = (values, label = (v) => v) => values.map((v) => ({ value: String(v), label: label(v) }));
   const levels = variant === 'seal' ? [] : [{
     label: 'pattern',
-    value: params.algorithm === 'escher' || params.algorithm === 'experimental' ? 'drawings' : params.algorithm,
+    value: params.algorithm === 'escher' || params.algorithm === 'experimental' ? 'math' : params.algorithm,
     options: opts(MENU_PATTERNS),
-    onChange: (algorithm) => update(algorithm === 'drawings' ? drawingPatch(DRAWING_CATEGORIES[0][1][0]) : { algorithm }),
+    onChange: (algorithm) => update(algorithm === 'math' ? drawingPatch(DRAWING_CATEGORIES[0][1][0]) : { algorithm }),
   }];
 
   if (params.algorithm === 'classic') {

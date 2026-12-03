@@ -5,7 +5,9 @@ import { encode, asciiViz } from '@/lib/heightmap';
 
 import { TERRAFORMS_ADDRESS } from '@/lib/addresses';
 
-export default function HeightmapInspector({ heightmap }) {
+// part: 'ascii' (the visualisation, beside the preview since 2026-12-03: James, "level with the parcel animation
+// preview"), 'array' (the uint256[16], in the controls column), or both when unset.
+export default function HeightmapInspector({ heightmap, part = null }) {
   const [copiedAll, setCopiedAll] = useState(false);
   const [vizOpen, setVizOpen] = useState(true);
 
@@ -28,7 +30,8 @@ export default function HeightmapInspector({ heightmap }) {
   };
 
   return (
-    <div className="flex flex-col gap-3 mt-4">
+    <div className={`flex flex-col gap-3 ${part === 'ascii' ? '' : 'mt-4'}`}>
+      {part !== 'array' && (
       <details
         className="text-xs opacity-80"
         open={vizOpen}
@@ -39,7 +42,9 @@ export default function HeightmapInspector({ heightmap }) {
 {asciiViz(heightmap)}
         </pre>
       </details>
+      )}
 
+      {part !== 'ascii' && (
       <details className="text-xs opacity-80">
         <summary className="cursor-pointer">[uint256[16] for commitDreamToCanvas]</summary>
         <div className="mt-2 flex flex-col gap-2">
@@ -75,6 +80,7 @@ export default function HeightmapInspector({ heightmap }) {
           )}
         </div>
       </details>
+      )}
     </div>
   );
 }
