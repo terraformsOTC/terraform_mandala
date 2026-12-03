@@ -69,8 +69,8 @@ export default function InfoPage() {
             palette and characters.
           </p>
           <p>
-            The <a href="/">designer</a> makes heightmaps: pick a pattern (classic, rings, temple, glyphs, or the
-            drawings: spirals, tessellations, knots, fractals and more), set its heights, and the preview shows your parcel drawing it with its own
+            The <a href="/">designer</a> makes heightmaps: pick a pattern (classic, rings, temple, glyphs, or math:
+            spirals, tessellations, knots, fractals and more), set its heights, and the preview shows your parcel drawing it with its own
             on-chain renderer, exactly as the chain will once it is committed. Connect the wallet that owns a dreaming
             parcel to commit from the page, or copy the 16 numbers to commit through Etherscan.
           </p>
