@@ -9,14 +9,14 @@ import MandalaDesigner, { defaultParams } from '@/components/MandalaDesigner';
 import { Footer } from '@/components/shared';
 import SealKindChoice from '@/components/SealKindChoice';
 import { MINI_GLYPHS } from '@/lib/miniGlyphs';
-import { DEFAULTS, PATTERNS, TEMPLE_STYLES, RING_STYLES, WHEEL_SPINS, SEAL_MODES, SEAL_LAYOUTS, sealLayoutFor, normalizeGlyphSet, figureFor, MATHCASTLES_DREAMS } from '@/lib/mandala';
+import { DEFAULTS, PATTERNS, TEMPLE_STYLES, RING_STYLES, WHEEL_SPINS, SEAL_MODES, SEAL_LAYOUTS, sealLayoutFor, isMiniSealLayout, normalizeGlyphSet, figureFor, MATHCASTLES_DREAMS } from '@/lib/mandala';
 import { ESCHER_DESIGNS, escherTones } from '@/lib/escher';
 import { EXPERIMENTAL_DESIGNS, normalizeExperimental } from '@/lib/experimental';
 
 const SEARCH_PARAM_KEYS = [
   'token', 'seed', 'variance', 'peak', 'start', 'order', 'min',
   'algo', 'rings', 'terraces', 'style', 'ring', 'spokes', 'twist', 'spin', 'glyph', 'line', 'edge', 'ground', 'pupil', 'eye', 'figure', 'back', 'draw', 'grain', 'escher', 'tones', 'renderer', 'antenna',
-  'exp', 'shift', 'flow', 'bg', 'seal', 'salt', 'layout', 'petal', 'corona', 'bud',
+  'exp', 'shift', 'flow', 'bg', 'seal', 'salt', 'layout', 'petal', 'corona', 'bud', 'drawing', 'speckle',
 ];
 
 const DEFAULT_RENDERER = 'v2';
@@ -199,6 +199,8 @@ function DesignerInner({ variant }) {
       if (params.sealPetal != null) next.set('petal', String(params.sealPetal));
       if (params.sealCorona != null) next.set('corona', String(params.sealCorona));
       if (params.sealBud != null) next.set('bud', String(params.sealBud));
+      if (isMiniSealLayout(params.sealLayout) && params.sealDrawing != null) next.set('drawing', String(params.sealDrawing));
+      if (isMiniSealLayout(params.sealLayout) && params.sealSpeckle != null) next.set('speckle', String(params.sealSpeckle));
       if (renderer !== DEFAULT_RENDERER) next.set('renderer', renderer);
       if (antenna) next.set('antenna', antenna);
       const sq = next.toString();
@@ -391,14 +393,13 @@ function footerCredit(params) {
     if (sealLayoutFor(params.sealMode, params.sealLayout) === 'flower') {
       return <FlowerCredit small={params.sealMode === 'sealed'} changed={params.sealPetal != null || params.sealCorona != null || params.sealBud != null} />;
     }
-    // The mini glyphs (2026-12-03) are shrunk copies of the designer's glyphs: credit the dreamt ones as the designer does.
+    // The small drawings (2026-12-03) are shrunk copies of the designer's: credit the dreamt ones as the designer does.
     if (params.sealLayout === 'mini-horus' || params.sealLayout === 'mini-ra') return <HorusCredit />;
-    if (params.sealLayout === 'mini-hypercastle') return <DreamCredit dream={MATHCASTLES_DREAMS.p7341} mini />;
-    // A math mini names what its drawing is after, as the math pattern's footer does.
+    // A small math drawing names what it is after, as the math pattern's footer does.
     const from = params.sealLayout?.startsWith('mini-') ? MINI_GLYPHS[params.sealLayout.slice(5)]?.from : null;
     if (from) {
       const d = EXPERIMENTAL_DESIGNS[from.split(':')[1]];
-      return <>The mini {d.label}: {d.ref}, from the heightmap exploration of November 2026, shrunk to sit in a seal&apos;s grain.</>;
+      return <>The {d.label}: {d.ref}, from the heightmap exploration of November 2026, shrunk to sit in a seal&apos;s grain.</>;
     }
     return <>Decode seals at <a href="/seal/decode">/seal/decode</a>; how they work, and the format, at <a href="/info#seals">/info</a>.</>;
   }
@@ -416,7 +417,7 @@ function footerCredit(params) {
   return null;
 }
 
-function DreamCredit({ dream, changed = false, mini = false }) {
+function DreamCredit({ dream, changed = false }) {
   return (
     <>
       This glyph copies the{' '}
@@ -425,7 +426,7 @@ function DreamCredit({ dream, changed = false, mini = false }) {
       <a href={`https://terraformexplorer.xyz/dreamers/${dream.dreamer}`} target="_blank" rel="noopener noreferrer">
         {dream.dreamer.slice(0, 6)}…{dream.dreamer.slice(-4)} ↗
       </a>
-      {mini ? ', shrunk to sit in a seal\'s grain' : changed ? ', at the heights set here' : ', cell for cell'}.
+      {changed ? ', at the heights set here' : ', cell for cell'}.
     </>
   );
 }
@@ -556,6 +557,8 @@ function sealParamsFromUrl(searchParams) {
     sealPetal: height(searchParams?.get('petal')),
     sealCorona: height(searchParams?.get('corona')),
     sealBud: height(searchParams?.get('bud')),
+    sealDrawing: height(searchParams?.get('drawing')),
+    sealSpeckle: height(searchParams?.get('speckle')) === 9 ? 8 : height(searchParams?.get('speckle')),
   };
 }
 // a flower part's height from the URL: 0-9, else as drawn (null)
