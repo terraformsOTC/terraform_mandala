@@ -17,7 +17,7 @@ export const DEFAULT_TOKEN = 7800;
 // Cell code -> param key, in the order the sliders appear.
 export const BASE_PARTS = [
   { code: 'L', key: 'line', label: 'lines', def: 8 },
-  { code: 'E', key: 'ends', label: 'line ends, veins and thorns', def: 6 },
+  { code: 'E', key: 'ends', label: 'veins', def: 6 },   // labelled per drawing (leaf veins, thorns, stamens)
   { code: '.', key: 'ground', label: 'background', def: 0 },
 ];
 export const FILL_PARTS = [
@@ -35,6 +35,13 @@ export const FILLED_PRESET = { petals: 5, middle: 4, inner: 3, bud: 2, sepals: 1
 
 export function flowerKey(raw) {
   return Object.prototype.hasOwnProperty.call(FLOWER_DESIGNS, raw) ? raw : DEFAULT_FLOWER;
+}
+
+// The line, detail and background heights one drawing has (a drawing without details has no
+// slider for them), labelled as that drawing names them.
+export function basePartsOf(flower) {
+  const d = FLOWER_DESIGNS[flowerKey(flower)];
+  return BASE_PARTS.filter((b) => b.code !== 'E' || d.labels.E).map((b) => (b.code === 'E' ? { ...b, label: d.labels.E } : b));
 }
 
 // The fillable parts of one drawing, labelled as that drawing names them.

@@ -17,15 +17,7 @@ const FLOWERS = Object.freeze({
   generate: generateFlower,
   Controls: FlowerControls,
   defaultToken: DEFAULT_TOKEN,
-  intro: (
-    <>
-      <h1 className="text-2xl mb-4">flowers</h1>
-      <p className="text-sm opacity-75 mb-3 max-w-3xl">
-        The weekly flower. Pick a drawing, fill its parts and set their heights, check the preview, then commit.
-        A parcel that is already terraformed is returned to daydream first, in the commit panel.
-      </p>
-    </>
-  ),
+  intro: <h1 className="text-2xl mb-4">flowers</h1>,
   footer: null,
 });
 
