@@ -2,7 +2,7 @@ import Header from '@/components/Header';
 import { Footer } from '@/components/shared';
 
 export const metadata = {
-  title: 'How it works',
+  title: 'Info',
   description:
     'How the Terraform mandala site works: heightmaps and committing a drawing to a dreaming parcel, seals (what each kind stores, the format, the on-chain readers), and how to turn on a parcel’s antenna.',
   alternates: { canonical: 'https://terraformmandala.xyz/info' },
@@ -28,9 +28,10 @@ function EtherscanLink({ href, children }) {
   );
 }
 
-function Part({ id, title, children }) {
+// The first part opens the page (James, 2026-12-07: no page title or link row above it), so it has no rule over it.
+function Part({ id, title, first = false, children }) {
   return (
-    <section id={id} className="mt-12 pt-6 border-t border-current border-opacity-10 scroll-mt-24">
+    <section id={id} className={first ? 'scroll-mt-24' : 'mt-12 pt-6 border-t border-current border-opacity-10 scroll-mt-24'}>
       <h2 className="text-xl mb-4">{title}</h2>
       <div className="text-sm opacity-80 leading-relaxed flex flex-col gap-3">{children}</div>
     </section>
@@ -54,14 +55,7 @@ export default function InfoPage() {
     <div className="content-wrapper">
       <Header />
       <main className="px-6 flex-1 max-w-3xl">
-        <h1 className="text-2xl mb-4">how it works</h1>
-        <nav className="text-sm opacity-75 flex gap-4 flex-wrap">
-          <a href="#mandala">[the mandala]</a>
-          <a href="#seals">[seals]</a>
-          <a href="#antenna">[antenna]</a>
-        </nav>
-
-        <Part id="mandala" title="The mandala">
+        <Part id="mandala" title="Mandalas" first>
           <p>
             A Terraforms parcel&apos;s drawing is a <strong>heightmap</strong>: 1,024 digits, 32 rows of 32, each cell a
             height from 0 to 9 (9 is an empty cell). While a parcel is dreaming, its owner, or the wallet they have

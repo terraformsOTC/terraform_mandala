@@ -1,6 +1,6 @@
 'use client';
 
-import { FLOWER_DESIGNS, FLOWER_KEYS, BASE_PARTS, FILLED_PRESET, fillPartsOf, defaultFlowerParams } from '@/lib/flowers';
+import { FLOWER_DESIGNS, FLOWER_KEYS, FILLED_PRESET, basePartsOf, fillPartsOf, defaultFlowerParams } from '@/lib/flowers';
 
 // The /flowers page's panel (James, 2026-12-07): pick a drawing, then set the height of its lines,
 // line ends and background, and fill each part (petals, bud, leaves ...) at its own height.
@@ -48,8 +48,7 @@ export default function FlowerControls({ params, onChange }) {
       </div>
 
       <div className="flex flex-col gap-2 text-xs">
-        <span className="opacity-60 uppercase tracking-wider">drawing</span>
-        {BASE_PARTS.map((b) => (
+        {basePartsOf(params.flower).map((b) => (
           <HeightRow key={b.key} label={b.label} value={params[b.key]} def={b.def} onChange={(v) => update({ [b.key]: v })} />
         ))}
       </div>

@@ -5,8 +5,8 @@
 export const FLOWER_DESIGNS = {
   "rose": {
     label: "rose",
-    desc: "the table's rose: spiral bud, two rings of petals, stem and leaves",
-    labels: {"P": "outer petals", "Q": "inner petals", "B": "bud", "F": "leaves"},
+    desc: "spiral bud, two rings of petals, stem and leaves",
+    labels: {"P": "outer petals", "Q": "inner petals", "B": "bud", "F": "leaves", "E": "leaf veins and thorns"},
     map: [
       "................................",
       "................................",
@@ -84,7 +84,7 @@ export const FLOWER_DESIGNS = {
   "rosebud": {
     label: "long-stemmed rose",
     desc: "from the side: rolled bud, petals, sepals, three leaves",
-    labels: {"P": "side petals", "Q": "front petal", "B": "bud", "S": "sepals", "F": "leaves"},
+    labels: {"P": "side petals", "Q": "front petal", "B": "bud", "S": "sepals", "F": "leaves", "E": "leaf veins and thorns"},
     map: [
       "................................",
       "................................",
@@ -122,8 +122,8 @@ export const FLOWER_DESIGNS = {
   },
   "tulip": {
     label: "tulip",
-    desc: "the table's tulip: three-petal cup, two sweeping leaves",
-    labels: {"P": "side petals", "Q": "front petal", "F": "leaves"},
+    desc: "three-petal cup, two sweeping leaves",
+    labels: {"P": "side petals", "Q": "front petal", "F": "leaves", "E": "veins"},
     map: [
       "................................",
       "................................",
@@ -162,7 +162,7 @@ export const FLOWER_DESIGNS = {
   "tulip-trio": {
     label: "three tulips",
     desc: "three heights, stems gathered at the foot",
-    labels: {"P": "side petals", "Q": "front petals", "F": "leaves"},
+    labels: {"P": "side petals", "Q": "front petals", "F": "leaves", "E": "veins"},
     map: [
       "................................",
       "................................",
@@ -201,7 +201,7 @@ export const FLOWER_DESIGNS = {
   "tulip-open": {
     label: "open tulip",
     desc: "opened flat, from above: six petals round the stamens",
-    labels: {"P": "outer petals", "Q": "inner petals", "B": "centre", "F": "leaves"},
+    labels: {"P": "outer petals", "Q": "inner petals", "B": "centre", "F": "leaves", "E": "leaf veins and stamens"},
     map: [
       "................................",
       "..............LLLL..............",
