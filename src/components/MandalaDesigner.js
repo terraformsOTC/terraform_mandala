@@ -27,6 +27,7 @@ export default function MandalaDesigner({
   onAntennaChange,
   walletAddress,
   variant = 'mandala',   // 'seal': the seal maker at /seal/make (the seal pattern alone)
+  plugin = null,         // a page's own drawings and controls (DesignerWithPlugin; /flowers)
 }) {
   // The antenna shown: the user's choice, else the parcel's own. The preview and the GIF
   // export both get the parcel data with ANTENNA switched to match.
@@ -42,11 +43,11 @@ export default function MandalaDesigner({
   useEffect(() => setParcelRenderer(animData?.parcelRenderer), [animData?.tokenId, animData?.parcelRenderer]);
   const generated = useMemo(() => {
     try {
-      return generateMandala(params);
+      return plugin ? plugin.generate(params) : generateMandala(params);
     } catch (err) {
       return { error: err.message, heightmap: null };
     }
-  }, [params]);
+  }, [params, plugin]);
 
   // Make MathcastlesRemix-Regular/Extra available to the meta panel by
   // extracting the @font-face rules from the parcel's HTML and injecting
@@ -69,7 +70,9 @@ export default function MandalaDesigner({
     >
       <div className="flex flex-col gap-4">
         <h2 className="text-lg opacity-90">[animation controls]</h2>
-        <MandalaControls params={params} onChange={onParamsChange} lastCommit={lastCommit} variant={variant} />
+        {plugin
+          ? <plugin.Controls params={params} onChange={onParamsChange} />
+          : <MandalaControls params={params} onChange={onParamsChange} lastCommit={lastCommit} variant={variant} />}
         <HeightmapInspector heightmap={generated.heightmap} part="array" />
         <CommitPanel
           tokenId={animData?.tokenId}
