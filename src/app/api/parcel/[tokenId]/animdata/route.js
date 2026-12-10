@@ -43,7 +43,7 @@ export async function GET(req, { params }) {
         blade: requested === 'v0' ? null : meta.blade,
         isUnminted: true,
         html: data.html,
-      });
+      }, { headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=600' } });
     }
 
     const c = getContract();
@@ -74,7 +74,7 @@ export async function GET(req, { params }) {
       chroma: meta.chroma,
       isUnminted: false,
       html: previewHtml,
-    });
+    }, { headers: { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=120' } });
   } catch (err) {
     console.error('[animdata]', err.message);
     return NextResponse.json({ error: 'failed to fetch parcel data' }, { status: 500 });

@@ -120,7 +120,10 @@ export async function fetchUnmintedAnimData(tokenId, { renderer = 'v2' } = {}) {
 }
 
 async function fetchEstimator(id) {
-  const res = await fetch(`${ESTIMATOR_API_URL}/unminted/search?id=${id}`, { cache: 'no-store' });
+  const res = await fetch(`${ESTIMATOR_API_URL}/unminted/search?id=${id}`, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(12_000),
+  });
   if (!res.ok) throw new Error(`estimator unminted lookup failed (${res.status})`);
   return res.json();
 }

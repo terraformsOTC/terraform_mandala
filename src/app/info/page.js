@@ -104,10 +104,10 @@ export default function InfoPage() {
             <li><strong>List</strong>: the Merkle root of salted lines, so each line can be revealed alone.</li>
           </ul>
           <p>
-            <strong>In the grain</strong> (the flower layouts), each cell&apos;s parity, odd or even, is one bit. A public
+            <strong>In the grain</strong> (the flower, sunflower, and small-drawing layouts), each cell&apos;s parity, odd or even, is one bit. A public
             syndrome-trellis code reads a 48 to 112-byte frame from those bits, and sealing moves the fewest speckles
             by one height, so the drawing stays as drawn. The flower is parcel #6454&apos;s; a sealed message goes in
-            the sunflower, whose larger field holds it.
+            the sunflower or a small-drawing layout, whose larger field holds it.
           </p>
           <p>
             <strong>In the digits</strong> (the symmetric layouts), the frame is written as one decimal number and repeated
