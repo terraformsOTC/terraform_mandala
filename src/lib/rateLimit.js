@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server.js';
 
 // Lightweight in-memory fixed-window rate limiter for the API routes.
 //
@@ -12,11 +12,14 @@ const buckets = new Map(); // key -> { count, windowStart }
 const MAX_KEYS = 10_000; // bound memory: sweep expired entries past this size
 
 export function clientIp(req) {
-  return (
-    req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-    req.headers.get('x-real-ip') ||
-    'unknown'
-  );
+  // Prefer Vercel's edge-set x-real-ip, then the rightmost proxy-appended IP in
+  // x-vercel-forwarded-for / x-forwarded-for (leftmost entries are client-spoofable).
+  const real = req.headers.get('x-real-ip')?.trim();
+  if (real) return real;
+  const vff = req.headers.get('x-vercel-forwarded-for')?.split(',').pop()?.trim();
+  if (vff) return vff;
+  const xff = req.headers.get('x-forwarded-for')?.split(',').pop()?.trim();
+  return xff || 'unknown';
 }
 
 // Returns { limited: boolean, retryAfter?: seconds }. Counts the call when allowed.
@@ -25,8 +28,11 @@ export function rateLimit(key, { max, windowMs }) {
   const entry = buckets.get(key);
 
   if (!entry || now - entry.windowStart > windowMs) {
-    if (buckets.size > MAX_KEYS) {
+    if (entry) buckets.delete(key);
+    if (buckets.size >= MAX_KEYS) {
       for (const [k, v] of buckets) if (now - v.windowStart > windowMs) buckets.delete(k);
+      // Hard cap: if flooded with fresh spoofed keys inside one window, evict oldest.
+      while (buckets.size >= MAX_KEYS) buckets.delete(buckets.keys().next().value);
     }
     buckets.set(key, { count: 1, windowStart: now });
     return { limited: false };

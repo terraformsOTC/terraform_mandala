@@ -55,8 +55,9 @@ export default function SealDecoder() {
   const [answer, setAnswer] = useState(null);
   const fromLink = useRef(null);
 
-  async function decode(value = input) {
+  async function decode(value = input, { keepDigest = false } = {}) {
     setBusy(true); setError(null); setFound(null); setAnswer(null);
+    if (!keepDigest) setDigest('');
     try {
       const S = await loadSeal();
       const { heightmap, source } = await readInput(value, S);
@@ -104,7 +105,7 @@ export default function SealDecoder() {
     fromLink.current = given;
     setInput(target);
     setSecret(given.secret); setSalt(given.salt); setText(given.text); setItem(given.item); setDigest(given.digest);
-    decode(target).then((seal) => {
+    decode(target, { keepDigest: true }).then((seal) => {
       if (!seal) return;
       const can = (seal.mode === 'sealed' && given.secret) || (seal.mode === 'commitment' && given.salt && given.text)
         || (seal.mode === 'hash' && (given.text || given.digest)) || (seal.mode === 'list' && given.item);
@@ -115,6 +116,7 @@ export default function SealDecoder() {
 
   async function pickFile(f) {
     setFile(null);
+    setDigest('');
     if (!f) return;
     if (f.size > 256 * 1024 * 1024) { setAnswer({ ok: false, message: 'Files up to 256 MB.' }); return; }
     setFile({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
@@ -177,7 +179,7 @@ export default function SealDecoder() {
           {(seal.mode === 'commitment' || seal.mode === 'hash') && (
             <>
               <span className="opacity-75 break-all">{seal.mode === 'hash' ? 'SHA-256' : 'Fingerprint'}: <code>{seal.digest}</code></span>
-              <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="the revealed text, exactly" spellCheck={false} autoComplete="off" aria-label="revealed text" />
+              <textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); setDigest(''); }} placeholder="the revealed text, exactly" spellCheck={false} autoComplete="off" aria-label="revealed text" />
               <label className="flex flex-col gap-1 opacity-80">
                 <span className="text-xs opacity-60">…or the revealed file (read here, never uploaded)</span>
                 <input type="file" aria-label="revealed file" onChange={(e) => pickFile(e.target.files?.[0])} />

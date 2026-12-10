@@ -27,7 +27,7 @@ const FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 4
 export async function GET(req, { params }) {
   const { tokenId: rawTokenId } = await params;
   const tokenId = Number(rawTokenId);
-  if (!Number.isInteger(tokenId) || tokenId < 1 || tokenId > 11104) {
+  if (!Number.isInteger(tokenId) || tokenId < 1 || tokenId > 9911) {
     return new NextResponse('invalid tokenId', { status: 400 });
   }
   // Mostly served from the 5-min cache; the limit only bites a cold-cache flood

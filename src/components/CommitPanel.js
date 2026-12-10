@@ -102,18 +102,27 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
   };
 
   const confirm = async () => {
+    const run = runId.current;
+    const current = () => run === runId.current;
     setStage('signing');
     try {
       const { sendMigrate, sendDream, sendCommit, verifyMigrate, verifyDream, verifyCommit } = await loadCommit();
+      if (!current()) return;
       const tx = mode === 'migrate'
         ? await sendMigrate(prepared, walletAddress)
         : mode === 'dream'
           ? await sendDream(prepared, walletAddress)
           : await sendCommit(prepared, walletAddress);
-      setTxHash(tx.hash);
-      setStage('pending');
+      if (current()) {
+        setTxHash(tx.hash);
+        setStage('pending');
+      }
       const receipt = await tx.wait();
       if (receipt.status !== 1) throw new CommitError('The transaction was mined but reverted. Nothing changed on the parcel.');
+      if (mode === 'commit') {
+        onCommitted?.({ txHash: tx.hash, tokenId, heightmap, blockNumber: receipt.blockNumber });
+      }
+      if (!current()) return;
       // The transaction is in. From here a failure is in double-checking it, not
       // in the transaction itself, and is reported that way.
       setMessage(`Mined in block ${receipt.blockNumber}. Checking the result on-chain…`);
@@ -122,6 +131,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
         if (mode === 'migrate') {
           const to = prepared.to;
           const check = await verifyMigrate(prepared, receipt.blockNumber);
+          if (!current()) return;
           if (check.ok) onParcelRendererChange?.(to);
           setMessage(
             check.ok
@@ -132,6 +142,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
         }
         if (mode === 'dream') {
           const check = await verifyDream(prepared, receipt.blockNumber);
+          if (!current()) return;
           setMessage(
             check.ok
               ? `Parcel #${tokenId} is back in ${STATUS_NAMES[check.status]} mode and shows a blank canvas until you commit the mandala.`
@@ -139,19 +150,21 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
           );
           return;
         }
-        onCommitted?.({ txHash: tx.hash, tokenId, heightmap, blockNumber: receipt.blockNumber });
         const check = await verifyCommit(prepared, receipt.blockNumber);
+        if (!current()) return;
         setMessage(
           check.ok
             ? `Committed. Parcel #${tokenId} is now ${STATUS_NAMES[check.status]} and the chain holds exactly this heightmap.`
             : `The transaction succeeded, but the read-back did not match (status ${STATUS_NAMES[check.status]}, canvas ${check.canvasOk ? 'matches' : 'differs'}). Check the parcel on Etherscan.`,
         );
       } catch (err) {
+        if (!current()) return;
         setMessage(
           `The transaction succeeded (block ${receipt.blockNumber}), but the site could not double-check the result through your wallet's connection (${err?.shortMessage || err?.message || err}). Check it on Etherscan.`,
         );
       }
     } catch (err) {
+      if (!current()) return;
       // 4001 / ACTION_REJECTED: the user declined in their wallet.
       if (err?.code === 'ACTION_REJECTED' || err?.code === 4001 || err?.info?.error?.code === 4001) {
         setStage('confirm');
