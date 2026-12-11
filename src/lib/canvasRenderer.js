@@ -75,7 +75,8 @@ async function loadFonts(faces, fontPx = 14) {
   for (const f of faces) {
     let alreadyLoaded = false;
     for (const existing of document.fonts) {
-      if (existing.family === f.family) { alreadyLoaded = true; break; }
+      const fam = existing.family.replace(/^['"]|['"]$/g, '');
+      if (fam === f.family && existing.status === 'loaded') { alreadyLoaded = true; break; }
     }
     if (alreadyLoaded) { loaded.push(f.family); continue; }
     try {
@@ -189,19 +190,20 @@ function parseKeyframes(html) {
   return stops;
 }
 
-function parseClassAnimations(html) {
-  // Matches .X{animation:x 8000ms 2000ms linear alternate both infinite;}
-  // Some on-chain renderers also patch animation-timing-function: steps(1) via cssMod;
-  // we apply the same patch below based on CHROMA/ZONE.
+export function parseClassAnimations(html) {
+  // Matches both smooth alternating rules (.X{animation:x 8000ms 2000ms linear alternate both infinite;})
+  // and stepped Hyper/Pulse rules (.X{animation:x 300ms 120ms steps(1) infinite;}), where omitting
+  // animation-direction defaults to `normal`. Some on-chain renderers also patch
+  // animation-timing-function: steps(1) via cssMod; we apply that patch below based on CHROMA/ZONE.
   const animClasses = {};
-  const re = /\.([a-j])\s*\{\s*animation\s*:\s*x\s+(\d+)ms\s+(\d+)ms\s+(linear|steps\(\s*\d+\s*\))\s+(alternate|normal)/g;
+  const re = /\.([a-j])\s*\{\s*animation\s*:\s*x\s+(\d+)ms\s+(\d+)ms\s+(linear|steps\(\s*\d+\s*\))(?:\s+(alternate|normal))?/g;
   let m;
   while ((m = re.exec(html)) !== null) {
     animClasses[m[1]] = {
       dur: Number(m[2]),
       delay: Number(m[3]),
       timing: m[4].startsWith('steps') ? 'steps' : 'linear',
-      direction: m[5],
+      direction: m[5] || 'normal',
     };
   }
   return animClasses;
@@ -242,12 +244,16 @@ export function parseBaseFontPx(html) {
   return px >= 6 && px <= 64 ? px : 14;
 }
 
+export function parseIsBold(html) {
+  return Boolean(html && /\.r\s*\{[^}]*?font-weight\s*:\s*bold/i.test(html));
+}
+
 // V0 doesn't expose BIOMECODE — it builds charSet from the DOM-rendered
 // .a–.i cell content at runtime. Parse those characters straight from the
 // HTML so we can mirror the same construction here.
 function parseChars(html) {
   const chars = {};
-  for (const m of html.matchAll(/<p class='([a-j])'>([^<]*)<\/p>/g)) {
+  for (const m of html.matchAll(/<p class=['"]([a-j])['"]>([^<]*)<\/p>/g)) {
     if (chars[m[1]] === undefined) chars[m[1]] = m[2];
   }
   return chars;
@@ -439,6 +445,7 @@ export async function prepareRenderer(html, opts = {}) {
   const staticColors = parseStaticColors(html);
   const bg = parseBgColor(html);
   const baseFontPx = parseBaseFontPx(html);
+  const isBold = parseIsBold(html);
   const { charSet, mainSet, drive, coreCharsetLength } = constants.version === 'v0'
     ? buildCharSetsV0(constants, parseChars(html), isOrigin, opts.heightmap)
     : buildCharSets(constants, isOrigin);
@@ -463,6 +470,7 @@ export async function prepareRenderer(html, opts = {}) {
     staticColors,
     bg,
     baseFontPx,
+    isBold,
     charSet,
     mainSet,
     drive,
@@ -555,10 +563,11 @@ export function renderFrame(ctx, state, heightmap, timeMs, opts = {}) {
   // that ratio to our cell so block/shade glyphs fill the cell the same way they
   // do on-chain — assuming 14px here under-sized every other biome and opened gaps.
   const fontPx = Math.max(6, Math.round(cellH * ((state.baseFontPx || 14) / 16)));
+  const weight = state.isBold ? 'bold ' : '';
 
   ctx.fillStyle = state.bg || '#000';
   ctx.fillRect(0, 0, width, height);
-  ctx.font = `${fontPx}px ${state.fontFamilyCss}`;
+  ctx.font = `${weight}${fontPx}px ${state.fontFamilyCss}`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
   // Force the browser to actually parse the font string before we start
@@ -576,9 +585,9 @@ export function renderFrame(ctx, state, heightmap, timeMs, opts = {}) {
   // instead makes it look solid/dense and leaves thin gaps between columns. We
   // mirror the bump, scaled to the canvas cell the same way as the base size.
   const isOrigin = state.constants.MODE === 3 || state.constants.MODE === 4;
-  const baseFont = `${fontPx}px ${state.fontFamilyCss}`;
+  const baseFont = `${weight}${fontPx}px ${state.fontFamilyCss}`;
   const bladeFontPx = Math.max(6, Math.round(cellH * ((isOrigin ? 18 : 22) / 16)));
-  const bladeFont = `${bladeFontPx}px ${state.fontFamilyCss}`;
+  const bladeFont = `${weight}${bladeFontPx}px ${state.fontFamilyCss}`;
 
   const airship = 0.1 * timeMs;
   const charSetLen = state.charSet.length;
