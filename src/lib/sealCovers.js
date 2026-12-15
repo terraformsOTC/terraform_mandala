@@ -1,4 +1,4 @@
-// The drawings a grain seal hides in (the maintainer, 2026-11-19: "We are only going with messages encoded
+// The drawings a grain seal hides in (2026-11-19: "We are only going with messages encoded
 // in grain"; "keep the flower the same size as before for unencrypted messages, and only use the
 // smaller one when a user wants to encrypt something, so in effect we have 2 different, but similar
 // looking flower drawings"). Both are parcel #6454's flower (glyphs › mathcastles › #6454): its outer
@@ -10,12 +10,12 @@
 //               field (~800 cells) holds a sealed message of up to 53 bytes. Speckled at p = 0.5, so a
 //               seal leaves the speckle as dense as it was, and always sealed in a 96-byte frame, so a
 //               sealed flower reads the same whatever the message's length. Its drawing differs for
-//               every seal (the maintainer, 2026-11-19: "implement a range of changes to the flowers within the
+//               every seal (2026-11-19: "implement a range of changes to the flowers within the
 //               bounds you've just set, so each flower drawing for a sealed secret is in fact
 //               different"): one of MINI_FLOWER_VARIANTS tweaks of it, below.
 //   mini-<id>   (2026-12-03, a test the maintainer asked for: "add mini versions of the glyphs we have") a small drawing:
 //               a designer glyph or math drawing at about the sunflower's scale (miniGlyphs.js), named without
-//               "mini" (the maintainer: "remove the 'mini' prefix"). Its ground, every 8, is the field, speckled at p = 0.5;
+//               "mini" ("remove the 'mini' prefix"). Its ground, every 8, is the field, speckled at p = 0.5;
 //               the drawing's height and its edge speckle's are the maker's to set (miniCover.js). Every kind
 //               fits (a 96-byte frame at most), and a sealed message is always sealed at 96, as in the sunflower.
 // A cover's speckle is fresh for every seal (and redrawn when a seal does not fit it); decoding

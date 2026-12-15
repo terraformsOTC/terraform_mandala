@@ -1,4 +1,4 @@
-// Parse a Terraforms tokenURI's JSON, tolerating the v2 renderer's unescaped HTML (the maintainer, 2026-12-02).
+// Parse a Terraforms tokenURI's JSON, tolerating the v2 renderer's unescaped HTML (2026-12-02).
 //
 // From 2026-12-17 19:04:09 UTC (1639749489 + 157784760: a 5-year constant where the comment above it says 50)
 // TokenURI v2 puts the parcel's whole HTML page into `animation_url` unescaped, so every v2 parcel's document stops

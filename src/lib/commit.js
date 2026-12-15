@@ -21,7 +21,7 @@
 //
 // The commit also requires the parcel to render with the renderer the preview
 // showed — v0 (index 0) or v2 (index 2) — so the mandala looks on-chain as it did
-// on the site. Until 2026-11-17 only v2 was allowed; the maintainer: some owners want to
+// on the site. Until 2026-11-17 only v2 was allowed; some owners want to
 // keep creating in the v0 style. A parcel on another renderer than the preview's
 // is offered the switch to it — the migration to v2, or since 2026-11-17 the switch
 // back to v0 (v1, which the site cannot preview, gets either): its own transaction
@@ -296,7 +296,7 @@ export async function verifyCommit(prepared, blockNumber) {
 //
 // The site sends it for ONE parcel and exactly two targets: index 2, the
 // migration to v2 (since 2026-10-05), and index 0, the switch back to v0 (since
-// 2026-11-17; the maintainer: for owners who want to create in the v0 style). On a mainnet
+// 2026-11-17; for owners who want to create in the v0 style). On a mainnet
 // fork the switch's only state change is that one storage write, traced opcode by
 // opcode (~/ops/mandala-tx-tests/test-switch-fork.mjs).
 
@@ -529,7 +529,7 @@ export async function verifyDream(prepared, blockNumber) {
 // had ever called: setAttunement(uint256 tokenId, int256 attunement) on Terraforms'
 // v2 metadata contract, TerraformsTokenURI_v2_0 behind its proxy (verified source;
 // selector 0xf68a102a, present in the implementation's bytecode, checked 2026-11-25).
-// Since 2026-11-26 (the maintainer) also on the v1 metadata contract, TerraformsTokenURI_v1_0
+// Since 2026-11-26 also on the v1 metadata contract, TerraformsTokenURI_v1_0
 // behind its own proxy: the same function, require and event, in a separate store
 // (verified source; selector present in its implementation's bytecode, checked
 // 2026-11-26). v1's code can be upgraded until 24 Dec 2026, 00:11:47 UTC and is

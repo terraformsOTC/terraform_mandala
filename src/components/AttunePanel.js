@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CommitError } from '@/lib/commitShared';
 import { TOKEN_URI_V1_ADDRESS, TOKEN_URI_V2_ADDRESS } from '@/lib/addresses';
 
-// /attune (the maintainer, 2026-11-25): set a parcel's attunement, the whole number its owner
+// /attune (2026-11-25): set a parcel's attunement, the whole number its owner
 // can store on Terraforms' v2 metadata contract and, since 2026-11-26, separately on
 // the v1 one. The page is unlinked on purpose. Its one write is lib/commit.js's
 // sendAttune, behind the same stages as the commit panel: checks with a visible

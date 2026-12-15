@@ -21,11 +21,11 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
   const isEscher = params.algorithm === 'escher';
   const isExperimental = params.algorithm === 'experimental';
   const isSeal = params.algorithm === 'seal';
-  // The Eye of Horus / Ra has a 2x2 pupil at its own height (the maintainer, 2026-11-13).
+  // The Eye of Horus / Ra has a 2x2 pupil at its own height (2026-11-13).
   const hasPupil = isGlyphs && normalizeGlyphSet(params.glyphSet) === 'hieroglyphs'
     && ['horus', 'ra'].includes(figureFor('hieroglyphs', params.figure));
   // The mathcastles glyphs are drawn as dreamt (2026-11-18), no grain; since 2026-12-02 their background and
-  // drawing heights can be set (the maintainer: "toggle the background and drawing heights for these glyphs").
+  // drawing heights can be set ("toggle the background and drawing heights for these glyphs").
   const isDreamt = isGlyphs && isDreamtGlyphSet(params.glyphSet);
   const dreamOwn = isDreamt ? dreamHeights(figureFor('mathcastles', params.figure)) : null;
   const escher = ESCHER_DESIGNS[params.escherDesign] ? params.escherDesign : Object.keys(ESCHER_DESIGNS)[0];
@@ -34,7 +34,7 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
   return (
     <div className="flex flex-col gap-4">
       {/* The seed only matters where something is random: not for the escher designs
-          (fixed drawings), and for the glyphs only when grain is on (the maintainer, 2026-11-12:
+          (fixed drawings), and for the glyphs only when grain is on (2026-11-12:
           hide controls that don't change the drawing). */}
       {!isEscher && !isExperimental && !isSeal && !(isGlyphs && (!params.grain || isDreamt)) && (
       <Field label="seed">
@@ -236,7 +236,7 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
   );
 }
 
-// The pattern menu (the maintainer, 2026-11-12): the button rows had filled the column, so the
+// The pattern menu (2026-11-12): the button rows had filled the column, so the
 // choices are now up to three dropdowns, each narrowing the one before —
 //   classic  › symmetry (2-, 4-, 8-fold)
 //   rings    › concentric / wheel
@@ -252,10 +252,10 @@ export default function MandalaControls({ params, onChange, lastCommit, variant 
 //              none (in the digits, a sealed message needs four-fold or less; mirror and half-turn left the
 //              menu 2026-12-03)
 // Picking a higher level resets the levels under it to their first choice.
-// The seal is not one of the heightmap patterns since 2026-11-19 (the maintainer: "separate the seal
+// The seal is not one of the heightmap patterns since 2026-11-19 ("separate the seal
 // function out from the normal heightmaps"): the seal maker (/seal/make) shows only its layout (its
 // mode is the maker's step 1 since 2026-12-02), and the heightmap designer's pattern menu leaves the seal out.
-// The pattern menu's first level: escher and experimental are one entry (2026-12-03), "math" (the maintainer, the same day:
+// The pattern menu's first level: escher and experimental are one entry (2026-12-03), "math" (the same day:
 // "rename drawings to math").
 const MENU_PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'math'];
 

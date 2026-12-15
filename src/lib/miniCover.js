@@ -1,4 +1,4 @@
-// The small drawings' two heights in the seal maker (the maintainer, 2026-12-03: "For all remaining options add height
+// The small drawings' two heights in the seal maker (2026-12-03: "For all remaining options add height
 // sliders like the for the sunflower. Also add edge speckles with a seperate height slider ... so users can toggle
 // two seperate heights for the mini seal drawings left"):
 //   drawing  every cell of the figure. It moves as a whole, as the sunflower's petals do (its steps kept until they

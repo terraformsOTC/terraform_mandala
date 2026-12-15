@@ -2,7 +2,7 @@
 
 import { SEAL_MODE_LABELS } from './SealControls';
 
-// Step 1 of the seal maker (the maintainer, 2026-12-02: streamline the seal flow): what to seal, in plain words, with the
+// Step 1 of the seal maker (2026-12-02: streamline the seal flow): what to seal, in plain words, with the
 // kind's own name beneath. It sets the same params.sealMode the panel's seal used to pick from a "mode" menu.
 const KINDS = [
   { mode: 'inscription', title: 'a public message', body: 'Anyone can read it, straight from the parcel.' },

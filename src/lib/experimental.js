@@ -1,4 +1,4 @@
-// The "experimental" drawings (the maintainer, 2026-11-17): the heightmap exploration's winners and
+// The "experimental" drawings (2026-11-17): the heightmap exploration's winners and
 // runners-up (~/ops/mandala-explore, rounds 1-3), drawn cell for cell as explored. Since 2026-12-03
 // they share the designer's "drawings" menu with the escher designs, by category (drawings.js). The
 // drawings themselves are fixed (experimentalDesigns.js, generated); three transforms let

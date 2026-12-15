@@ -1,4 +1,4 @@
-// The private /flowers page (the maintainer, 2026-12-07): the weekly flower drawings for parcel #7800,
+// The private /flowers page (2026-12-07): the weekly flower drawings for parcel #7800,
 // riffs on the rose and the tulip, each part's height set by a slider before the commit.
 // Imported only by FlowersApp, so none of this reaches the public pages' bundles.
 //

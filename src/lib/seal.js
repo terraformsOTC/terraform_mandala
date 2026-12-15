@@ -1,5 +1,5 @@
 // Terraform seals (TFS1): a message, a sealed message, a commitment, a plain SHA-256 hash or
-// a committed list written into a Terraforms heightmap (the maintainer, 2026-11-17: "commit a secret in
+// a committed list written into a Terraforms heightmap (2026-11-17: "commit a secret in
 // the form of a drawing ... publish a decoder ... a play on the zero knowledge theme").
 //
 // Self-contained on purpose: no imports, only the platform's WebCrypto and compression

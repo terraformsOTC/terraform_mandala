@@ -8,7 +8,7 @@ export const metadata = {
   alternates: { canonical: 'https://terraformmandala.xyz/info' },
 };
 
-// One page for the explanations (the maintainer, 2026-12-02: "move all of the 'How it works / What each kind stores' content
+// One page for the explanations (2026-12-02: "move all of the 'How it works / What each kind stores' content
 // into a separate section ... cover the mandala, seal, and antenna information. We can group it all together").
 // The seal section is what /seal (now /seal/decode) used to carry under the decoder; the antenna section is the
 // former /antenna page (a mirror of terraformsantenna.info), which next.config.js redirects here. Read-only: this
@@ -28,7 +28,7 @@ function EtherscanLink({ href, children }) {
   );
 }
 
-// The first part opens the page (the maintainer, 2026-12-07: no page title or link row above it), so it has no rule over it.
+// The first part opens the page (2026-12-07: no page title or link row above it), so it has no rule over it.
 function Part({ id, title, first = false, children }) {
   return (
     <section id={id} className={first ? 'scroll-mt-24' : 'mt-12 pt-6 border-t border-current border-opacity-10 scroll-mt-24'}>

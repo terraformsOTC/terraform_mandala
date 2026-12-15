@@ -9,7 +9,7 @@ export const metadata = {
   alternates: { canonical: 'https://terraformmandala.xyz/seal' },
 };
 
-// The way in from the header's [seal] (the maintainer, 2026-12-02: "a very simple two option decision ... decode a seal, or
+// The way in from the header's [seal] (2026-12-02: "a very simple two option decision ... decode a seal, or
 // make a seal"; the decoder used to open here, "too much info too quickly"). How seals work is on /info#seals.
 const CHOICES = [
   {

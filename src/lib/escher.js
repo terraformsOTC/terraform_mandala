@@ -1,4 +1,4 @@
-// Escher-inspired heightmaps (the maintainer, 2026-11-12). Four full-canvas designs after M. C.
+// Escher-inspired heightmaps (2026-11-12). Four full-canvas designs after M. C.
 // Escher — whirlpools, path of life, droste, regular division — kept from a wider
 // experiment and redrawn the same day with fine (one-cell) lines and ramps of heights
 // rather than flat blocks: each height animates at its own phase, so a ramp makes the
@@ -60,8 +60,8 @@ function whirlpools([line, lo, hi, cross, eye]) {
     const dx = x, dy = y - cy;
     const rad = Math.max(Math.hypot(dx, dy), 0.3);
     // The centres fall between cells (the nearest cell centres are 0.90 away), so the eye
-    // radius must clear that: < 0.9 drew nothing and the eyes slider did nothing (the maintainer,
-    // 2026-11-12). 1.2 takes the 2 x 2 cells round each centre.
+    // radius must clear that: < 0.9 drew nothing and the eyes slider did nothing
+    // (2026-11-12). 1.2 takes the 2 x 2 cells round each centre.
     if (rad < 1.2) return eye;
     const th = Math.atan2(dy, dx) * (top ? 1 : -1);
     const lr = Math.log(rad);
@@ -90,7 +90,7 @@ function pathOfLife([line, aLo, aHi, bLo, bHi]) {
   });
 }
 
-// Droste: the parcel's frame inside itself, turned. the maintainer (2026-11-12) asked for it back
+// Droste: the parcel's frame inside itself, turned. Asked for back on 2026-11-12
 // toward the first drawing — two broad bands spiralling in, one plain — keeping a little
 // of the redraw: the other band carries a ramp across its width (so the animation still
 // zooms inward) and a fine line on its leading edge. The corner diagonals are gone.
@@ -131,7 +131,7 @@ function regularDivision([line, aLo, aHi, bLo, bHi, eye]) {
     }
     // The eye sits in the column just inside the head's base: further out (it was at
     // rho * 0.45) the head is too small at this scale for any cell there to clear the
-    // outline test, so the eye never drew and its slider did nothing (the maintainer, 2026-11-12).
+    // outline test, so the eye never drew and its slider did nothing (2026-11-12).
     if (Math.abs(x - ((i + 1) * P + 0.2)) < 0.6 && Math.abs(y - ((j + 0.5) * P - 0.5)) < 0.8) return eye;
     if (Math.abs(x - ((i + 1) * P - 0.6)) < 0.45 && Math.abs(y - ((j + 0.5) * P + 0.6)) < 2.0) return line - 1;
     const dist = Math.hypot(x - (i + 0.5) * P, y - (j + 0.5) * P) / (P * 0.75);
@@ -197,7 +197,7 @@ function along(x, y, [ax, ay], [bx, by]) {
   return ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy);
 }
 
-// ─── more tessellations (the maintainer, 2026-11-12: "be brave and experimental"; of four tried
+// ─── more tessellations (2026-11-12: "be brave and experimental"; of four tried
 // he kept penrose and cubes — alhambra stars and weave were removed the same day) ──
 // Penrose rhombs: the aperiodic tiling of thick (72°) and thin (36°) rhombs, built by de
 // Bruijn's pentagrid — every crossing of two of five families of parallel lines becomes a
@@ -208,7 +208,7 @@ function along(x, y, [ax, ay], [bx, by]) {
 // The equal offsets put a five-armed star of thick rhombs at the tiling's centre. Until
 // 2026-11-16 that centre sat on the parcel's middle, a cell corner, so the star's edge
 // along the vertical axis ran exactly between columns 15 and 16 and drew in neither: the
-// two arms beside it merged and the star looked lopsided (the maintainer: "make it 5-symmetry").
+// two arms beside it merged and the star looked lopsided ("make it 5-symmetry").
 // The star now sits on the centre of cell (16, 16) (PENROSE_CENTRE), that edge is one
 // column wide like the others, and the right half mirrors the left exactly. A row is
 // 1.5 columns tall, so cells cannot turn by 72°; of the centres tried, this one makes

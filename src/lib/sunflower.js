@@ -106,7 +106,7 @@ export function miniFlowerRows(v) {
   return g.map((r) => r.join(''));
 }
 
-// The flowers' three parts (the maintainer, 2026-11-19: "toggle the petal and central seed bud heights
+// The flowers' three parts (2026-11-19: "toggle the petal and central seed bud heights
 // separately", then "There is an intermediate zone between the petals and the buds ... Can we toggle
 // this also?"). Found on the drawing before any gradient (so a petal's gradient 4s are not taken):
 //   bud     the hole (the enclosed 8s) and the creases (7) that shade it
