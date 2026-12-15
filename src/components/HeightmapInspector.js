@@ -5,7 +5,7 @@ import { encode, asciiViz } from '@/lib/heightmap';
 
 import { TERRAFORMS_ADDRESS } from '@/lib/addresses';
 
-// part: 'ascii' (the visualisation, beside the preview since 2026-12-03: James, "level with the parcel animation
+// part: 'ascii' (the visualisation, beside the preview since 2026-12-03: "level with the parcel animation
 // preview"), 'array' (the uint256[16], in the controls column), or both when unset.
 export default function HeightmapInspector({ heightmap, part = null }) {
   const [copiedAll, setCopiedAll] = useState(false);

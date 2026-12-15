@@ -24,7 +24,7 @@ function rendererFromUrl(searchParams) {
   return searchParams?.get('renderer') === 'v0' ? 'v0' : 'v2';
 }
 
-// The designer, in two variants (James, 2026-11-19: "lets separate the seal function out from the
+// The designer, in two variants (2026-11-19: "lets separate the seal function out from the
 // normal heightmaps"): `mandala` at / (the heightmap patterns) and `seal` at /seal/make (the seal
 // maker: the seal pattern alone, its own wallet connect, parcel grid, preview and commit). Both
 // share the wallet, parcel and commit plumbing below; only the patterns, the URL parameters and
@@ -296,7 +296,7 @@ function DesignerInner({ variant, plugin = null }) {
           plugin.intro
         ) : isSealApp ? (
           <>
-            {/* Three steps (James, 2026-12-02: streamline the seal flow): what to seal, your parcel, then
+            {/* Three steps (2026-12-02: streamline the seal flow): what to seal, your parcel, then
                 write, seal and commit in the designer below. */}
             <h1 className="text-2xl mb-4">make a seal</h1>
             <p className="text-sm opacity-75 mb-2 max-w-3xl">
@@ -411,7 +411,7 @@ function StepHeading({ n, title }) {
   );
 }
 
-// The Nazca glyphs are our own drawings, so they credit no one (James, 2026-11-05).
+// The Nazca glyphs are our own drawings, so they credit no one (2026-11-05).
 function footerCredit(params) {
   if (params.algorithm === 'rings' && params.ringStyle === 'wheel') return <WheelCredit />;
   if (params.algorithm === 'seal') {
@@ -473,7 +473,7 @@ function FlowerCredit({ small, changed = false }) {
 }
 
 // The wheel ring style is after parcel #7463's dream; credit the wallet that first
-// committed a heightmap of this kind on-chain (James, 2026-10-29).
+// committed a heightmap of this kind on-chain (2026-10-29).
 const WHEEL_PIONEER = '0x8477344455943b36102d01a52bda22c558fd87a2';
 function WheelCredit() {
   return (
@@ -488,7 +488,7 @@ function WheelCredit() {
 }
 
 // The horus glyph copies this dreamt heightmap; credit its dreamer
-// (James, 2026-10-29).
+// (2026-10-29).
 const HORUS_DREAMER = '0x1a86c1b2727cb9f5f077b47314312bb036f1a0cb';
 const HORUS_HEIGHTMAP = 'https://terraformexplorer.xyz/heightmaps/a0488f38e2a753d5f80990c1a631e6414ef907b477a36df35b180d3f3f55d940';
 function HorusCredit() {

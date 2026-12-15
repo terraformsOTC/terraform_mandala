@@ -14,7 +14,7 @@ const EMPTY = '&#160;';
 // terraformed (4) for an origin parcel, whose extra glyph set depends on it. On both
 // renderers the HTML for these differs from the base the API fetched only in
 // `let MODE=N` and the cells (and on v2 the TIME constant, which changes with every
-// read). v0 is a commit preview too since 2026-11-17 (James: some
+// read). v0 is a commit preview too since 2026-11-17 (some
 // owners want to keep creating in the v0 style): byte for byte the v0 renderer's own
 // eth_call for the committed canvas. Its daydream mode, shown until then, animates
 // the same but lets the viewer paint on the cells, which a committed parcel doesn't.
@@ -45,7 +45,7 @@ export function antennaOf(animData) {
   return Number(m[1]) > 0 ? 'on' : 'off';
 }
 
-// The parcel data with its antenna switched for viewing (James, 2026-11-12). Only the
+// The parcel data with its antenna switched for viewing (2026-11-12). Only the
 // script's ANTENNA changes — the preview and the GIF export (canvasRenderer reads ANTENNA
 // from the same HTML) then animate as the parcel would with its antenna that way.
 export function withAntenna(animData, antenna) {

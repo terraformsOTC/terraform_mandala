@@ -5,7 +5,7 @@ import HeightRow from '@/components/HeightRow';
 import MessageControls from '@/components/MessageControls';
 import { CAKE, FLOWER_DESIGNS, FLOWER_KEYS, FILLED_PRESET, basePartsOf, fillPartsOf, defaultFlowerParams } from '@/lib/flowers';
 
-// The /flowers page's panel (James, 2026-12-07): pick a drawing, then set the height of its lines,
+// The /flowers page's panel (2026-12-07): pick a drawing, then set the height of its lines,
 // line ends and background, and fill each part (petals, bud, leaves ...) at its own height.
 export default function FlowerControls({ params, onChange }) {
   const update = (patch) => onChange({ ...params, ...patch });

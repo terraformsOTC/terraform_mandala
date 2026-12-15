@@ -56,24 +56,24 @@ export const DEFAULTS = {
                     // lines out of the ground; the Horus dream itself is 9 / 6 / 0
   glyphEdge: 6,
   glyphGround: 0,
-  glyphPupil: 4,    // the 2x2 pupil in the Eye of Horus / Ra (James, 2026-11-13); 0 sinks it
+  glyphPupil: 4,    // the 2x2 pupil in the Eye of Horus / Ra (2026-11-13); 0 sinks it
   figure: 'horus',   // the glyph within the set; each set has its own (figureFor)
   escherDesign: ESCHER_DEFAULT,
   escherTones: null, // null = the design's own default heights (escher.js)
-  experimentalDesign: EXPERIMENTAL_DEFAULT, // experimental.js (James, 2026-11-17)
+  experimentalDesign: EXPERIMENTAL_DEFAULT, // experimental.js (2026-11-17)
   expShift: 0,       // 0-7: drawn heights turned round by n
   expReverse: 0,     // 1: drawn heights flipped, so the motion runs the other way
   expGround: 0,      // 1: empty cells (9) become ground (0)
-  sealMode: 'commitment', // seal.js (James, 2026-11-17): commitment | sealed | inscription | list
-  sealSalt: 1,            // commitment only: 1 salted, 0 a plain SHA-256 (James: "add it as a toggle")
-  sealLayout: 'flower',   // flower (in its grain; James 2026-11-19, the default) | mini-<glyph> (grain) | eighth | quarter | pinwheel | plain
+  sealMode: 'commitment', // seal.js (2026-11-17): commitment | sealed | inscription | list
+  sealSalt: 1,            // commitment only: 1 salted, 0 a plain SHA-256 ("add it as a toggle")
+  sealLayout: 'flower',   // flower (in its grain; 2026-11-19, the default) | mini-<glyph> (grain) | eighth | quarter | pinwheel | plain
   sealHeightmap: null,    // the user's sealed drawing (never in the URL); null = the example
-  sealPetal: null,        // the flower's petal height (its top); null = as drawn (James, 2026-11-19)
+  sealPetal: null,        // the flower's petal height (its top); null = as drawn (2026-11-19)
   sealBud: null,          // the flower's bud (centre) height; null = as drawn
   sealCorona: null,       // the flower's corona (the ring between bud and petals) height; null = as drawn
-  sealDrawing: null,      // a small drawing's top height (miniCover.js; James, 2026-12-03); null = as drawn
+  sealDrawing: null,      // a small drawing's top height (miniCover.js; 2026-12-03); null = as drawn
   sealSpeckle: null,      // a small drawing's edge speckle height (the grain touching it); null = as drawn (the ground's, 8)
-  dreamBack: null,   // mathcastles glyphs: the background's height; null = as dreamt (James, 2026-12-02)
+  dreamBack: null,   // mathcastles glyphs: the background's height; null = as dreamt (2026-12-02)
   dreamDraw: null,   // mathcastles glyphs: the drawing's top height (the rest follow it); null = as dreamt
   grain: 0,          // 0 off, 1 on
   spokeCount: 3,
@@ -83,17 +83,17 @@ export const DEFAULTS = {
 
 export const TEMPLE_STYLES = ['cathedral', 'wat', 'ziggurat'];
 export const RING_STYLES = ['concentric', 'wheel'];
-// Glyph sets and the glyphs in each (James, 2026-11-12: the menu reads
+// Glyph sets and the glyphs in each (2026-11-12: the menu reads
 // glyphs > hieroglyphs > eye of horus / eye of ra / ankh / moon god / frog, glyphs > nazca > condor...).
 // 'horus' was the hieroglyph set's name until then; old links still open it.
-// mathcastles (James, 2026-11-18; #6454's flower 2026-11-19): dreams copied as dreamt, so their heights are fixed
+// mathcastles (2026-11-18; #6454's flower 2026-11-19): dreams copied as dreamt, so their heights are fixed
 // (no line / edge / ground sliders, no grain); see MATHCASTLES_DREAMS.
 export const GLYPH_SETS = ['hieroglyphs', 'nazca', 'mathcastles'];
 export const HIEROGLYPHS = ['horus', 'ra', 'ankh', 'moon', 'frog'];
 export const NAZCA_FIGURES = ['hummingbird', 'monkey', 'spider', 'condor'];
 export const MATHCASTLES_FIGURES = ['p1955', 'p7341', 'p6454'];
 export const GLYPH_FIGURES = { hieroglyphs: HIEROGLYPHS, nazca: NAZCA_FIGURES, mathcastles: MATHCASTLES_FIGURES };
-// The mathcastles dreams are named for what they show (James, 2026-12-02); they were #1955 / #7341 / #6454, the
+// The mathcastles dreams are named for what they show (2026-12-02); they were #1955 / #7341 / #6454, the
 // parcels they were dreamt on, which the footer credit still names.
 export const FIGURE_LABELS = { horus: 'eye of horus', ra: 'eye of ra', ankh: 'ankh', moon: 'moon god', frog: 'frog', p1955: 'Mathcastles logo', p7341: 'HyperCastle', p6454: 'Flower' };
 // A set drawn exactly as dreamt: its heights can't be set and grain doesn't apply.
@@ -102,7 +102,7 @@ export const PATTERNS = ['classic', 'rings', 'temple', 'glyphs', 'escher', 'expe
 export const SEAL_MODES = ['commitment', 'sealed', 'inscription', 'list'];
 // flower: hidden in the grain of #6454's flower (sealCovers.js; a sealed message uses the smaller
 // flower); mini-<glyph>: in the grain of a mini glyph (miniGlyphs.js, 2026-12-03); the others write the seal into
-// the digits. Mirror and half-turn left the maker on 2026-12-03 (James); seal.js still reads both.
+// the digits. Mirror and half-turn left the maker on 2026-12-03; seal.js still reads both.
 export const SEAL_LAYOUTS = ['flower', ...Object.keys(MINI_GLYPHS).map((id) => `mini-${id}`), 'eighth', 'quarter', 'pinwheel', 'plain'];
 export const isMiniSealLayout = (layout) => typeof layout === 'string' && layout.startsWith('mini-') && SEAL_LAYOUTS.includes(layout);
 // A sealed message needs more room than the eight-fold layout has (seal.js).
@@ -937,7 +937,7 @@ function generateZiggurat(rng, terraceCount, minHeight, peakHeight) {
 
 
 // ───────────────────────────────────────────────────────────────────────────
-// Wheel, a ring style: after parcel #7463's dream (James, 2026-10-29) — a spoked wheel seen from
+// Wheel, a ring style: after parcel #7463's dream (2026-10-29) — a spoked wheel seen from
 // above. A cone falls from the hub to the rim, a low hub sits at the centre, a
 // cross of tallest spokes runs one cell off each axis (so the cross itself turns),
 // thin diagonal spokes reach in from the corners, and spokeCount seeded spokes per
@@ -1056,7 +1056,7 @@ export function isFourFold(hm) {
 // ───────────────────────────────────────────────────────────────────────────
 // Horus, a glyph: the Eye of Horus heightmap dreamt by
 // 0x1a86c1b2727cb9f5f077b47314312bb036f1a0cb (terraformexplorer.xyz/heightmaps/
-// a0488f38…d940), copied cell for cell (James, 2026-10-29). It is drawn in three
+// a0488f38…d940), copied cell for cell (2026-10-29). It is drawn in three
 // heights — 9 the lines, 6 their soft edges, 0 the ground — and each is set freely
 // (line, edge, ground: 9/6/0 is the dream exactly); the lines never move. Dreams of
 // the same eye use other heights — lines 3 with edges 4 over grounds of 0, 1 or 6 —
@@ -1064,7 +1064,7 @@ export function isFourFold(hm) {
 // Eye 'ra' is the mirror image (the Eye of Ra faces the other way). Grain (off/on,
 // seeded) speckles the ground one height either side of it, never onto the line or
 // edge height, so the eye stays clean. No symmetry: it is a copy, plus one cell of our own:
-// the pupil 'P' at the centre of the iris (James, 2026-11-13), at its own height
+// the pupil 'P' at the centre of the iris (2026-11-13), at its own height
 // (glyphPupil, default 4; 0 sinks it): four cells, two by two (one cell until the same
 // day), centred in the six-cell-wide iris in both eyes (rows 12-13, columns 14-15).
 // ───────────────────────────────────────────────────────────────────────────
@@ -1105,16 +1105,16 @@ const HORUS_DREAM = [
 ].join('');
 
 // Nazca, the second glyph set: our own drawings of four Nazca geoglyphs, placed cell
-// by cell over aerial photographs (James, 2026-11-05), in the same three codes as
+// by cell over aerial photographs (2026-11-05), in the same three codes as
 // HORUS_DREAM. One row renders 1.5 columns tall, so a circle is 1.5 times as many
 // columns as rows. Each figure is turned to fill the tall parcel; a line needs a gap
 // of at least one cell to read as a line. Originals, so the footer credits no one.
-// Gradients (James, 2026-11-12: "increase their complexity ... by adding more gradients.
+// Gradients (2026-11-12: "increase their complexity ... by adding more gradients.
 // Don't go too far"): the lines are untouched; each area a line closes (body, head,
 // the monkey's spiral) is shaded by a ramp from its edge (2) to its middle (5), the open
 // desert left bare. ~/ops/mandala-nazca/round5/nazca_grad.py (`fill`; `echo` halos round
 // every line swamped the drawings).
-// The spider is symmetrical about column 15 (James, 2026-11-13): its left half mirrored onto
+// The spider is symmetrical about column 15 (2026-11-13): its left half mirrored onto
 // the right, which drops the shaded strip that had closed between two right-hand legs.
 const NAZCA_DREAMS = {
   hummingbird: [
@@ -1255,7 +1255,7 @@ const NAZCA_DREAMS = {
   ].join(''),
 };
 
-// The Ankh (James, 2026-11-12). Fourth drawing, the same day, after the moon god: traced
+// The Ankh (2026-11-12). Fourth drawing, the same day, after the moon god: traced
 // from the Noto Sans Egyptian Hieroglyphs Ankh by the moon god's method
 // (~/ops/mandala-nazca/ankh4/ankh4.py, `depth`; tracer ../trace.py) — framed to fill the
 // parcel's height, the glyph's own double lines one to two cells wide (9, 6 where a
@@ -1264,7 +1264,7 @@ const NAZCA_DREAMS = {
 // extruded up and right three steps like the third drawing's relief (side faces 4..2,
 // rimmed in 6). Earlier drawings: ankh.py, ankh2.py (relief in perspective), ankh3.py
 // (outline only against the ground).
-// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// One cell in from every edge since 2026-12-02 ("a margin around the drawings on the parcel. One line of
 // character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
 // connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const ANKH_DREAM = [
@@ -1303,17 +1303,17 @@ const ANKH_DREAM = [
 ].join('');
 
 // The moon god, Gardiner C22 𓁳 (U+13073): a seated falcon-headed god wearing the moon, a
-// crescent holding the full disk (James, 2026-11-12, in place of the Sower tried earlier
+// crescent holding the full disk (2026-11-12, in place of the Sower tried earlier
 // the same day: "copy the eye of horus for inspiration about how to frame the composition
 // and the line width"). Framed like the Eye of Horus — the figure fills the parcel's
 // height — in lines one to two cells wide (9), 6 where a stroke only grazes a cell, as
 // Horus uses it. A line drawing like Horus: the spaces the lines enclose are ground (0)
-// (James, 2026-11-12, after a version with ramps inside). Traced from the Noto Sans
+// (2026-11-12, after a version with ramps inside). Traced from the Noto Sans
 // Egyptian Hieroglyphs glyph (SIL OFL) by ~/ops/mandala-nazca/moon/moon.py (`lines`).
-// The one exception: the disk on its head is raised (James, 2026-11-13), shaded from its
+// The one exception: the disk on its head is raised (2026-11-13), shaded from its
 // rim (2) to its middle like the Nazca fills, and symmetric about column 17.5 (the traced
 // interior was lopsided; ~/ops/mandala-nazca/round9/moon_disk.py).
-// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// One cell in from every edge since 2026-12-02 ("a margin around the drawings on the parcel. One line of
 // character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
 // connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const MOON_DREAM = [
@@ -1351,14 +1351,14 @@ const MOON_DREAM = [
     '00000000000000000000000000000000',
 ].join('');
 
-// The frog, Gardiner I7 𓆏 (U+1318F), Heqet's sign (James, 2026-11-12: "add a drawing for
+// The frog, Gardiner I7 𓆏 (U+1318F), Heqet's sign (2026-11-12: "add a drawing for
 // 𓆏 like the falcon head god"). Traced like the moon god from the Noto Sans Egyptian
 // Hieroglyphs glyph (~/ops/mandala-nazca/frog/frog.py): wider than tall, so it fills the
 // parcel's width, stretched 1.3x in height; its strokes are finer than a cell at this
 // size, so lower ink thresholds keep them whole. A line drawing like Horus and the moon
-// god (James, 2026-11-12, after a version with ramps inside): enclosed spaces are ground,
+// god (2026-11-12, after a version with ramps inside): enclosed spaces are ground,
 // the eye one line cell placed by hand. frog.py `frog-lines`.
-// One cell in from every edge since 2026-12-02 (James: "a margin around the drawings on the parcel. One line of
+// One cell in from every edge since 2026-12-02 ("a margin around the drawings on the parcel. One line of
 // character cells is fine"): two pairs of the most alike neighbouring rows and columns merged, so every stroke stays
 // connected, and centred (~/ops/mandala-nazca/margin/shrink.mjs).
 const FROG_DREAM = [
@@ -1398,11 +1398,11 @@ const FROG_DREAM = [
 
 const HIEROGLYPH_DREAMS = { horus: HORUS_DREAM, ra: HORUS_DREAM, ankh: ANKH_DREAM, moon: MOON_DREAM, frog: FROG_DREAM };
 
-// mathcastles, the third glyph set (James, 2026-11-18): two dreams copied cell for cell from
+// mathcastles, the third glyph set (2026-11-18): two dreams copied cell for cell from
 // their commitDreamToCanvas calldata (read from chain; ~/ops/reference-dreams/dreams.json) and
 // drawn exactly as dreamt, plain heights rather than glyph codes, so 9 is empty as on-chain.
 // The footer credits each dreamer and links the dream (page.js).
-// A mathcastles dream's own heights (James, 2026-12-02: "toggle the background and drawing heights for these
+// A mathcastles dream's own heights (2026-12-02: "toggle the background and drawing heights for these
 // glyphs"): its background is its commonest height (9, empty, for the logo and HyperCastle; 8 for the Flower), its
 // drawing every other cell, and the drawing's top its highest height.
 export function dreamHeights(figure) {

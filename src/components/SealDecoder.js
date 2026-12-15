@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// The public seal decoder, /seal/decode (at /seal until 2026-12-02) (James, 2026-11-17: "publish a decoder, where someone could feed
+// The public seal decoder, /seal/decode (at /seal until 2026-12-02) (2026-11-17: "publish a decoder, where someone could feed
 // the heightmap in to get the original message or secret"). Needs no wallet. Secrets, texts,
 // salts and files given here stay in this tab: decoding and checking run in the browser, and
 // a reveal link carries its secret in the URL fragment (#…), which browsers never send.

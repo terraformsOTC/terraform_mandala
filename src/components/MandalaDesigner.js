@@ -114,7 +114,7 @@ export default function MandalaDesigner({
         {animData && <ParcelMeta animData={animData} />}
 
         {/* The ascii visualisation sits beside the preview, top-aligned, where the column is wide enough
-            (James, 2026-12-03: "level with the parcel animation preview" on a laptop); it wraps below it otherwise. */}
+            (2026-12-03: "level with the parcel animation preview" on a laptop); it wraps below it otherwise. */}
         <div className="flex flex-wrap gap-6 items-start">
           <div className="flex flex-col gap-3 items-start">
             <ParcelPreview
@@ -164,7 +164,7 @@ function AntennaToggle({ own, shown, onChange }) {
 
 // The renderer the preview draws with. Each parcel renders with one on-chain (`own`:
 // v0, v1 or v2), and a mandala commits only under the preview of the parcel's own,
-// so it looks on-chain as it did here; v0 commits since 2026-11-17 (James: some
+// so it looks on-chain as it did here; v0 commits since 2026-11-17 (some
 // owners want to keep creating in the v0 style). v1 can't be previewed.
 function RendererToggle({ renderer, own, onChange }) {
   const titles = {

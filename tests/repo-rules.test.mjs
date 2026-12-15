@@ -13,7 +13,7 @@ function walk(dir) {
     e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(m?js|jsx)$/.test(e.name) ? [path.join(dir, e.name)] : []);
 }
 
-test('on-chain writes: only the four write paths James asked for', () => {
+test('on-chain writes: only the four write paths the maintainer asked for', () => {
   // commit (2026-10-04), switch back to v0 (11-17), return to daydream (11-10), attunement (11-25).
   // A new write path (antenna, transfers, enterDream on a Terrain parcel, ...) needs his explicit ask first.
   const allowed = ['commitDreamToCanvas', 'enterDream', 'setAttunement', 'setTokenURIAddress'];

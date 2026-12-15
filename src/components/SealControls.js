@@ -4,27 +4,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEAL_DEMO_TEXT } from '@/lib/sealDemos';
 import { SEAL_COVERS, coverFor, coverSize, coverLabel, isMiniLayout, grainCover, coverTops, miniTops } from '@/lib/sealCovers';
 
-// Seals (James, 2026-11-17): write a commitment, a plain hash, a sealed message, an
+// Seals (2026-11-17): write a commitment, a plain hash, a sealed message, an
 // inscription or a committed list into the heightmap; the commit panel then puts it on-chain
 // like any other drawing. Everything happens in this tab: the text, file, secret and salts are
 // never sent anywhere (not in the URL, not in any request; the site's CSP allows no other
 // origin) and nothing is stored — the reveal shown here, and its file, are the only copy.
-// The flower layout (James, 2026-11-19: "We are only going with messages encoded in grain") hides
+// The flower layout (2026-11-19: "We are only going with messages encoded in grain") hides
 // the seal in the grain of #6454's flower instead of writing it into the digits: the flower as
 // dreamt for anything readable or fixed-size, the smaller flower for a sealed message
-// (sealCovers.js), each with a fresh speckle for every seal. Since 2026-12-03 (a test, James) small drawings (glyphs and
+// (sealCovers.js), each with a fresh speckle for every seal. Since 2026-12-03 (a test) small drawings (glyphs and
 // math drawings) are grain layouts too: the drawing stays as drawn, at the heights set here, and only its ground's
 // speckle moves.
 const loadSeal = () => import('@/lib/seal');
 
 export const SEAL_MODE_LABELS = { commitment: 'commitment', sealed: 'sealed message', inscription: 'inscription', list: 'list commitment' };
 export const SEAL_LAYOUT_LABELS = { flower: 'flower', eighth: 'eight-fold', quarter: 'four-fold', pinwheel: 'pinwheel', mirror: 'mirror', rotation: 'half-turn', plain: 'none' };
-// A sealed message goes into the sunflower (James, 2026-11-19: "change the name to sunflower"); a small drawing is
-// named for what it is ("trefoil knot"; James, 2026-12-03: "remove the 'mini' prefix").
+// A sealed message goes into the sunflower (2026-11-19: "change the name to sunflower"); a small drawing is
+// named for what it is ("trefoil knot"; 2026-12-03: "remove the 'mini' prefix").
 export const sealLayoutLabel = (layout, mode) => (layout === 'flower' && mode === 'sealed' ? 'sunflower'
   : isMiniLayout(layout) ? coverLabel(layout) : SEAL_LAYOUT_LABELS[layout]);
 const COVER_TRIES = 8;   // fresh speckles to try before a grain seal gives up (every kind fitted 30/30 at the first)
-// The drawing follows the message (James, 2026-11-19: "The heightmap grain with the secret sealed in
+// The drawing follows the message (2026-11-19: "The heightmap grain with the secret sealed in
 // it should change as I change the message"): this long after the content stops changing, it is
 // sealed again; any change drops the seal on show at once, so a seal is never shown (or committed)
 // for content that is no longer in the box.
@@ -32,7 +32,7 @@ const AUTO_SEAL_MS = 600;
 const MAX_FILE = 256 * 1024 * 1024;
 const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
 
-// Kept short (James, 2026-11-19: "slim the language down"); /seal explains the format.
+// Kept short (2026-11-19: "slim the language down"); /seal explains the format.
 const HELP = {
   commitment: 'Only a salted fingerprint (SHA-256) of your text or file goes on-chain, so nobody can test guesses. Publish the content and the salt later: anyone can check them, and the transaction proves you had it then.',
   hash: 'A plain SHA-256 of your text or file (what sha256sum prints), or a digest you bring. No salt, so anyone can test guesses: use it for content nobody could guess.',
@@ -383,7 +383,7 @@ function revealFile(s, c, links) {
   return L.join('\n');
 }
 
-// The flower's three heights (James, 2026-11-19: "toggle the petal and central seed bud heights
+// The flower's three heights (2026-11-19: "toggle the petal and central seed bud heights
 // separately", then the zone between them: the corona), and a small drawing's two (2026-12-03: the drawing, and the
 // speckle along its edge; miniCover.js). Each slider is the part's top height; the part moves as a whole (rims and
 // gradient keep their steps until they reach 0), so 0 lays it flat. An edge speckle stops at 8: a grain cell is

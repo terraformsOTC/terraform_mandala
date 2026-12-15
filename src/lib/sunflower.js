@@ -55,7 +55,7 @@ export const MINI_FLOWER_ROWS = [
   '88888888888888888888888888888888',
 ];
 
-// The small flower's variants: the hand-drawn flower with the tweaks James picked from on 2026-11-19
+// The small flower's variants: the hand-drawn flower with the tweaks the maintainer picked from on 2026-11-19
 // (~/ops/mandala-explore/minitweak2, candidates a-j). Always: the hole's square corners rounded off
 // with the ring's height (3); the outline's creases (7, the speckle's own height) turned to rim (6);
 // every petal edge outlined (6). Then four choices, 4 x 2 x 2 x 4 = 64 drawings:
@@ -106,7 +106,7 @@ export function miniFlowerRows(v) {
   return g.map((r) => r.join(''));
 }
 
-// The flowers' three parts (James, 2026-11-19: "toggle the petal and central seed bud heights
+// The flowers' three parts (2026-11-19: "toggle the petal and central seed bud heights
 // separately", then "There is an intermediate zone between the petals and the buds ... Can we toggle
 // this also?"). Found on the drawing before any gradient (so a petal's gradient 4s are not taken):
 //   bud     the hole (the enclosed 8s) and the creases (7) that shade it

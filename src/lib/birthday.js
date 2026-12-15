@@ -1,4 +1,4 @@
-// The fifth-birthday drawing on the private /flowers page (James, 2026-12-15): the HyperCastle as a
+// The fifth-birthday drawing on the private /flowers page (2026-12-15): the HyperCastle as a
 // cake. One row per level, each as wide as the level really is, with a 5 for a candle on top.
 // Round it: terraces that step down from the cake like contours, then a grainy background.
 //

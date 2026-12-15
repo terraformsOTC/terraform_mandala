@@ -5,7 +5,7 @@ import { BANDS, CAKE_PRESETS, PATTERNS, STEP } from '@/lib/birthday';
 
 const layerName = (i) => (i === 0 ? 'layer 1 (foot)' : i === BANDS - 1 ? `layer ${BANDS} (top)` : `layer ${i + 1}`);
 
-// The birthday cake's panel on /flowers (James, 2026-12-15): presets, then every height by hand.
+// The birthday cake's panel on /flowers (2026-12-15): presets, then every height by hand.
 export default function CakeControls({ cake, onChange }) {
   const set = (patch) => onChange({ ...cake, ...patch });
   const row = (key, label, optional = false) => (
