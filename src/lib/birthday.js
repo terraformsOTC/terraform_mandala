@@ -132,20 +132,47 @@ export function cakeHeightmap(raw) {
   return out;
 }
 
+// Where a message can hide (cakeSeal.js): for each cell the neighbouring height it may take instead,
+// or null where the drawing must stay as it is. The background grain always counts; `terraces` adds
+// that many terraces from the outside in, for a grain too small on its own. A cell moves within the
+// grain's own heights, or one height towards them.
+export function cakeGrain(raw, terraces = 0) {
+  const p = cleanCake(raw);
+  const lo = Math.min(p.low, p.high), hi = Math.min(Math.max(p.low, p.high), 8);
+  return Array.from({ length: N * N }, (_, i) => {
+    const c = i % N, r = Math.floor(i / N);
+    const out = terrace(p, c, r);
+    if (out === null || out > terraces) return null;
+    const h = cell(p, c, r);
+    if (h === 9) return null;   // an empty cell stays empty
+    if (h > hi) return h - 1;
+    if (h < lo) return h + 1;
+    const near = [h - 1, h + 1].filter((v) => v >= lo && v <= hi);
+    return near.length ? near[Math.floor(noise(c, r, p.pattern, 2) * near.length)] : null;
+  });
+}
+export const terraceCount = (p) => (p.near === null ? 0 : Math.abs(p.near - p.far) + 1);
+
+const inGap = (p, c, r) => p.rim !== null && CASTLE[r][c] < 1.9 && CANDLE_D[r][c] > 1.9;
+
+// How far in a cell's terrace lies: 1 the outermost, 0 the background past them all, null the cake or its gap.
+function terrace(p, c, r) {
+  if (PARTS[r][c] !== null || inGap(p, c, r)) return null;
+  if (p.near === null) return 0;
+  const jitter = (p.rough / 9) * 3 * (noise(c, r, p.pattern, 1) - 0.5);
+  const k = Math.max(0, Math.floor((DIST[r][c] - 1) / p.step + jitter));
+  return Math.max(0, terraceCount(p) - k);
+}
+
 function cell(p, c, r) {
   const part = PARTS[r][c];
   if (part === 'c') return p.candle;
   if (part === 'f') return p.flame;
   if (part === 'h') return p.heart;
   if (part !== null) return p.bands[part];
-  if (p.rim !== null && CASTLE[r][c] < 1.9 && CANDLE_D[r][c] > 1.9) return p.rim;
-  const d = DIST[r][c] - 1;
-  if (p.near !== null) {
-    const jitter = (p.rough / 9) * 3 * (noise(c, r, p.pattern, 1) - 0.5);
-    const k = Math.max(0, Math.floor(d / p.step + jitter));
-    const steps = Math.abs(p.near - p.far);
-    if (k <= steps) return p.near + (p.far > p.near ? k : -k);
-  }
+  if (inGap(p, c, r)) return p.rim;
+  const out = terrace(p, c, r);
+  if (out > 0) return p.far + Math.sign(p.near - p.far) * (out - 1);
   const lo = Math.min(p.low, p.high), hi = Math.max(p.low, p.high);
   return lo + Math.floor(noise(c, r, p.pattern, 0) * (hi - lo + 1));
 }

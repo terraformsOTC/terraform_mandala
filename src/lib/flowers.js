@@ -6,9 +6,10 @@
 // '.' ground, 'L' line, 'E' soft line end / vein / thorn, and a letter for the inside of each
 // fillable part. Lines, ends and ground always have a height; a fillable part is either
 // unfilled (null: it follows the ground, as drawn) or filled at its own height.
-import { FLOWER_DESIGNS } from './flowerDesigns';
-import { CAKE_DEFAULTS, CAKE_URL_KEYS, cakeFromUrl, cakeHeightmap, writeCakeUrl } from './birthday';
-import { validate } from './heightmap';
+import { FLOWER_DESIGNS } from './flowerDesigns.js';
+import { CAKE_DEFAULTS, CAKE_URL_KEYS, cakeFromUrl, cakeHeightmap, writeCakeUrl } from './birthday.js';
+import { cleanMessage, hasMessage, sealKey } from './cakeSeal.js';
+import { validate } from './heightmap.js';
 
 export { FLOWER_DESIGNS };
 export const FLOWER_KEYS = Object.keys(FLOWER_DESIGNS);
@@ -30,7 +31,7 @@ export const FILL_PARTS = [
   { code: 'S', key: 'sepals' },
   { code: 'F', key: 'leaves' },
 ];
-export const FLOWER_URL_KEYS = ['flower', ...BASE_PARTS.map((p) => p.key), ...FILL_PARTS.map((p) => p.key), ...CAKE_URL_KEYS];
+export const FLOWER_URL_KEYS = ['flower', ...BASE_PARTS.map((p) => p.key), ...FILL_PARTS.map((p) => p.key), ...CAKE_URL_KEYS, 'message'];
 
 // The "filled" preset: the heights of the first filled previews (2026-12-07).
 export const FILLED_PRESET = { petals: 5, middle: 4, inner: 3, bud: 2, sepals: 1, leaves: 1 };
@@ -57,6 +58,8 @@ export function defaultFlowerParams(flower = DEFAULT_FLOWER) {
   BASE_PARTS.forEach((b) => { p[b.key] = b.def; });
   FILL_PARTS.forEach((f) => { p[f.key] = null; });
   p.cake = CAKE_DEFAULTS;
+  p.message = '';      // the cake's public message, and the drawing that carries it:
+  p.sealed = null;     // { key, heightmap, changed } or { key, error }, made by MessageControls
   return p;
 }
 
@@ -78,14 +81,21 @@ export function flowerHeightmap(params) {
   return out;
 }
 
+// With a message, the drawing is the one that carries it, and only that one can be committed: until
+// it is made for exactly these settings, the plain drawing shows and the commit waits.
 export function generateFlower(params) {
-  return { heightmap: flowerHeightmap(params) };
+  const heightmap = flowerHeightmap(params);
+  if (params.flower !== CAKE || !hasMessage(params.message)) return { heightmap };
+  const { sealed } = params;
+  if (sealed?.heightmap && sealed.key === sealKey(params.cake, params.message)) return { heightmap: sealed.heightmap };
+  return { heightmap, blocked: 'The message is not in this drawing yet.' };
 }
 
 export function flowerParamsFromUrl(searchParams) {
   const p = defaultFlowerParams(searchParams?.get('flower'));
   if (p.flower === CAKE) {
     p.cake = cakeFromUrl(searchParams);
+    p.message = cleanMessage(searchParams?.get('message'));
     return p;
   }
   const num = (k) => {
@@ -102,6 +112,8 @@ export function writeFlowerUrl(next, params) {
   if (params.flower !== DEFAULT_FLOWER) next.set('flower', params.flower);
   if (params.flower === CAKE) {
     writeCakeUrl(next, params.cake);
+    // The message is public once committed, so the link may carry it and bring back the same drawing.
+    if (hasMessage(params.message)) next.set('message', params.message);
     return;
   }
   BASE_PARTS.forEach((b) => { if (params[b.key] !== b.def) next.set(b.key, String(params[b.key])); });

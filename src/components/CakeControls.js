@@ -65,7 +65,7 @@ export default function CakeControls({ cake, onChange }) {
   );
 }
 
-function Group({ title, children }) {
+export function Group({ title, children }) {
   return (
     <div className="flex flex-col gap-2 text-xs">
       <span className="opacity-60 uppercase tracking-wider">{title}</span>
