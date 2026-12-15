@@ -1,3 +1,5 @@
+// next/og (Satori): every <div> with more than one child needs an explicit display ('flex' or 'none'),
+// and Unicode glyphs trigger Google Font fetches that fail at build: keep the art in ASCII.
 import { ImageResponse } from 'next/og';
 import { generateMandala } from '@/lib/mandala';
 
