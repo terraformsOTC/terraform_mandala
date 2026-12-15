@@ -7,10 +7,12 @@
 // fillable part. Lines, ends and ground always have a height; a fillable part is either
 // unfilled (null: it follows the ground, as drawn) or filled at its own height.
 import { FLOWER_DESIGNS } from './flowerDesigns';
+import { CAKE_DEFAULTS, CAKE_URL_KEYS, cakeFromUrl, cakeHeightmap, writeCakeUrl } from './birthday';
 import { validate } from './heightmap';
 
 export { FLOWER_DESIGNS };
 export const FLOWER_KEYS = Object.keys(FLOWER_DESIGNS);
+export const CAKE = 'cake';   // the fifth-birthday drawing (birthday.js, 2026-12-15), with its own params under `cake`
 export const DEFAULT_FLOWER = 'rose';
 export const DEFAULT_TOKEN = 7800;
 
@@ -28,13 +30,13 @@ export const FILL_PARTS = [
   { code: 'S', key: 'sepals' },
   { code: 'F', key: 'leaves' },
 ];
-export const FLOWER_URL_KEYS = ['flower', ...BASE_PARTS.map((p) => p.key), ...FILL_PARTS.map((p) => p.key)];
+export const FLOWER_URL_KEYS = ['flower', ...BASE_PARTS.map((p) => p.key), ...FILL_PARTS.map((p) => p.key), ...CAKE_URL_KEYS];
 
 // The "filled" preset: the heights of the first filled previews (2026-12-07).
 export const FILLED_PRESET = { petals: 5, middle: 4, inner: 3, bud: 2, sepals: 1, leaves: 1 };
 
 export function flowerKey(raw) {
-  return Object.prototype.hasOwnProperty.call(FLOWER_DESIGNS, raw) ? raw : DEFAULT_FLOWER;
+  return raw === CAKE || Object.prototype.hasOwnProperty.call(FLOWER_DESIGNS, raw) ? raw : DEFAULT_FLOWER;
 }
 
 // The line, detail and background heights one drawing has (a drawing without details has no
@@ -54,18 +56,23 @@ export function defaultFlowerParams(flower = DEFAULT_FLOWER) {
   const p = { algorithm: 'flowers', flower: flowerKey(flower) };
   BASE_PARTS.forEach((b) => { p[b.key] = b.def; });
   FILL_PARTS.forEach((f) => { p[f.key] = null; });
+  p.cake = CAKE_DEFAULTS;
   return p;
 }
 
 const digit = (v, fallback) => (Number.isInteger(v) && v >= 0 && v <= 9 ? v : fallback);
 
-// The 1024-digit heightmap for the params.
-export function flowerHeightmap(params) {
-  const d = FLOWER_DESIGNS[flowerKey(params?.flower)];
+function partHeightmap(d, params) {
   const h = {};
   BASE_PARTS.forEach((b) => { h[b.code] = digit(params?.[b.key], b.def); });
   FILL_PARTS.forEach((f) => { h[f.code] = digit(params?.[f.key], h['.']); });
-  const out = d.map.map((row) => [...row].map((ch) => h[ch] ?? h['.']).join('')).join('');
+  return d.map.map((row) => [...row].map((ch) => h[ch] ?? h['.']).join('')).join('');
+}
+
+// The 1024-digit heightmap for the params.
+export function flowerHeightmap(params) {
+  const key = flowerKey(params?.flower);
+  const out = key === CAKE ? cakeHeightmap(params.cake) : partHeightmap(FLOWER_DESIGNS[key], params);
   const v = validate(out);
   if (!v.lengthOk || !v.allDigits) throw new Error(`flower heightmap is not 1024 digits (${v.length})`);
   return out;
@@ -77,6 +84,10 @@ export function generateFlower(params) {
 
 export function flowerParamsFromUrl(searchParams) {
   const p = defaultFlowerParams(searchParams?.get('flower'));
+  if (p.flower === CAKE) {
+    p.cake = cakeFromUrl(searchParams);
+    return p;
+  }
   const num = (k) => {
     const raw = searchParams?.get(k);
     return raw != null && /^[0-9]$/.test(raw) ? Number(raw) : null;
@@ -89,6 +100,10 @@ export function flowerParamsFromUrl(searchParams) {
 // Writes only what differs from the defaults (an unfilled part is left out).
 export function writeFlowerUrl(next, params) {
   if (params.flower !== DEFAULT_FLOWER) next.set('flower', params.flower);
+  if (params.flower === CAKE) {
+    writeCakeUrl(next, params.cake);
+    return;
+  }
   BASE_PARTS.forEach((b) => { if (params[b.key] !== b.def) next.set(b.key, String(params[b.key])); });
   FILL_PARTS.forEach((f) => { if (params[f.key] != null) next.set(f.key, String(params[f.key])); });
 }
