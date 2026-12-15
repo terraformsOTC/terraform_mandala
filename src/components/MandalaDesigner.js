@@ -89,7 +89,7 @@ export default function MandalaDesigner({
           // one's seal (and at other petal or bud heights not a seal at all).
           blocked={variant === 'seal' && !params.sealHeightmap
             ? 'Seal your message first: only a seal made here can be committed.'
-            : null}
+            : generated.blocked ?? null}
         />
         {generated.error && (
           <p className="text-xs" style={{ color: '#f87171' }}>

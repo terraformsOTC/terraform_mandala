@@ -2,6 +2,7 @@
 
 import CakeControls from '@/components/CakeControls';
 import HeightRow from '@/components/HeightRow';
+import MessageControls from '@/components/MessageControls';
 import { CAKE, FLOWER_DESIGNS, FLOWER_KEYS, FILLED_PRESET, basePartsOf, fillPartsOf, defaultFlowerParams } from '@/lib/flowers';
 
 // The /flowers page's panel (James, 2026-12-07): pick a drawing, then set the height of its lines,
@@ -31,7 +32,12 @@ export default function FlowerControls({ params, onChange }) {
         <span className="text-xs opacity-70">{cake ? 'the castle as a cake, with a 5 for its candle' : FLOWER_DESIGNS[params.flower].desc}</span>
       </label>
       {cake
-        ? <CakeControls cake={params.cake} onChange={(next) => update({ cake: next })} />
+        ? (
+          <>
+            <MessageControls params={params} onChange={onChange} />
+            <CakeControls cake={params.cake} onChange={(next) => update({ cake: next })} />
+          </>
+        )
         : <PartControls params={params} onChange={onChange} />}
     </div>
   );
