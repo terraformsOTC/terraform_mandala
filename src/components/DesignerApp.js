@@ -39,21 +39,7 @@ export default function DesignerApp({ variant = 'mandala' }) {
   );
 }
 
-// The designer around drawings that a page brings itself (2026-12-07, the private /flowers page):
-// `plugin` = { paramsFromUrl(searchParams), writeUrl(URLSearchParams, params), urlKeys, generate(params)
-// -> { heightmap }, Controls, defaultToken, intro, footer }. Only the page that passes it imports its
-// drawings, so they stay out of the other pages' bundles. Same wallet, parcel, preview and commit.
-export function DesignerWithPlugin({ plugin }) {
-  return (
-    <ErrorBoundary>
-      <Suspense fallback={null}>
-        <DesignerInner variant="plugin" plugin={plugin} />
-      </Suspense>
-    </ErrorBoundary>
-  );
-}
-
-function DesignerInner({ variant, plugin = null }) {
+function DesignerInner({ variant }) {
   const searchParams = useSearchParams();
   const isSealApp = variant === 'seal';
 
@@ -64,7 +50,7 @@ function DesignerInner({ variant, plugin = null }) {
 
   const [selectedTokenId, setSelectedTokenId] = useState(() => {
     const raw = searchParams.get('token');
-    if (!raw) return plugin?.defaultToken ?? null;
+    if (!raw) return null;
     const t = Number(raw);
     return Number.isInteger(t) && t >= 1 && t <= 11104 ? t : null;
   });
@@ -72,7 +58,7 @@ function DesignerInner({ variant, plugin = null }) {
   const [animData, setAnimData] = useState(null);
   const [animLoading, setAnimLoading] = useState(false);
 
-  const [params, setParams] = useState(() => (plugin ? plugin.paramsFromUrl(searchParams) : isSealApp ? sealParamsFromUrl(searchParams) : paramsFromUrl(searchParams) || defaultParams()));
+  const [params, setParams] = useState(() => (isSealApp ? sealParamsFromUrl(searchParams) : paramsFromUrl(searchParams) || defaultParams()));
   const [renderer, setRenderer] = useState(() => rendererFromUrl(searchParams));
   // Antenna to preview with: null = the parcel's own (its HTML's ANTENNA), else 'on'/'off'.
   // A link can carry it; loading another parcel goes back to that parcel's own.
@@ -203,16 +189,7 @@ function DesignerInner({ variant, plugin = null }) {
     if (typeof window === 'undefined') return;
     const next = new URLSearchParams(window.location.search);
     SEARCH_PARAM_KEYS.forEach((k) => next.delete(k));
-    plugin?.urlKeys?.forEach((k) => next.delete(k));
     if (selectedTokenId != null) next.set('token', String(selectedTokenId));
-    if (plugin) {
-      plugin.writeUrl(next, params);
-      if (renderer !== DEFAULT_RENDERER) next.set('renderer', renderer);
-      if (antenna) next.set('antenna', antenna);
-      const pq = next.toString();
-      window.history.replaceState(null, '', pq ? `${window.location.pathname}?${pq}` : window.location.pathname);
-      return;
-    }
     if (isSealApp) {
       // The seal maker's URL: the parcel, the mode and the layout. The text, key, salt and the
       // sealed drawing never go into the URL.
@@ -275,7 +252,7 @@ function DesignerInner({ variant, plugin = null }) {
     const qs = next.toString();
     const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', url);
-  }, [params, selectedTokenId, renderer, antenna, isSealApp, plugin]);
+  }, [params, selectedTokenId, renderer, antenna, isSealApp]);
 
   return (
     <div className="content-wrapper">
@@ -292,9 +269,7 @@ function DesignerInner({ variant, plugin = null }) {
           </p>
         )}
 
-        {plugin ? (
-          plugin.intro
-        ) : isSealApp ? (
+        {isSealApp ? (
           <>
             {/* Three steps (2026-12-02: streamline the seal flow): what to seal, your parcel, then
                 write, seal and commit in the designer below. */}
@@ -389,14 +364,13 @@ function DesignerInner({ variant, plugin = null }) {
                 onAntennaChange={setAntenna}
                 walletAddress={walletAddress}
                 variant={variant}
-                plugin={plugin}
               />
             )}
           </section>
         )}
       </main>
 
-      <Footer note={plugin ? plugin.footer ?? null : footerCredit(params)} />
+      <Footer note={footerCredit(params)} />
     </div>
   );
 }
