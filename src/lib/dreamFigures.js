@@ -8,6 +8,9 @@ export const FIGURES = {
   fat: { label: 'fat face', bits: '000000000000000000000000007fffc0007fffc0007fffc000ffff8000ffff0000fffe0000fffc0000ffc00000c0000001cffc0001ffff8001e03fe000001ff000000ff800000ff800000ffc07f80ffc0ffc0ffc1ffe0ffc1ffe0ffc1ffe0ff81ffe0ff80ffc1ff007fc1fe001ffff80003ffc00000000000000000000000000' },
   pen: { label: 'pen line', bits: '00000000000000000000000003fffff007fffff807fffff007ff000007c000000fc000000fc000000fc1e0000fffff000fffffc00fffffe00ff007f0070003f8000001f8000000f8000000fc000000fc000000fc000000f8000001f8000003f000000ff00fffffe01fffff800ffffe0000ffe000000000000000000000000000' },
   poster: { label: 'cropped poster', bits: '00000000000000000000000000000000003fffff003fffff003fffff003fffff007fffff007fffff007fffff007f80ff0078000f006000030000000000000000000000000000000000078000003ff000fc7ff800f0fffc00c0fffe0001fffe0000fffc0000fffc00007ff800001fe00000000000000000000000000000000000' },
+  wublock: { label: '五 block', bits: '0000000000000000000000003ffffffc3ffffffc3ffffffc3ffffffc3ffffffc003f8000003f8000003f8000003f0000007f00000fffffe00fffffe00fffffe00fffffe000fe0fe000fe0fe000fe0fe000fe0fe000fc0fe001fc0fe001fc0fe07ffffffe7ffffffe7ffffffe7ffffffe7ffffffe000000000000000000000000' },
+  wubrush: { label: '五 brush', bits: '000000000000000000000000000003f00ffffff81ffffff81ffffff80fffff000fff8000001f8000001f0000001f0000003f0fc0003fffe00fffffe00fffffe00fffffe00fff07e0077c07e0007c07e000fc07e000fc0fc000f80fc000f80fce01ffffff7fffffff7ffffffe7ffffffe3ff8000c000000000000000000000000' },
+  wuancient: { label: '五 ancient form', bits: '0000000000000000000000003ffffffc3ffffffc3ffffffc3ffffffc01f81f8000fc3f00007c3e00007e7e00003ffc00001ff800001ff800000ff0000007e0000007e000000ff000001ff800001ff800003ffc00007e7e00007c3e0000fc3f0001f81f803ffffffc3ffffffc3ffffffc3ffffffc000000000000000000000000' },
 };
 export const OPTIONS = [
   { shape: 'ribbon', figure: 2, figureSpeckle: 3, back: 0, backSpeckle: null, amount: 50, pattern: 3 },
@@ -18,4 +21,7 @@ export const OPTIONS = [
   { shape: 'fat', figure: 8, figureSpeckle: null, back: 2, backSpeckle: 3, amount: 50, pattern: 3 },
   { shape: 'pen', figure: 0, figureSpeckle: null, back: 2, backSpeckle: 3, amount: 50, pattern: 3 },
   { shape: 'poster', figure: 8, figureSpeckle: null, back: 2, backSpeckle: 3, amount: 50, pattern: 3 },
+  { shape: 'wublock', figure: 2, figureSpeckle: 3, back: 0, backSpeckle: null, amount: 50, pattern: 3 },
+  { shape: 'wubrush', figure: 8, figureSpeckle: null, back: 2, backSpeckle: 3, amount: 50, pattern: 3 },
+  { shape: 'wuancient', figure: 8, figureSpeckle: null, back: 2, backSpeckle: 3, amount: 50, pattern: 3 },
 ];
