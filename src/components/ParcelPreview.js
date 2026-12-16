@@ -7,7 +7,9 @@ import { buildPreviewHtml } from '@/lib/previewHtml';
 // substituted in. Inherits font, colors, and CSS animations from the contract
 // output exactly — no re-implementation.
 
-export default function ParcelPreview({ animData, heightmap, width = 388, height = 560 }) {
+// `fluid`: shrinks with a narrow screen, its shape kept (the parcel's SVG scales).
+export default function ParcelPreview({ animData, heightmap, width = 388, height = 560, fluid = false }) {
+  const size = fluid ? { width, maxWidth: '100%', height: 'auto', aspectRatio: `${width} / ${height}` } : { width, height };
   const srcDoc = useMemo(() => {
     if (!animData?.html || !heightmap) return null;
     return buildPreviewHtml(animData, heightmap);
@@ -17,7 +19,7 @@ export default function ParcelPreview({ animData, heightmap, width = 388, height
     return (
       <div
         className="bg-placeholder flex items-center justify-center text-xs opacity-50"
-        style={{ width, height }}
+        style={size}
       >
         no preview
       </div>
@@ -30,9 +32,7 @@ export default function ParcelPreview({ animData, heightmap, width = 388, height
       srcDoc={srcDoc}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
-      width={width}
-      height={height}
-      style={{ border: 'none', background: animData?.bg || '#000' }}
+      style={{ ...size, border: 'none', background: animData?.bg || '#000' }}
     />
   );
 }
