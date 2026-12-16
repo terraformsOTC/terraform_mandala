@@ -27,9 +27,3 @@ export function drawingFromParam(param) {
   const digits = n.toString().padStart(CELLS, '0');
   return isDrawing(digits) ? digits : null;
 }
-
-// Pasted digits, spaces and line breaks allowed: the drawing, or null.
-export function drawingFromText(text) {
-  const digits = String(text).replace(/\s+/g, '');
-  return isDrawing(digits) ? digits : null;
-}

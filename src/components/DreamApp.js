@@ -1,20 +1,26 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Header from '@/components/Header';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import ParcelPreview from '@/components/ParcelPreview';
 import ExportGifButton from '@/components/ExportGifButton';
 import CommitPanel from '@/components/CommitPanel';
-import { drawingFromParam, drawingFromText, drawingToParam } from '@/lib/dreamLink';
+import HeightRow from '@/components/HeightRow';
+import { drawingFromParam, drawingToParam } from '@/lib/dreamLink';
+import { FIGURE_NAME, FIGURES, OPTIONS } from '@/lib/dreamFigures';
+import { AMOUNT, MESSAGE_MAX, PATTERNS, cleanMessage, designFromUrl, drawDesign, sameDesign, sealDesign, writeDesignUrl } from '@/lib/dreamDesign';
 
 const loadSeal = () => import('@/lib/seal');
+const DEFAULT_TOKEN = 1955;
 const MAX_TOKEN = 11104;
+const SEAL_AFTER_MS = 300;   // after the last change to the drawing or the message
 const isToken = (n) => Number.isInteger(n) && n >= 1 && n <= MAX_TOKEN;
+const ERROR = { color: '#f87171' };
 
-// One drawing, one parcel, one commit (2026-12-16). The drawing comes in the link (dreamLink.js) or is
-// pasted; the page holds none of its own.
+// One drawing, one parcel, one commit (2026-12-16). The drawing is made here from the options and
+// sliders, or comes finished in the link (?d=, dreamLink.js).
 export default function DreamApp() {
   return (
     <ErrorBoundary>
@@ -27,24 +33,30 @@ export default function DreamApp() {
 
 function Dream() {
   const searchParams = useSearchParams();
-  const [heightmap, setHeightmap] = useState(() => drawingFromParam(searchParams.get('d')));
-  const [badLink] = useState(() => searchParams.has('d') && heightmap === null);
+  const [linked] = useState(() => (searchParams.has('d') ? { heightmap: drawingFromParam(searchParams.get('d')) } : null));
+  const [design, setDesign] = useState(() => designFromUrl(searchParams));
+  const [message, setMessage] = useState(() => cleanMessage(searchParams.get('message')));
   const [tokenId, setTokenId] = useState(() => {
     const t = Number(searchParams.get('token'));
-    return isToken(t) ? t : null;
+    return isToken(t) ? t : DEFAULT_TOKEN;
   });
   const { wallet, walletError, connect, disconnect } = useWallet();
   const { animData, parcelError, renderer, setRenderer } = useParcel(tokenId);
-  const message = useMessage(heightmap);
+  const made = useDrawing(design, message);
+  const { heightmap, waiting = false, error = null } = linked ?? made;
+  const carried = useMessage(waiting ? null : heightmap);
 
   // The link always names what is on show.
   useEffect(() => {
-    const next = new URLSearchParams();
-    if (tokenId != null) next.set('token', String(tokenId));
-    if (heightmap) next.set('d', drawingToParam(heightmap));
-    const qs = next.toString();
-    window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
-  }, [tokenId, heightmap]);
+    const next = new URLSearchParams({ token: String(tokenId) });
+    if (!linked) {
+      writeDesignUrl(next, design);
+      if (message.trim()) next.set('message', message);
+    } else if (linked.heightmap) {
+      next.set('d', drawingToParam(linked.heightmap));
+    }
+    window.history.replaceState(null, '', `${window.location.pathname}?${next}`);
+  }, [tokenId, linked, design, message]);
 
   return (
     <div className="content-wrapper">
@@ -52,42 +64,154 @@ function Dream() {
       <main className="px-6 flex-1 pb-12">
         <h1 className="text-2xl mb-4">dream drawing</h1>
         {[walletError, parcelError].filter(Boolean).map((e) => (
-          <p key={e} className="text-sm mb-4" style={{ color: '#f87171' }}>{e}</p>
+          <p key={e} className="text-sm mb-4" style={ERROR}>{e}</p>
         ))}
-        <div className="flex flex-wrap gap-10 items-start">
-          {heightmap && (
-            <div className="flex flex-col gap-3 items-start max-w-full">
+        {!heightmap ? (
+          <p className="text-sm" style={ERROR}>The drawing in this link is incomplete. Copy the whole link again.</p>
+        ) : (
+          <div className="flex flex-wrap gap-10 items-start">
+            <div className="flex flex-col gap-3 items-start" style={{ width: 388, maxWidth: '100%' }}>
               <ParcelPreview animData={animData} heightmap={heightmap} fluid />
+              <p className="text-sm">
+                <span className="opacity-60">message in the drawing: </span>
+                <span style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{waiting ? '…' : carried ?? 'none'}</span>
+              </p>
+              {animData && (
+                <CommitPanel
+                  tokenId={animData.tokenId}
+                  heightmap={heightmap}
+                  walletAddress={wallet}
+                  renderer={animData.renderer}
+                  onRendererChange={setRenderer}
+                  blocked={error ?? (waiting ? 'Writing the message into the drawing…' : null)}
+                />
+              )}
               <ExportGifButton animData={animData} heightmap={heightmap} tokenId={tokenId} />
             </div>
-          )}
-          <div className="flex flex-col gap-6" style={{ width: 360, maxWidth: '100%' }}>
-            {!heightmap && <PasteDrawing badLink={badLink} onDrawing={setHeightmap} />}
-            <ParcelField tokenId={tokenId} onChange={setTokenId} />
-            {message && (
-              <div className="text-sm flex flex-col gap-1">
-                <span className="opacity-60">message in the drawing</span>
-                <span style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{message}</span>
-              </div>
-            )}
-            {heightmap && animData && (
-              <CommitPanel
-                tokenId={animData.tokenId}
-                heightmap={heightmap}
-                walletAddress={wallet}
-                renderer={animData.renderer}
-                onRendererChange={setRenderer}
-              />
-            )}
+            <div className="flex flex-col gap-6 text-xs" style={{ width: 388, maxWidth: '100%' }}>
+              <ParcelField tokenId={tokenId} onChange={setTokenId} />
+              {!linked && (
+                <>
+                  <Options design={design} onChange={setDesign} colors={animData?.colors} bg={animData?.bg} />
+                  <label className="flex flex-col gap-2">
+                    <span className="opacity-60 uppercase tracking-wider">message</span>
+                    <textarea
+                      rows={2}
+                      maxLength={MESSAGE_MAX}
+                      value={message}
+                      spellCheck={false}
+                      autoComplete="off"
+                      className="w-full p-2"
+                      style={{ background: 'transparent', border: '1px solid rgba(232,232,232,0.3)' }}
+                      onChange={(e) => setMessage(e.target.value)}
+                    />
+                  </label>
+                  {error && <p style={ERROR}>{error}</p>}
+                  <Sliders design={design} onChange={setDesign} />
+                </>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
 }
 
+function Options({ design, onChange, colors, bg }) {
+  return (
+    <div className="grid grid-cols-4 gap-3">
+      {OPTIONS.map((o, i) => {
+        const on = sameDesign(o, design);
+        return (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={on}
+            aria-label={`option ${i + 1}, ${FIGURES[o.shape].label}`}
+            className="flex flex-col items-center gap-1"
+            onClick={() => onChange(o)}
+          >
+            <Thumbnail design={o} colors={colors} bg={bg} outlined={on} />
+            <span className={on ? '' : 'opacity-60'}>{i + 1}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// An option in the parcel's own colours, one pixel per cell. Height 0 draws as scattered glyphs, so it
+// is shown lighter than a solid cell.
+function Thumbnail({ design, colors, bg, outlined }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d');
+    if (!ctx) return;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = bg ?? '#444';
+    ctx.fillRect(0, 0, 32, 32);
+    [...drawDesign(design).heightmap].forEach((h, i) => {
+      ctx.globalAlpha = h === '0' ? 0.35 : 1;
+      ctx.fillStyle = (h === '9' ? bg : colors?.['abcdefghij'[h]]) ?? '#888';
+      ctx.fillRect(i % 32, Math.floor(i / 32), 1, 1);
+    });
+  }, [design, colors, bg]);
+  return <canvas ref={ref} width={32} height={32} style={{ width: '100%', aspectRatio: '2 / 3', imageRendering: 'pixelated', outline: outlined ? '2px solid currentColor' : 'none', outlineOffset: 2 }} />;
+}
+
+function Sliders({ design, onChange }) {
+  const set = (patch) => onChange({ ...design, ...patch });
+  const height = (key, label, allowOff = false) => (
+    <HeightRow label={label} value={design[key]} allowOff={allowOff} onChange={(v) => set({ [key]: v })} />
+  );
+  const speckled = design.figureSpeckle !== null || design.backSpeckle !== null;
+  return (
+    <>
+      <label className="flex flex-col gap-2">
+        <span className="opacity-60 uppercase tracking-wider">shape</span>
+        <select value={design.shape} onChange={(e) => set({ shape: e.target.value })}>
+          {Object.entries(FIGURES).map(([k, f]) => <option key={k} value={k}>{f.label}</option>)}
+        </select>
+      </label>
+      <Group title={FIGURE_NAME}>
+        {height('figure', 'height')}
+        {height('figureSpeckle', 'speckles', true)}
+      </Group>
+      <Group title="background">
+        {height('back', 'height')}
+        {height('backSpeckle', 'speckles', true)}
+      </Group>
+      {speckled && (
+        <Group title="speckles">
+          <NumberRow label="amount" unit="%" value={design.amount} {...AMOUNT} onChange={(amount) => set({ amount })} />
+          <NumberRow label="pattern" value={design.pattern} min={0} max={PATTERNS - 1} onChange={(pattern) => set({ pattern })} />
+        </Group>
+      )}
+    </>
+  );
+}
+
+function Group({ title, children }) {
+  return (
+    <div role="group" aria-label={title} className="flex flex-col gap-2">
+      <span className="opacity-60 uppercase tracking-wider">{title}</span>
+      {children}
+    </div>
+  );
+}
+
+function NumberRow({ label, unit = '', value, min, max, step = 1, onChange }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="opacity-80">{label} — {value}{unit}</span>
+      <input type="range" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} style={{ width: '100%' }} />
+    </div>
+  );
+}
+
 function ParcelField({ tokenId, onChange }) {
-  const [input, setInput] = useState(tokenId == null ? '' : String(tokenId));
+  const [input, setInput] = useState(String(tokenId));
   const n = Number(input);
   return (
     <form className="flex gap-2 items-center text-sm" onSubmit={(e) => { e.preventDefault(); if (isToken(n)) onChange(n); }}>
@@ -98,30 +222,28 @@ function ParcelField({ tokenId, onChange }) {
   );
 }
 
-function PasteDrawing({ badLink, onDrawing }) {
-  const [text, setText] = useState('');
-  const count = text.replace(/\s+/g, '').length;
-  return (
-    <div className="flex flex-col gap-2 text-sm">
-      {badLink && <p style={{ color: '#f87171' }}>The drawing in this link is incomplete. Copy the whole link again, or paste the drawing.</p>}
-      <label htmlFor="drawing" className="opacity-60">paste a heightmap (1,024 digits)</label>
-      <textarea
-        id="drawing"
-        rows={6}
-        value={text}
-        spellCheck={false}
-        autoComplete="off"
-        className="w-full p-2"
-        style={{ background: 'transparent', border: '1px solid rgba(232,232,232,0.3)' }}
-        onChange={(e) => {
-          setText(e.target.value);
-          const drawing = drawingFromText(e.target.value);
-          if (drawing) onDrawing(drawing);
-        }}
-      />
-      {count > 0 && <span className="opacity-60">{count} of 1,024</span>}
-    </div>
-  );
+// The drawing for these settings. With a message, the plain drawing shows until the one that carries
+// the message is ready (`waiting`), and the commit stays blocked until then.
+function useDrawing(design, message) {
+  const plain = useMemo(() => drawDesign(design).heightmap, [design]);
+  const text = message.trim();
+  const key = JSON.stringify([design, text]);
+  const [sealed, setSealed] = useState(null);   // { key, heightmap } or { key, error }
+  useEffect(() => {
+    if (!text) return undefined;
+    let live = true;
+    const t = setTimeout(async () => {
+      let result;
+      try { result = { heightmap: await sealDesign(design, text) }; } catch (e) { result = { error: e.message }; }
+      if (live) setSealed({ key, ...result });
+    }, SEAL_AFTER_MS);
+    return () => { live = false; clearTimeout(t); };
+    // `key` stands for the design and the message
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  if (!text) return { heightmap: plain };
+  if (sealed?.key !== key) return { heightmap: plain, waiting: true };
+  return { heightmap: sealed.heightmap ?? plain, error: sealed.error ?? null };
 }
 
 // The public message a drawing carries (seal.js), so it can be read before it is signed.
