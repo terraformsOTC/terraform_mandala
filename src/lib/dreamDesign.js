@@ -1,5 +1,5 @@
 // A drawing made on /dream: a figure and its background, each at one height or speckled with a second, the space
-// kept clear round the figure,
+// the figure encloses at a height of its own,
 // an optional border one cell wide at a height of its own, and a public message hidden in the speckles (a grain seal, seal.js, so /seal/decode and the on-chain
 // reader open it).
 import { DEFAULT_OPTION, FIGURES } from './dreamFigures.js';
