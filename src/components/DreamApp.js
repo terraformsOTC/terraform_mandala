@@ -62,7 +62,7 @@ function Dream() {
     <div className="content-wrapper">
       <Header walletAddress={wallet} onConnect={connect} onDisconnect={disconnect} />
       <main className="px-6 flex-1 pb-12">
-        <h1 className="text-2xl mb-4">dream drawing</h1>
+        <h1 className="text-2xl mb-4">the dream machine</h1>
         {[walletError, parcelError].filter(Boolean).map((e) => (
           <p key={e} className="text-sm mb-4" style={ERROR}>{e}</p>
         ))}
@@ -128,7 +128,7 @@ function Options({ design, onChange, colors, bg }) {
             key={i}
             type="button"
             aria-pressed={on}
-            aria-label={`option ${i + 1}, ${FIGURES[o.shape].label}`}
+            aria-label={`option ${i + 1}`}
             className="flex flex-col items-center gap-1"
             onClick={() => onChange(o)}
           >
@@ -177,6 +177,9 @@ function Sliders({ design, onChange }) {
       <Group title={FIGURE_NAME}>
         {height('figure', 'height')}
         {height('figureSpeckle', 'speckles', true)}
+      </Group>
+      <Group title={`space around ${FIGURE_NAME}`}>
+        {height('clear', 'height')}
       </Group>
       <Group title="background">
         {height('back', 'height')}
