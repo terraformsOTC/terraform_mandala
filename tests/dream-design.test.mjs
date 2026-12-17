@@ -18,7 +18,7 @@ test('every option draws, carries a message, and only speckled cells move', asyn
 });
 
 test('a design comes back from its link', () => {
-  const odd = { shape: 'pen', figure: 9, figureSpeckle: null, back: 0, backSpeckle: 8, amount: 95, pattern: 99 };
+  const odd = { shape: 'pen', figure: 9, figureSpeckle: null, back: 0, backSpeckle: 8, border: 0, amount: 95, pattern: 99 };
   for (const d of [...OPTIONS, odd]) {
     const q = new URLSearchParams();
     writeDesignUrl(q, d);
@@ -34,6 +34,27 @@ test('anything wrong in a link falls back to the first option', () => {
     assert.match(heightmap, /^[0-9]{1024}$/, bad);
   }
   assert.ok(sameDesign(designFromUrl(new URLSearchParams()), OPTIONS[0]));
+});
+
+test('a border is the outer cells alone, at its own height, and never carries the message', async () => {
+  for (const [i, o] of OPTIONS.entries()) {
+    const plain = drawDesign(o).heightmap;
+    const d = { ...o, border: 0 };
+    const { heightmap, alt } = drawDesign(d);
+    const edge = (c) => c % 32 === 0 || c % 32 === 31 || c < 32 || c >= 992;
+    assert.equal([...heightmap].filter((_, c) => edge(c)).length, 124);
+    assert.ok([...heightmap].every((h, c) => (edge(c) ? h === '0' && alt[c] === null : h === plain[c])), `option ${i + 1}`);
+  }
+  const chosen = { ...OPTIONS[5], border: 0 };
+  const sealed = await sealDesign(chosen, TEXT);
+  assert.equal((await findSeal(sealed)).text, TEXT);
+});
+
+test('a link from before the border still opens the same drawing', () => {
+  const q = new URLSearchParams();
+  writeDesignUrl(q, OPTIONS[5]);
+  q.delete('border');
+  assert.deepEqual(designFromUrl(q), OPTIONS[5]);
 });
 
 test('the message needs speckles between an odd and an even height', async () => {
