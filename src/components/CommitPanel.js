@@ -40,6 +40,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
   const [steps, setSteps] = useState([]);
   const [prepared, setPrepared] = useState(null);
   const [txHash, setTxHash] = useState(null);
+  const [drawingUrl, setDrawingUrl] = useState(null); // this drawing's permanent link, once committed
   const [message, setMessage] = useState(null);
   // Bumped by every reset and every run of the checks, so a run that finishes after
   // the parcel, heightmap or preview renderer changed is dropped, not shown as ready.
@@ -123,6 +124,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
         onCommitted?.({ txHash: tx.hash, tokenId, heightmap, blockNumber: receipt.blockNumber });
       }
       if (!current()) return;
+      setDrawingUrl(mode === 'commit' ? `/seal/decode/${tokenId}/${receipt.blockNumber}` : null);
       // The transaction is in. From here a failure is in double-checking it, not
       // in the transaction itself, and is reported that way.
       setMessage(`Mined in block ${receipt.blockNumber}. Checking the result on-chain…`);
@@ -336,6 +338,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
           <p className="leading-relaxed">
             {message}{' '}
             <a href={ETHERSCAN_TX(txHash)} target="_blank" rel="noopener noreferrer">[etherscan ↗]</a>
+            {drawingUrl && <>{' '}<a href={drawingUrl}>[link to this drawing]</a></>}
           </p>
           {(mode === 'migrate' || mode === 'dream') && !message?.startsWith('Mined in block') && (
             <button type="button" className="btn-primary btn-sm text-xs self-start" onClick={() => runChecks('commit')}>
