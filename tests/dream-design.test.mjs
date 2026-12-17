@@ -47,7 +47,7 @@ test('a border is the outer cells alone, at its own height, and never carries th
   }
 });
 
-test('the space around the figure is one height, and never carries the message', async () => {
+test('the space inside the figure is one height, and never carries the message', async () => {
   for (const [i, o] of OPTIONS.entries()) {
     const a = drawDesign({ ...o, clear: 9 });
     const b = drawDesign({ ...o, clear: 1 });
@@ -59,8 +59,8 @@ test('the space around the figure is one height, and never carries the message',
 
 test('the message needs speckles between an odd and an even height', async () => {
   const none = /no room for the message/;
-  await assert.rejects(sealDesign({ ...OPTIONS[1], backSpeckle: null }, TEXT), none);
-  await assert.rejects(sealDesign({ ...OPTIONS[1], backSpeckle: 4 }, TEXT), none);
-  await assert.rejects(sealDesign({ ...OPTIONS[1], back: 8, backSpeckle: 9 }, TEXT), none);
+  await assert.rejects(sealDesign({ ...DEFAULT_OPTION, backSpeckle: null }, TEXT), none);
+  await assert.rejects(sealDesign({ ...DEFAULT_OPTION, back: 2, backSpeckle: 4 }, TEXT), none);
+  await assert.rejects(sealDesign({ ...DEFAULT_OPTION, back: 8, backSpeckle: 9 }, TEXT), none);
   assert.equal(cleanMessage('x'.repeat(500)).length, 101);
 });

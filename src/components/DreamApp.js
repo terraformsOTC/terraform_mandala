@@ -168,17 +168,19 @@ function Sliders({ design, onChange }) {
   const speckled = design.figureSpeckle !== null || design.backSpeckle !== null;
   return (
     <>
-      <label className="flex flex-col gap-2">
-        <span className="opacity-60 uppercase tracking-wider">shape</span>
-        <select value={design.shape} onChange={(e) => set({ shape: e.target.value })}>
-          {Object.entries(FIGURES).map(([k, f]) => <option key={k} value={k}>{f.label}</option>)}
-        </select>
-      </label>
+      {Object.keys(FIGURES).length > 1 && (
+        <label className="flex flex-col gap-2">
+          <span className="opacity-60 uppercase tracking-wider">shape</span>
+          <select value={design.shape} onChange={(e) => set({ shape: e.target.value })}>
+            {Object.entries(FIGURES).map(([k, f]) => <option key={k} value={k}>{f.label}</option>)}
+          </select>
+        </label>
+      )}
       <Group title={FIGURE_NAME}>
         {height('figure', 'height')}
         {height('figureSpeckle', 'speckles', true)}
       </Group>
-      <Group title={`space around ${FIGURE_NAME}`}>
+      <Group title={`space inside ${FIGURE_NAME}`}>
         {height('clear', 'height')}
       </Group>
       <Group title="background">
