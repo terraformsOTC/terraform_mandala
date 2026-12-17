@@ -37,6 +37,13 @@ async function readInput(raw, S) {
     if (!call) throw new Error('That transaction is not a commitDreamToCanvas.');
     return { heightmap: S.heightmapFromCanvas(call.canvas), source: { kind: 'tx', ...body, tokenId: call.tokenId } };
   }
+  const past = /^(?:https?:\/\/[^/]+\/seal\/decode\/)?#?(\d{1,4})\/(\d{8,9})$/.exec(v);   // one drawing, by its block
+  if (past) {
+    const res = await get(`/api/parcel/${past[1]}/drawing/${past[2]}`);
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'could not read the drawing');
+    return { heightmap: S.heightmapFromCanvas(body.canvas), source: { kind: 'tx', ...body } };
+  }
   const digits = v.replace(/\s+/g, '');
   if (/^[0-9]{1024}$/.test(digits)) return { heightmap: digits, source: { kind: 'digits' } };
   const nums = v.replace(/[[\]"']/g, ' ').split(/[\s,]+/).filter(Boolean);
@@ -51,9 +58,15 @@ async function readParcel(tokenId) {
   return data.parcelRenderer === 'v0' ? read('v0') : data;
 }
 
-// `tokenId`: decode this parcel at once (/seal/decode/1955, a link to share).
-export default function SealDecoder({ tokenId = null }) {
-  const [input, setInput] = useState(tokenId ? String(tokenId) : '');
+// The address of what is on show: a parcel's own follows its latest drawing, a commit's stays with that drawing.
+const linkTo = (s) => (s.kind === 'parcel' ? `/seal/decode/${s.tokenId}`
+  : s.kind === 'tx' && s.status !== 0 ? `/seal/decode/${s.tokenId}/${s.blockNumber}` : '/seal/decode');
+
+// `tokenId`: decode this parcel at once (/seal/decode/1955, a link to share); with `block`, the drawing it
+// committed in that block (/seal/decode/1955/26650344).
+export default function SealDecoder({ tokenId = null, block = null }) {
+  const linked = tokenId ? `${tokenId}${block ? `/${block}` : ''}` : '';
+  const [input, setInput] = useState(linked);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [found, setFound] = useState(null);
@@ -65,6 +78,7 @@ export default function SealDecoder({ tokenId = null }) {
   const [file, setFile] = useState(null); // { name, bytes }
   const [answer, setAnswer] = useState(null);
   const [parcel, setParcel] = useState(null); // its animation, beside the drawing
+  const [newer, setNewer] = useState(false);  // the parcel has since stored another drawing
   const fromLink = useRef(null);
 
   async function decode(value = input, { keepDigest = false } = {}) {
@@ -76,7 +90,7 @@ export default function SealDecoder({ tokenId = null }) {
       const seal = await S.findSeal(heightmap);
       setFound({ seal, source, heightmap });
       // The address follows the parcel on show, so it can be shared. A reveal link keeps its own.
-      if (!keepDigest) window.history.replaceState(null, '', source.kind === 'parcel' ? `/seal/decode/${source.tokenId}` : '/seal/decode');
+      if (!keepDigest) window.history.replaceState(null, '', linkTo(source));
       return seal;
     } catch (e) {
       setError(e.name === 'TimeoutError' ? 'The chain read timed out. Try again in a moment.' : e.message);
@@ -114,7 +128,7 @@ export default function SealDecoder({ tokenId = null }) {
   useEffect(() => {
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const target = h.get('tx') || h.get('parcel');
-    if (!target) { if (tokenId) decode(String(tokenId)); return; }
+    if (!target) { if (linked) decode(linked); return; }
     const given = { secret: h.get('secret') || '', salt: h.get('salt') || '', text: h.get('text') ?? '', item: h.get('item') || '', digest: h.get('digest') || '' };
     fromLink.current = given;
     setInput(target);
@@ -136,6 +150,15 @@ export default function SealDecoder({ tokenId = null }) {
     readParcel(shownId).then((d) => { if (live) setParcel(d.html ? d : { failed: true }); }, () => { if (live) setParcel({ failed: true }); });
     return () => { live = false; };
   }, [shownId]);
+
+  useEffect(() => {
+    setNewer(false);
+    if (found?.source.kind !== 'tx') return undefined;
+    let live = true;
+    Promise.all([get(`/api/parcel/${found.source.tokenId}/canvas`).then((r) => r.json()), loadSeal()])
+      .then(([now, S]) => { if (live && now.canvas?.length === 16) setNewer(S.heightmapFromCanvas(now.canvas) !== found.heightmap); }, () => {});
+    return () => { live = false; };
+  }, [found]);
 
   async function pickFile(f) {
     setFile(null);
@@ -182,6 +205,7 @@ export default function SealDecoder({ tokenId = null }) {
               Committed to parcel #{src.tokenId} by {src.from.slice(0, 6)}…{src.from.slice(-4)} in block {src.blockNumber}
               {when ? `, ${when}` : ''}{src.status === 0 ? ' — that transaction reverted, so it never took effect' : ''}.{' '}
               <a href={`https://etherscan.io/tx/${src.hash}`} target="_blank" rel="noopener noreferrer">[etherscan ↗]</a>
+              {newer && <> The parcel has another drawing now. <a href={`/seal/decode/${src.tokenId}`}>[see it]</a></>}
             </span>
           )}
           {src?.kind === 'parcel' && (
