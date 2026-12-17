@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import HeightmapInspector from './HeightmapInspector';
+import ParcelPreview from './ParcelPreview';
 
 // The public seal decoder, /seal/decode (at /seal until 2026-12-02) (2026-11-17: "publish a decoder, where someone could feed
 // the heightmap in to get the original message or secret"). Needs no wallet. Secrets, texts,
 // salts and files given here stay in this tab: decoding and checking run in the browser, and
 // a reveal link carries its secret in the URL fragment (#…), which browsers never send.
+// Beside the result: the parcel's animation and the drawing's heights (2026-12-17).
 // Reads seals of both carriers (findSeal): written in the digits, or hidden in a drawing's grain
 // (2026-11-19).
 const loadSeal = () => import('@/lib/seal');
@@ -41,8 +44,16 @@ async function readInput(raw, S) {
   throw new Error('Paste a parcel number, a commit transaction (hash or Etherscan link), 1024 digits, or the 16 canvas numbers.');
 }
 
-export default function SealDecoder() {
-  const [input, setInput] = useState('');
+// The parcel's own HTML, from the renderer it uses (v1 looks like v2).
+async function readParcel(tokenId) {
+  const read = async (renderer) => (await get(`/api/parcel/${tokenId}/animdata?renderer=${renderer}`)).json();
+  const data = await read('v2');
+  return data.parcelRenderer === 'v0' ? read('v0') : data;
+}
+
+// `tokenId`: decode this parcel at once (/seal/decode/1955, a link to share).
+export default function SealDecoder({ tokenId = null }) {
+  const [input, setInput] = useState(tokenId ? String(tokenId) : '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [found, setFound] = useState(null);
@@ -53,6 +64,7 @@ export default function SealDecoder() {
   const [item, setItem] = useState('');
   const [file, setFile] = useState(null); // { name, bytes }
   const [answer, setAnswer] = useState(null);
+  const [parcel, setParcel] = useState(null); // its animation, beside the drawing
   const fromLink = useRef(null);
 
   async function decode(value = input, { keepDigest = false } = {}) {
@@ -62,7 +74,9 @@ export default function SealDecoder() {
       const S = await loadSeal();
       const { heightmap, source } = await readInput(value, S);
       const seal = await S.findSeal(heightmap);
-      setFound({ seal, source });
+      setFound({ seal, source, heightmap });
+      // The address follows the parcel on show, so it can be shared. A reveal link keeps its own.
+      if (!keepDigest) window.history.replaceState(null, '', source.kind === 'parcel' ? `/seal/decode/${source.tokenId}` : '/seal/decode');
       return seal;
     } catch (e) {
       setError(e.name === 'TimeoutError' ? 'The chain read timed out. Try again in a moment.' : e.message);
@@ -100,7 +114,7 @@ export default function SealDecoder() {
   useEffect(() => {
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const target = h.get('tx') || h.get('parcel');
-    if (!target) return;
+    if (!target) { if (tokenId) decode(String(tokenId)); return; }
     const given = { secret: h.get('secret') || '', salt: h.get('salt') || '', text: h.get('text') ?? '', item: h.get('item') || '', digest: h.get('digest') || '' };
     fromLink.current = given;
     setInput(target);
@@ -113,6 +127,15 @@ export default function SealDecoder() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const shownId = found?.source.tokenId ?? null;
+  useEffect(() => {
+    setParcel(null);
+    if (!shownId) return undefined;
+    let live = true;
+    readParcel(shownId).then((d) => { if (live) setParcel(d.html ? d : { failed: true }); }, () => { if (live) setParcel({ failed: true }); });
+    return () => { live = false; };
+  }, [shownId]);
 
   async function pickFile(f) {
     setFile(null);
@@ -128,7 +151,8 @@ export default function SealDecoder() {
   const given = { secret, salt, text, item, digest, file };
 
   return (
-    <div className="flex flex-col gap-4 text-sm">
+    <div className="flex flex-col lg:flex-row gap-10 items-start">
+    <div className="flex flex-col gap-4 text-sm w-full lg:flex-1 lg:min-w-0 max-w-3xl">
       <h1 className="text-2xl">decode a seal</h1>
       <p className="opacity-75 leading-relaxed">
         Paste a parcel number, a commit transaction or a drawing&apos;s digits. Secrets, texts and files you give here
@@ -216,6 +240,20 @@ export default function SealDecoder() {
         <a href="/info#seals">How seals work</a>, and how to decode one yourself or on-chain.{' '}
         <a href="/seal/make">[make a seal]</a>
       </p>
+    </div>
+
+    {found && (
+      <div className="flex flex-wrap gap-6 items-start max-w-full lg:pt-1">
+        {shownId && (parcel?.html
+          ? <ParcelPreview animData={parcel} heightmap={found.heightmap} fluid />
+          : (
+            <div className="bg-placeholder flex items-center justify-center text-xs opacity-50" style={{ width: 388, maxWidth: '100%', aspectRatio: '388 / 560' }}>
+              {parcel?.failed ? 'the parcel did not load' : 'loading the parcel…'}
+            </div>
+          ))}
+        <HeightmapInspector heightmap={found.heightmap} part="ascii" />
+      </div>
+    )}
     </div>
   );
 }

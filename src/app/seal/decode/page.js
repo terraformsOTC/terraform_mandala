@@ -16,7 +16,7 @@ export default function SealDecodePage() {
   return (
     <div className="content-wrapper">
       <Header />
-      <main className="px-6 flex-1 max-w-3xl">
+      <main className="px-6 flex-1">
         <SealDecoder />
       </main>
       <Footer />
