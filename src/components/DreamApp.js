@@ -182,6 +182,9 @@ function Sliders({ design, onChange }) {
         {height('back', 'height')}
         {height('backSpeckle', 'speckles', true)}
       </Group>
+      <Group title="border">
+        {height('border', 'height', true)}
+      </Group>
       {speckled && (
         <Group title="speckles">
           <NumberRow label="amount" unit="%" value={design.amount} {...AMOUNT} onChange={(amount) => set({ amount })} />

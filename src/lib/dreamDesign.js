@@ -1,5 +1,5 @@
 // A drawing made on /dream: a figure and its background, each at one height or speckled with a second,
-// and a public message hidden in the speckles (a grain seal, seal.js, so /seal/decode and the on-chain
+// an optional border one cell wide at a height of its own, and a public message hidden in the speckles (a grain seal, seal.js, so /seal/decode and the on-chain
 // reader open it).
 import { FIGURES, OPTIONS } from './dreamFigures.js';
 
@@ -7,6 +7,9 @@ const CELLS = 1024;
 export const PATTERNS = 100;
 export const AMOUNT = { min: 5, max: 95, step: 5 };
 export const MESSAGE_MAX = 101;   // bytes in the largest grain frame
+
+const SIDE = 32;
+const onEdge = (i) => i < SIDE || i >= CELLS - SIDE || i % SIDE === 0 || i % SIDE === SIDE - 1;
 
 const cells = Object.fromEntries(Object.entries(FIGURES).map(([name, { bits }]) =>
   [name, [...bits].flatMap((h) => [8, 4, 2, 1].map((b) => (parseInt(h, 16) & b) !== 0))]));
@@ -28,6 +31,7 @@ export function drawDesign(d) {
   const alt = new Array(CELLS).fill(null);
   let heightmap = '';
   for (let i = 0; i < CELLS; i++) {
+    if (d.border !== null && onEdge(i)) { heightmap += d.border; continue; }
     const base = inside[i] ? d.figure : d.back;
     const speckle = inside[i] ? d.figureSpeckle : d.backSpeckle;
     const speckled = speckle !== null && noise(i, d.pattern) < d.amount / 100;
@@ -58,8 +62,8 @@ export async function sealDesign(d, message) {
 }
 
 const HEIGHTS = ['figure', 'back'];
-const SPECKLES = ['figureSpeckle', 'backSpeckle'];
-export const DESIGN_KEYS = ['shape', ...HEIGHTS, ...SPECKLES, 'amount', 'pattern'];
+const OPTIONAL = ['figureSpeckle', 'backSpeckle', 'border'];   // a height, or off
+export const DESIGN_KEYS = ['shape', ...HEIGHTS, ...OPTIONAL, 'amount', 'pattern'];
 export const sameDesign = (a, b) => DESIGN_KEYS.every((k) => a[k] === b[k]);
 
 export function designFromUrl(params) {
@@ -70,7 +74,7 @@ export function designFromUrl(params) {
   };
   const d = { shape: Object.hasOwn(FIGURES, params.get('shape') ?? '') ? params.get('shape') : first.shape };
   for (const k of HEIGHTS) d[k] = whole(k, 0, 9);
-  for (const k of SPECKLES) d[k] = params.get(k) === 'off' ? null : whole(k, 0, 9);
+  for (const k of OPTIONAL) d[k] = params.get(k) === 'off' ? null : whole(k, 0, 9);
   d.amount = whole('amount', AMOUNT.min, AMOUNT.max);
   d.pattern = whole('pattern', 0, PATTERNS - 1);
   return d;
