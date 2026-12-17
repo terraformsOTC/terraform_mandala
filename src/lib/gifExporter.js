@@ -7,14 +7,14 @@ import { prepareRenderer, renderFrame, parseBaseFontPx } from './canvasRenderer.
 import { isOriginStatus } from './originGlyphs.js';
 
 export const DEFAULT_GIF_OPTS = {
-  // 2× the iframe's 388×560 outer box. renderFrame scales padding and font
-  // size from those reference dimensions, so cell geometry stays correct.
-  // Indexed-palette compression keeps file size sub-linear in pixel count for
-  // the Mandala's flat-color cells — usually ~2× the file size of 1× output.
+  // First try: 2x the iframe's 388x560 box. The search below then takes the
+  // width that brings the file just under the limit. renderFrame scales padding
+  // and font size from those reference dimensions, so cell geometry holds.
   width: 776,
-  height: 1120,
-  fps: 12,
-  durationSec: 5,
+  // 10 seconds since 2026-12-17 (5 before).
+  durationSec: 10,
+  // GIF delays are whole hundredths of a second, so frames are too.
+  stepMs: 80,
   // Simulated "page time" at frame 0. Offset into the animation so the GIF
   // captures all CSS-animated classes mid-cycle (their delays are 0/2/4/6 s
   // for the typical Terraforms renderer; starting at 8 s places everyone
@@ -22,62 +22,78 @@ export const DEFAULT_GIF_OPTS = {
   startTimeMs: 8000,
 };
 
-// Twitter's GIF upload limit. Exceeded GIFs are auto-shrunk by reducing
-// canvas resolution (duration/fps are never touched).
-const TWITTER_MAX_BYTES = 15 * 1024 * 1024;
+// X takes GIFs up to 15 MB and 1280 px. The file is fitted just under the first
+// and the height is kept to the second.
+const MAX_BYTES = 15e6;
+const AIM_BYTES = 14.6e6;
+const NEAR_BYTES = 14e6;
+const MAX_HEIGHT = 1280;
+// Below 1x the iframe the export would look worse than the live preview.
+const MIN_WIDTH = 388;
+// Glyphs change 15 times a second: where a file has room at full size, 60 ms shows every change.
+const SMOOTHER_STEPS = [60, 70];
+const MAX_PASSES = 6;
 
-// Auto-shrink floor: 1× the iframe reference dimensions.
-// Going below this makes the export worse quality than the live preview.
-const MIN_GIF_WIDTH = 388;
+const heightFor = (width) => Math.round((width * 560) / 388 / 2) * 2;
+const even = (n) => Math.floor(n / 2) * 2;
+const MAX_WIDTH = even((MAX_HEIGHT * 388) / 560);
 
 function tick() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
+// What to try after a pass, or null to stop. Size grows a little faster than width
+// (an exponent of 0.8 to 1.3, measured on four parcels), and in step with the frame count.
+export function nextPass({ width, stepMs, bytes }) {
+  if (bytes > MAX_BYTES || (bytes < NEAR_BYTES && width < MAX_WIDTH)) {
+    const w = even(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width * (AIM_BYTES / bytes) ** (bytes > MAX_BYTES ? 1 : 0.8))));
+    if (w !== width) return { width: w, stepMs };
+    return null;
+  }
+  if (width < MAX_WIDTH) return null;
+  const smoother = SMOOTHER_STEPS.find((s) => s < stepMs && (bytes * stepMs) / s <= AIM_BYTES);
+  return smoother ? { width, stepMs: smoother } : null;
+}
+
 // Encode one pass at the given canvas dimensions. `state` is dimension-
-// independent (fonts + parsed animation data) and is reused across retries.
-async function encodeGifBlob({
-  state,
-  heightmap,
-  width,
-  height,
-  fps,
-  durationSec,
-  startTimeMs,
-  onProgress,
-}) {
-  const totalFrames = Math.max(2, Math.round(fps * durationSec));
-  const delay = Math.round(1000 / fps);
+// independent (fonts + parsed animation data) and is reused across passes.
+async function encodeGifBlob({ state, heightmap, width, height, stepMs, durationSec, startTimeMs, onProgress }) {
+  const totalFrames = Math.max(2, Math.round((durationSec * 1000) / stepMs));
 
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const frameAt = (f) => {
+    renderFrame(ctx, state, heightmap, startTimeMs + f * stepMs, { width, height });
+    return ctx.getImageData(0, 0, width, height).data;
+  };
 
-  // Sample 4 evenly-spaced frames to build the palette. The CSS keyframes
+  // Sample 6 evenly-spaced frames to build the palette. The CSS keyframes
   // interpolate linearly between stops, so a single-frame palette would miss
-  // intermediate colors that appear later. Sampling across the loop captures
-  // the full spectrum of interpolated colors.
-  const sampleStride = Math.max(1, Math.floor(totalFrames / 4));
-  const sampleBufs = [];
-  for (let f = 0; f < totalFrames; f += sampleStride) {
-    const timeMs = startTimeMs + (f * 1000) / fps;
-    renderFrame(ctx, state, heightmap, timeMs, { width, height });
-    sampleBufs.push(new Uint8ClampedArray(ctx.getImageData(0, 0, width, height).data));
-  }
-  const combined = new Uint8ClampedArray(sampleBufs.reduce((s, b) => s + b.length, 0));
-  let off = 0;
-  for (const b of sampleBufs) { combined.set(b, off); off += b.length; }
-  const palette = quantize(combined, 256);
+  // intermediate colors that appear later. One entry is kept for "unchanged".
+  const samples = Array.from({ length: 6 }, (_, i) => frameAt(Math.floor((i * totalFrames) / 6)));
+  const combined = new Uint8ClampedArray(samples.length * samples[0].length);
+  samples.forEach((s, i) => combined.set(s, i * s.length));
+  const colors = quantize(combined, 255);
+  const unchanged = colors.length;
+  const palette = [...colors, [0, 0, 0]];
 
+  // Each frame is stored whole or as its changes over the last one, whichever is
+  // smaller: up to half the file on parcels with fine glyphs.
   const gif = GIFEncoder();
-
+  let last = null;
   for (let f = 0; f < totalFrames; f++) {
-    const timeMs = startTimeMs + (f * 1000) / fps;
-    renderFrame(ctx, state, heightmap, timeMs, { width, height });
-    const imgData = ctx.getImageData(0, 0, width, height);
-    const indexed = applyPalette(imgData.data, palette);
-    gif.writeFrame(indexed, width, height, { palette, delay });
+    const frame = applyPalette(frameAt(f), colors);
+    const whole = { delay: stepMs, dispose: 1, ...(last ? {} : { palette }) };
+    const changes = { ...whole, transparent: true, transparentIndex: unchanged };
+    let diff = null;
+    if (last) {
+      diff = frame.map((v, i) => (v === last[i] ? unchanged : v));
+      if (encodedSize(frame, width, height, whole) <= encodedSize(diff, width, height, changes)) diff = null;
+    }
+    gif.writeFrame(diff ?? frame, width, height, diff ? changes : whole);
+    last = frame;
     if (onProgress) onProgress((f + 1) / totalFrames);
     if (f % 4 === 3) await tick();
   }
@@ -86,90 +102,54 @@ async function encodeGifBlob({
   return new Blob([gif.bytes()], { type: 'image/gif' });
 }
 
+function encodedSize(pixels, width, height, options) {
+  const one = GIFEncoder({ auto: false });
+  one.writeFrame(pixels, width, height, options);
+  return one.bytesView().length;
+}
+
 /**
- * Export the parcel animation as a GIF, auto-shrinking canvas resolution if
- * the first encode exceeds the Twitter 15 MB limit.
+ * Export the parcel animation as a GIF just under X's 15 MB limit: ten seconds,
+ * as wide as fits, and smoother where there is room left at full size. The first
+ * pass measures the parcel; the next ones close in. The largest file under the
+ * limit is kept (or, at the smallest size, whatever came out).
  *
- * Duration and fps are never altered — only pixel dimensions are reduced.
- * Up to 3 encode attempts are made; if the floor (1× reference size) is
- * reached before hitting the limit the best result is returned anyway.
- *
- * Returns { blob, width, height, reducedResolution }.
- * `reducedResolution` is true whenever a retry was needed.
+ * Returns { blob, width, height, stepMs }.
  *
  * Callbacks:
- *   onProgress(0..1)  — called each frame during encoding (resets to 0 on retry)
- *   onRetry({ attempt, width, height, prevSizeKb })  — called before each retry
+ *   onProgress(0..1)  — called each frame during encoding (resets to 0 on each pass)
+ *   onRetry({ width, height })  — called before each further pass
  */
-export async function exportGif({
-  animData,
-  heightmap,
-  tokenId,
-  options,
-  onProgress,
-  onRetry,
-}) {
-  const opts = { ...DEFAULT_GIF_OPTS, ...(options || {}) };
-  const { fps, durationSec, startTimeMs } = opts;
-  const maxBytes = opts.maxBytes ?? TWITTER_MAX_BYTES;
+export async function exportGif({ animData, heightmap, options, onProgress, onRetry }) {
+  const { width: firstWidth, stepMs: firstStep, durationSec, startTimeMs } = { ...DEFAULT_GIF_OPTS, ...(options || {}) };
 
-  let width = opts.width;
-  let height = opts.height;
-
-  // Compute the exact font size renderFrame will use so we prime FontFace at
-  // the right (family, size) tuple — otherwise the very first frame can still
-  // render with monospace fallback while the browser loads the right size.
-  // Fonts are re-used as-is for smaller retry passes; document.fonts caches
-  // them regardless of the px size requested after the initial load. Use the
-  // parcel's real per-biome .r font-size (matches renderFrame) — not a fixed 14.
+  // Prime FontFace at the right (family, size) tuple — otherwise the very first
+  // frame can still render with monospace fallback while the browser loads the
+  // right size. Use the parcel's real per-biome .r font-size (matches renderFrame).
   const baseFontPx = parseBaseFontPx(animData?.html);
-  const cellH = (height - 2 * (24 * (height / 560))) / 32;
-  const renderFontPx = Math.max(6, Math.round(cellH * (baseFontPx / 16)));
+  const firstHeight = heightFor(firstWidth);
+  const cellH = (firstHeight - 2 * (24 * (firstHeight / 560))) / 32;
   // status 3/4 = origin daydream / origin terraformed: triggers the extra origin
   // glyph set in the renderer so the GIF matches the live preview (MODE=4 for both
   // origin variants). The heightmap tells v0 which glyphs its cycle holds.
   const state = await prepareRenderer(animData?.html, {
-    primeFontPx: renderFontPx,
+    primeFontPx: Math.max(6, Math.round(cellH * (baseFontPx / 16))),
     isOrigin: isOriginStatus(animData?.status),
     heightmap,
   });
 
-  const MAX_ATTEMPTS = 3;
-
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const blob = await encodeGifBlob({
-      state,
-      heightmap,
-      width,
-      height,
-      fps,
-      durationSec,
-      startTimeMs,
-      onProgress,
-    });
-
-    const withinLimit = blob.size <= maxBytes;
-    const atFloor = width <= MIN_GIF_WIDTH;
-
-    if (withinLimit || atFloor || attempt === MAX_ATTEMPTS) {
-      return { blob, width, height, reducedResolution: attempt > 1 };
-    }
-
-    // Over limit — derive the new scale factor.
-    //
-    // Pixel count scales as width × height, so halving pixels halves raw data
-    // (GIF LZW compression varies, but the correlation is tight for these
-    // flat-color frames). sqrt converts the area ratio to a linear scale.
-    // The 0.93 margin absorbs rounding and compression variance so we don't
-    // land just over the limit again after resizing.
-    const scale = Math.sqrt(maxBytes / blob.size) * 0.93;
-    width = Math.max(MIN_GIF_WIDTH, Math.round((width * scale) / 2) * 2); // snap to even px
-    // Preserve the original target aspect ratio (not accumulated per-retry).
-    height = Math.round((opts.height / opts.width) * width);
-    height = Math.round(height / 2) * 2; // snap to even px
-
-    if (onRetry) onRetry({ attempt, width, height, prevSizeKb: Math.round(blob.size / 1024) });
+  let best = null;
+  let pass = { width: firstWidth, stepMs: firstStep };
+  for (let n = 1; pass && n <= MAX_PASSES; n++) {
+    const height = heightFor(pass.width);
+    if (n > 1 && onRetry) onRetry({ width: pass.width, height });
+    const blob = await encodeGifBlob({ state, heightmap, height, durationSec, startTimeMs, onProgress, ...pass });
+    const fits = blob.size <= MAX_BYTES;
+    const better = !best || (fits ? best.blob.size > MAX_BYTES || blob.size > best.blob.size : blob.size < best.blob.size);
+    if (better) best = { blob, height, ...pass };
+    pass = nextPass({ ...pass, bytes: blob.size });
   }
+  return best;
 }
 
 export function downloadBlob(blob, filename) {

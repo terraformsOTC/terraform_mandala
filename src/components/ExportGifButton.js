@@ -8,14 +8,14 @@ const loadExporter = () => import('@/lib/gifExporter');
 export default function ExportGifButton({ animData, heightmap, tokenId }) {
   const [phase, setPhase] = useState('idle');
   const [progress, setProgress] = useState(0);
-  const [sizeKb, setSizeKb] = useState(null);
+  const [sizeMb, setSizeMb] = useState(null);
   const [error, setError] = useState(null);
 
   const onClick = async () => {
     if (!animData || !heightmap) return;
     setPhase('encoding');
     setProgress(0);
-    setSizeKb(null);
+    setSizeMb(null);
     setError(null);
     try {
       const { exportGif, downloadBlob } = await loadExporter();
@@ -25,13 +25,13 @@ export default function ExportGifButton({ animData, heightmap, tokenId }) {
         tokenId,
         onProgress: (p) => setProgress(p),
         onRetry: () => {
-          // First encode was over 15 MB — a smaller pass is starting.
-          setPhase('retrying');
+          // The first pass measured the parcel; this one aims just under 15 MB.
+          setPhase('fitting');
           setProgress(0);
         },
       });
       const { blob } = result;
-      setSizeKb(Math.round(blob.size / 1024));
+      setSizeMb((blob.size / 1e6).toFixed(1));
       downloadBlob(blob, `mandala-${tokenId || 'preview'}.gif`);
       setPhase('done');
     } catch (err) {
@@ -40,15 +40,15 @@ export default function ExportGifButton({ animData, heightmap, tokenId }) {
     }
   };
 
-  const busy = phase === 'encoding' || phase === 'retrying';
+  const busy = phase === 'encoding' || phase === 'fitting';
 
   let label;
   if (phase === 'encoding') {
     label = `[encoding ${Math.round(progress * 100)}%…]`;
-  } else if (phase === 'retrying') {
-    label = `[reducing size — re-encoding ${Math.round(progress * 100)}%…]`;
+  } else if (phase === 'fitting') {
+    label = `[fitting to 15 MB ${Math.round(progress * 100)}%…]`;
   } else if (phase === 'done') {
-    label = `[export gif — last: ${sizeKb != null ? `${sizeKb}kb` : ''}]`;
+    label = `[export gif, last: ${sizeMb} MB]`;
   } else {
     label = '[export gif]';
   }
