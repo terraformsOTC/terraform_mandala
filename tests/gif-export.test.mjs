@@ -1,7 +1,7 @@
 // The search that fits a GIF just under X's 15 MB (2026-12-17).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextPass } from '../src/lib/gifExporter.js';
+import { nextPass } from '../src/lib/gifFit.js';
 
 // A parcel whose file grows with its width and frame count, as measured on real ones.
 const parcel = (mbAt776, power) => ({ width, stepMs }) => mbAt776 * 1e6 * (width / 776) ** power * (80 / stepMs);
