@@ -19,7 +19,9 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  // tokens.mathcastles.xyz: a wallet's parcel cards fetch their tokenHTML to play on hover and
+  // hold still on leaving (lib/parcelPauser.js, 2026-12-24). It only runs in a sandboxed frame.
+  "connect-src 'self' https://tokens.mathcastles.xyz",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
