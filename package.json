@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node -e \"require('fs').copyFileSync('src/lib/seal.js','public/seal/seal.mjs')\"",
+    "prebuild": "node -e \"require('fs').copyFileSync('src/lib/seal.js','public/seal/seal.mjs')\" && node --test tests/gif-matches-page.test.mjs",
     "build": "next build",
     "start": "next start",
     "test": "node --test tests/*.test.mjs"

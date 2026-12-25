@@ -1,0 +1,195 @@
+{
+ "tokenId": 1,
+ "status": 3,
+ "chars": {
+  "a": "🖳",
+  "b": "⛓",
+  "c": "⛓",
+  "d": "⛓",
+  "e": "⛓",
+  "f": "⛓",
+  "g": "⛓",
+  "h": "⛓",
+  "i": "𓆏"
+ },
+ "biomecode": null,
+ "html": "<html><head><meta charset='UTF-8'><style>html,body,svg{margin:0;padding:0; height:100%;text-align:center;}</style></head><body><svg version='2.0' encoding='utf-8' viewBox='0 0 388 560' preserveAspectRatio='xMidYMid' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg'><style>@font-face {font-family:'MathcastlesRemix-Regular';font-display:block;src:url(data:application/font-woff2;charset=utf-8;base64,AAAA) format('woff');}.meta{width:388px;height:560px;}.r{box-sizing: border-box;width:388px;height:560px;padding:24px;font-size:15px;display:grid;grid-template-columns:repeat(32, 3%);grid-template-rows: repeat(32, 16px);grid-gap: 0px;justify-content: space-between;}p{font-family:'MathcastlesRemix-Regular',monospace;margin:0;text-align: center;display:flex;justify-content:center;align-items:center;}.a{color:#e40513;}.b{color:#fefefe;}.c{color:#fefefe;}.d{color:#c9cdc3;}.e{color:#e40513;}.f{color:#0173b8;}.g{color:#c9cdc3;}.h{color:#272022;}.i{color:#c9cdc3;}.r{background-color:#1a1a1a;}</style><foreignObject x='0' y='0' width='388' height='560'><div class='meta' xmlns='http://www.w3.org/1999/xhtml'><div class='r'><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='f'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='g'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='h'>⛓</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='i'>𓆏</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='a'>🖳</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='b'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='c'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='d'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p><p class='e'>⛓</p></div></div></foreignObject><style>body, svg{overflow-x:hidden; overflow-y: hidden; margin:0; padding:0}.c{animation:x 800ms 0ms steps(1) infinite;}.d{animation:x 800ms 160ms steps(1) infinite;}.e{animation:x 800ms 320ms steps(1) infinite;}.f{animation:x 800ms 480ms steps(1) infinite;}.g{animation:x 800ms 640ms steps(1) infinite;}@keyframes x{0%{color:#e40513;}10%{color:#fefefe;}20%{color:#fefefe;}30%{color:#c9cdc3;}40%{color:#e40513;}50%{color:#0173b8;}60%{color:#c9cdc3;}70%{color:#272022;}80%{color:#c9cdc3;}90%{color:#1a1a1a;}}</style><script>let MODE=2;let RESOURCE=52453;let DIRECTION=3;const SEED=3043;function map(e,t,r,i,a){return i+(a-i)*(e-t)/(r-t)}RESOURCE/=1e4;let isDaydream=1==MODE||3==MODE,isTerraformed=2==MODE||4==MODE,isOrigin=3==MODE||4==MODE,classIds=['i','h','g','f','e','d','c','b','a'],charSet=[],uni=[9600,9610,9620,3900,9812,9120,9590,143345,48,143672,143682,143692,143702,820,8210,8680,9573,142080,142085,142990,143010,143030,9580,9540,1470,143762,143790,143810];function makeSet(e){let t=[];for(let r=e;r&lt;e+10;r++)t.push(String.fromCharCode(r));return t}let newSet,originalChars=[];for(let e of classIds){let t=document.querySelector('.'+e);if(t){let e=t.textContent;originalChars.push(e)}}if(charSet.push(originalChars),isOrigin)if(SEED&gt;9e3)for(let e of uni)charSet.push(makeSet(e));else charSet.push(makeSet(uni[Math.floor(SEED)%uni.length]));else if(SEED&gt;9970)for(let e of uni)charSet.push(makeSet(e));else SEED&gt;5e3&amp;&amp;charSet.push(makeSet(uni[Math.floor(SEED)%3]));charSet=charSet.flat();let mainSet=originalChars.reverse();SEED&gt;9950&amp;&amp;(mainSet=charSet);let gridEls=document.querySelectorAll('p'),grid=[],brushSize=2,pointerDown=!1,pointerShift=0,isEraser=!1,loopLength=10,airship=0;function erase(e){e.activeClass='j',e.setAttribute('class','j'),e.h=9,e.textContent}function draw(e){let t=classIds[pointerShift%classIds.length];e.activeClass=t,e.setAttribute('class',t),e.h=pointerShift%classIds.length}for(let e=0;e&lt;32;e++){grid.push([]);for(let t=0;t&lt;32;t++){let r=gridEls[t+32*e];grid[e][t]=r,r.originalClass=r.className,r.activeClass=r.originalClass,r.h=classIds.length-classIds.indexOf(r.originalClass)-1,r.originalH=r.h,isDaydream&amp;&amp;(r.style.webkitUserSelect='none',r.style.userSelect='none'),r.onpointermove=(i=&gt;{if(pointerDown&amp;&amp;isDaydream){for(let r=-brushSize;r&lt;brushSize;r++)for(let i=-brushSize;i&lt;brushSize;i++){let a=grid[Math.min(Math.max(0,e+r),31)][Math.min(Math.max(0,t+i),31)];isEraser?erase(a):draw(a)}isEraser?erase(r):draw(r)}})}}let speedFac=SEED&gt;6500?30:1;setInterval(()=&gt;{for(let e=0;e&lt;32;e++)for(let t=0;t&lt;32;t++){let r=gridEls[t+32*e];0==MODE?r.h&gt;6-RESOURCE&amp;&amp;(r.textContent=mainSet[Math.floor(.25*airship+(r.h+.5*e+.1*DIRECTION*t))%mainSet.length]):(isDaydream||isTerraformed)&amp;&amp;(0==r.h?SEED&lt;8e3?r.textContent=mainSet[Math.floor(airship/1e3+.05*e+.005*t)%mainSet.length]:r.textContent=mainSet[Math.floor(airship/2+.05*e)%mainSet.length]:(r.textContent=charSet[Math.floor(airship/speedFac+e+r.h)%charSet.length],SEED&gt;5e3&amp;&amp;Math.random()&lt;.005&amp;&amp;(r.style.fontSize=`${3+airship%34}px`))),'j'!=r.originalClass&amp;&amp;'j'!=r.activeClass||(r.textContent=' ')}airship+=1},loopLength),document.addEventListener('keyup',e=&gt;{'e'==e.key&amp;&amp;(isEraser=!1)}),document.addEventListener('keydown',e=&gt;{'e'==e.key?isEraser=!0:'q'==e.key?brushSize=(brushSize+1)%4:'a'==e.key&amp;&amp;pointerShift++}),document.querySelector('svg').onpointerdown=(()=&gt;{pointerShift++,pointerDown=!0}),document.querySelector('svg').onpointerup=(()=&gt;{pointerDown=!1;for(let e of gridEls)e.style.animation='none',e.offsetHeight,e.style.animation=null}),document.querySelector('svg').onpointerleave=(()=&gt;{pointerDown=!1});</script></svg></body></html>",
+ "colors": {
+  "8000.5": [
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "9383.5": [
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "10792.5": [
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [201,205,195],
+   [201,205,195],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "12227.5": [
+   [228,5,19],
+   [254,254,254],
+   [254,254,254],
+   [228,5,19],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "13688.5": [
+   [228,5,19],
+   [254,254,254],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "15175.5": [
+   [228,5,19],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "16688.5": [
+   [228,5,19],
+   [254,254,254],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "18227.5": [
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "19792.5": [
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "21383.5": [
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "23000.5": [
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "24643.5": [
+   [228,5,19],
+   [254,254,254],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "26312.5": [
+   [228,5,19],
+   [254,254,254],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "28007.5": [
+   [228,5,19],
+   [254,254,254],
+   [228,5,19],
+   [201,205,195],
+   [201,205,195],
+   [228,5,19],
+   [254,254,254],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "29728.5": [
+   [228,5,19],
+   [254,254,254],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [1,115,184],
+   [201,205,195],
+   [39,32,34],
+   [201,205,195]
+  ],
+  "31475.5": [
+   [228,5,19],
+   [254,254,254],
+   [201,205,195],
+   [254,254,254],
+   [26,26,26],
+   [39,32,34],
+   [1,115,184],
+   [39,32,34],
+   [201,205,195]
+  ]
+ }
+}

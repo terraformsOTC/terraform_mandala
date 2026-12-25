@@ -1,0 +1,195 @@
+{
+ "tokenId": 9052,
+ "status": 2,
+ "chars": {
+  "a": "░",
+  "b": "░",
+  "c": "⋆",
+  "d": "░",
+  "e": ".",
+  "f": "░",
+  "g": "░",
+  "h": "░",
+  "i": "🏠"
+ },
+ "biomecode": null,
+ "html": "<html><head><meta charset='UTF-8'><style>html,body,svg{margin:0;padding:0; height:100%;text-align:center;}</style></head><body><svg version='2.0' encoding='utf-8' viewBox='0 0 388 560' preserveAspectRatio='xMidYMid' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg'><style>@font-face {font-family:'MathcastlesRemix-Regular';font-display:block;src:url(data:application/font-woff2;charset=utf-8;base64,AAAA) format('woff');}.meta{width:388px;height:560px;}.r{box-sizing: border-box;width:388px;height:560px;padding:24px;font-size:14px;display:grid;grid-template-columns:repeat(32, 3%);grid-template-rows: repeat(32, 16px);grid-gap: 0px;justify-content: space-between;}p{font-family:'MathcastlesRemix-Regular',monospace;margin:0;text-align: center;display:flex;justify-content:center;align-items:center;}.a{color:#fe004f;}.b{color:#04a15c;}.c{color:#fd8901;}.d{color:#fe004f;}.e{color:#04a15c;}.f{color:#fd8901;}.g{color:#fe004f;}.h{color:#04a15c;}.i{color:#fd8901;}.r{background-color:#2c2827;}</style><foreignObject x='0' y='0' width='388' height='560'><div class='meta' xmlns='http://www.w3.org/1999/xhtml'><div class='r'><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='f'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='g'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='h'>░</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='i'>🏠</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='a'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='b'>░</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='c'>⋆</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='d'>░</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p><p class='e'>.</p></div></div></foreignObject><style>body, svg{overflow-x:hidden; overflow-y: hidden; margin:0; padding:0}.b{animation:x 8000ms 0ms linear alternate both infinite;}.c{animation:x 8000ms 1142ms linear alternate both infinite;}.d{animation:x 8000ms 2284ms linear alternate both infinite;}.e{animation:x 8000ms 3426ms linear alternate both infinite;}.f{animation:x 8000ms 4568ms linear alternate both infinite;}.g{animation:x 8000ms 5710ms linear alternate both infinite;}.h{animation:x 8000ms 6852ms linear alternate both infinite;}@keyframes x{0%{color:#fe004f;}10%{color:#04a15c;}20%{color:#fd8901;}30%{color:#fe004f;}40%{color:#04a15c;}50%{color:#fd8901;}60%{color:#fe004f;}70%{color:#04a15c;}80%{color:#fd8901;}90%{color:#2c2827;}}</style><script>let MODE=2;let RESOURCE=37754;let DIRECTION=3;const SEED=5189;function map(e,t,r,i,a){return i+(a-i)*(e-t)/(r-t)}RESOURCE/=1e4;let isDaydream=1==MODE||3==MODE,isTerraformed=2==MODE||4==MODE,isOrigin=3==MODE||4==MODE,classIds=['i','h','g','f','e','d','c','b','a'],charSet=[],uni=[9600,9610,9620,3900,9812,9120,9590,143345,48,143672,143682,143692,143702,820,8210,8680,9573,142080,142085,142990,143010,143030,9580,9540,1470,143762,143790,143810];function makeSet(e){let t=[];for(let r=e;r&lt;e+10;r++)t.push(String.fromCharCode(r));return t}let newSet,originalChars=[];for(let e of classIds){let t=document.querySelector('.'+e);if(t){let e=t.textContent;originalChars.push(e)}}if(charSet.push(originalChars),isOrigin)if(SEED&gt;9e3)for(let e of uni)charSet.push(makeSet(e));else charSet.push(makeSet(uni[Math.floor(SEED)%uni.length]));else if(SEED&gt;9970)for(let e of uni)charSet.push(makeSet(e));else SEED&gt;5e3&amp;&amp;charSet.push(makeSet(uni[Math.floor(SEED)%3]));charSet=charSet.flat();let mainSet=originalChars.reverse();SEED&gt;9950&amp;&amp;(mainSet=charSet);let gridEls=document.querySelectorAll('p'),grid=[],brushSize=2,pointerDown=!1,pointerShift=0,isEraser=!1,loopLength=10,airship=0;function erase(e){e.activeClass='j',e.setAttribute('class','j'),e.h=9,e.textContent}function draw(e){let t=classIds[pointerShift%classIds.length];e.activeClass=t,e.setAttribute('class',t),e.h=pointerShift%classIds.length}for(let e=0;e&lt;32;e++){grid.push([]);for(let t=0;t&lt;32;t++){let r=gridEls[t+32*e];grid[e][t]=r,r.originalClass=r.className,r.activeClass=r.originalClass,r.h=classIds.length-classIds.indexOf(r.originalClass)-1,r.originalH=r.h,isDaydream&amp;&amp;(r.style.webkitUserSelect='none',r.style.userSelect='none'),r.onpointermove=(i=&gt;{if(pointerDown&amp;&amp;isDaydream){for(let r=-brushSize;r&lt;brushSize;r++)for(let i=-brushSize;i&lt;brushSize;i++){let a=grid[Math.min(Math.max(0,e+r),31)][Math.min(Math.max(0,t+i),31)];isEraser?erase(a):draw(a)}isEraser?erase(r):draw(r)}})}}let speedFac=SEED&gt;6500?30:1;setInterval(()=&gt;{for(let e=0;e&lt;32;e++)for(let t=0;t&lt;32;t++){let r=gridEls[t+32*e];0==MODE?r.h&gt;6-RESOURCE&amp;&amp;(r.textContent=mainSet[Math.floor(.25*airship+(r.h+.5*e+.1*DIRECTION*t))%mainSet.length]):(isDaydream||isTerraformed)&amp;&amp;(0==r.h?SEED&lt;8e3?r.textContent=mainSet[Math.floor(airship/1e3+.05*e+.005*t)%mainSet.length]:r.textContent=mainSet[Math.floor(airship/2+.05*e)%mainSet.length]:(r.textContent=charSet[Math.floor(airship/speedFac+e+r.h)%charSet.length],SEED&gt;5e3&amp;&amp;Math.random()&lt;.005&amp;&amp;(r.style.fontSize=`${3+airship%34}px`))),'j'!=r.originalClass&amp;&amp;'j'!=r.activeClass||(r.textContent=' ')}airship+=1},loopLength),document.addEventListener('keyup',e=&gt;{'e'==e.key&amp;&amp;(isEraser=!1)}),document.addEventListener('keydown',e=&gt;{'e'==e.key?isEraser=!0:'q'==e.key?brushSize=(brushSize+1)%4:'a'==e.key&amp;&amp;pointerShift++}),document.querySelector('svg').onpointerdown=(()=&gt;{pointerShift++,pointerDown=!0}),document.querySelector('svg').onpointerup=(()=&gt;{pointerDown=!1;for(let e of gridEls)e.style.animation='none',e.offsetHeight,e.style.animation=null}),document.querySelector('svg').onpointerleave=(()=&gt;{pointerDown=!1});</script></svg></body></html>",
+ "colors": {
+  "8000.5": [
+   [254,0,79],
+   [4,161,92],
+   [133,81,23],
+   [40,158,79],
+   [254,39,57],
+   [76,154,66],
+   [254,19,68],
+   [112,151,52],
+   [253,137,1]
+  ],
+  "9383.5": [
+   [254,0,79],
+   [196,111,11],
+   [190,108,12],
+   [70,52,34],
+   [115,150,51],
+   [249,3,79],
+   [151,147,38],
+   [213,26,81],
+   [253,137,1]
+  ],
+  "10792.5": [
+   [254,0,79],
+   [127,82,86],
+   [237,139,7],
+   [121,25,54],
+   [36,65,50],
+   [198,142,21],
+   [166,57,84],
+   [234,139,8],
+   [253,137,1]
+  ],
+  "12227.5": [
+   [254,0,79],
+   [182,144,27],
+   [218,23,81],
+   [146,147,40],
+   [44,40,39],
+   [164,96,17],
+   [222,123,7],
+   [74,116,88],
+   [253,137,1]
+  ],
+  "13688.5": [
+   [254,0,79],
+   [254,15,70],
+   [83,153,63],
+   [254,35,59],
+   [47,157,76],
+   [128,79,24],
+   [248,1,78],
+   [139,84,22],
+   [253,137,1]
+  ],
+  "15175.5": [
+   [254,0,79],
+   [12,160,89],
+   [253,74,37],
+   [33,143,91],
+   [253,94,25],
+   [69,119,89],
+   [218,121,7],
+   [20,112,71],
+   [253,137,1]
+  ],
+  "16688.5": [
+   [254,0,79],
+   [39,139,90],
+   [112,91,86],
+   [252,137,2],
+   [149,68,84],
+   [215,141,15],
+   [185,45,83],
+   [179,144,28],
+   [253,137,1]
+  ],
+  "18227.5": [
+   [254,0,79],
+   [254,30,62],
+   [93,152,60],
+   [236,11,80],
+   [128,149,47],
+   [254,10,73],
+   [92,153,60],
+   [254,30,62],
+   [253,137,1]
+  ],
+  "19792.5": [
+   [254,0,79],
+   [188,143,25],
+   [176,50,83],
+   [225,140,11],
+   [139,74,85],
+   [12,156,92],
+   [253,83,32],
+   [48,133,90],
+   [253,137,1]
+  ],
+  "21383.5": [
+   [254,0,79],
+   [72,117,88],
+   [253,96,25],
+   [35,141,90],
+   [253,76,36],
+   [9,161,90],
+   [152,66,84],
+   [212,141,16],
+   [253,137,1]
+  ],
+  "23000.5": [
+   [254,0,79],
+   [96,64,30],
+   [84,153,63],
+   [254,14,71],
+   [121,150,49],
+   [244,7,80],
+   [157,146,36],
+   [208,30,81],
+   [253,137,1]
+  ],
+  "24643.5": [
+   [254,0,79],
+   [36,64,49],
+   [123,77,25],
+   [240,138,6],
+   [124,84,86],
+   [253,124,8],
+   [87,107,88],
+   [253,104,20],
+   [253,137,1]
+  ],
+  "26312.5": [
+   [254,0,79],
+   [31,158,82],
+   [141,85,21],
+   [247,1,78],
+   [126,78,24],
+   [49,157,76],
+   [254,34,60],
+   [85,153,62],
+   [253,137,1]
+  ],
+  "28007.5": [
+   [254,0,79],
+   [251,137,2],
+   [149,67,84],
+   [215,141,15],
+   [33,73,53],
+   [107,69,28],
+   [221,140,13],
+   [143,72,85],
+   [253,137,1]
+  ],
+  "29728.5": [
+   [254,0,79],
+   [254,22,66],
+   [70,155,68],
+   [254,42,55],
+   [34,158,81],
+   [138,84,22],
+   [249,1,78],
+   [129,79,24],
+   [253,137,1]
+  ],
+  "31475.5": [
+   [254,0,79],
+   [90,106,88],
+   [253,126,7],
+   [126,82,86],
+   [238,138,7],
+   [163,59,84],
+   [201,142,20],
+   [35,67,51],
+   [253,137,1]
+  ]
+ }
+}

@@ -3,11 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nextPass } from '../src/lib/gifFit.js';
 
-// A parcel whose file grows with its width and frame count, as measured on real ones.
-const parcel = (mbAt776, power) => ({ width, stepMs }) => mbAt776 * 1e6 * (width / 776) ** power * (80 / stepMs);
+// A parcel whose file grows with its width, as measured on real ones.
+const parcel = (mbAt776, power) => ({ width }) => mbAt776 * 1e6 * (width / 776) ** power;
 
 function search(bytesOf) {
-  let pass = { width: 776, stepMs: 80 };
+  let pass = { width: 776 };
   const seen = [];
   while (pass && seen.length < 6) {
     seen.push({ ...pass, bytes: bytesOf(pass) });
@@ -26,8 +26,8 @@ test('light and heavy parcels both end under the limit, the heavy ones close to 
 });
 
 test('never wider than 1280 px of height allows, nor narrower than the live preview', () => {
-  assert.equal(nextPass({ width: 886, stepMs: 60, bytes: 5e6 }), null);
-  assert.equal(nextPass({ width: 776, stepMs: 80, bytes: 1e6 }).width, 886);
-  assert.equal(nextPass({ width: 400, stepMs: 80, bytes: 90e6 }).width, 388);
-  assert.equal(nextPass({ width: 388, stepMs: 80, bytes: 90e6 }), null);
+  assert.equal(nextPass({ width: 886, bytes: 5e6 }), null);
+  assert.equal(nextPass({ width: 776, bytes: 1e6 }).width, 886);
+  assert.equal(nextPass({ width: 400, bytes: 90e6 }).width, 388);
+  assert.equal(nextPass({ width: 388, bytes: 90e6 }), null);
 });

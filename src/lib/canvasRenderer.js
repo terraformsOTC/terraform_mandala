@@ -424,20 +424,16 @@ function buildCharSets(c, isOrigin) {
   return { charSet, mainSet, drive, coreCharsetLength: bCore.length };
 }
 
-export async function prepareRenderer(html, opts = {}) {
+// Everything the animation needs from the parcel's HTML, fonts not loaded yet.
+export function parseParcel(html, opts = {}) {
   if (!html) throw new Error('canvasRenderer: no html supplied');
-  const faces = extractFontFaces(html);
-  // Prime fonts at the size we'll actually render with. Browsers cache font
-  // loads per (family, size), so priming at the wrong size can still cause the
-  // first frame to render with fallback while the right-size font loads.
-  const fontFamilies = await loadFonts(faces, opts.primeFontPx || 14);
 
   const scriptText = decodeScriptText(html);
   const constants = parseScriptConstants(scriptText);
   // Origin parcels (opts.isOrigin) use an origin mode so the extra origin glyph set is
   // built; the on-chain loop draws daydream and terraformed the same. ANTENNA stays as
   // the parcel's HTML has it, as the preview does.
-  const isOrigin = !!opts.isOrigin;
+  const isOrigin = opts.isOrigin ?? (constants.MODE === 3 || constants.MODE === 4);
   constants.MODE = isOrigin ? 3 : 1;
 
   const keyframes = parseKeyframes(html);
@@ -461,10 +457,7 @@ export async function prepareRenderer(html, opts = {}) {
   }
 
   return {
-    fontFamilies,
-    fontFamilyCss: fontFamilies.length
-      ? fontFamilies.map((f) => `"${f}"`).join(', ') + ', monospace'
-      : 'monospace',
+    fontFaces: extractFontFaces(html),
     keyframes,
     animClasses,
     staticColors,
@@ -479,7 +472,19 @@ export async function prepareRenderer(html, opts = {}) {
   };
 }
 
-function parseHexColor(hex) {
+export async function prepareRenderer(html, opts = {}) {
+  const parsed = parseParcel(html, opts);
+  // Prime fonts at the size we'll actually render with. Browsers cache font
+  // loads per (family, size), so priming at the wrong size can still cause the
+  // first frame to render with fallback while the right-size font loads.
+  const fontFamilies = await loadFonts(parsed.fontFaces, opts.primeFontPx || 14);
+  return {
+    ...parsed,
+    fontFamilyCss: [...fontFamilies.map((f) => `"${f}"`), 'monospace'].join(', '),
+  };
+}
+
+export function parseHexColor(hex) {
   const s = hex.replace('#', '');
   if (s.length === 3) {
     return [
@@ -495,49 +500,62 @@ function parseHexColor(hex) {
   ];
 }
 
-function lerpColor(c1, c2, t) {
-  const a = parseHexColor(c1);
-  const b = parseHexColor(c2);
-  const r = Math.round(a[0] + (b[0] - a[0]) * t);
-  const g = Math.round(a[1] + (b[1] - a[1]) * t);
-  const bl = Math.round(a[2] + (b[2] - a[2]) * t);
-  return `rgb(${r},${g},${bl})`;
+function lerpColor(a, b, t) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * t));
 }
 
-// Compute a class's current color at simulated page-time t (ms). Animated
+// Compute a class's current color ([r, g, b]) at simulated page-time t (ms). Animated
 // classes interpolate through the keyframe stops with respect to delay,
 // duration, and `alternate` ping-pong; non-animated classes hold static color.
-function colorAtTime(cls, t, state) {
+export function colorAtTime(cls, t, state) {
   const anim = state.animClasses[cls];
-  const staticColor = state.staticColors[cls] || '#fff';
-  if (!anim || state.keyframes.length === 0) return staticColor;
+  const own = parseHexColor(state.staticColors[cls] || '#fff');
+  if (!anim || state.keyframes.length === 0) return own;
+  const stops = state.keyframes.map((k) => ({ pct: k.pct, color: parseHexColor(k.color) }));
+  // The on-chain keyframes end at 90%. Where a 0% or 100% stop is missing, CSS uses the class's own
+  // colour; until 2026-12-25 the GIF held the 90% one, the background's, and lights went out.
+  if (stops[0].pct > 0) stops.unshift({ pct: 0, color: own });
+  if (stops[stops.length - 1].pct < 100) stops.push({ pct: 100, color: own });
 
   const localT = t - anim.delay;
   // animation-fill-mode: both → before delay, hold the 0% stop.
-  if (localT < 0) return state.keyframes[0].color;
+  if (localT < 0) return stops[0].color;
 
   const dur = anim.dur || 1;
-  let phase; // 0..1 within the active half-cycle
-  if (anim.direction === 'alternate') {
-    const period = dur * 2;
-    const localMod = localT % period;
-    phase = localMod < dur ? localMod / dur : 1 - (localMod - dur) / dur;
-  } else {
-    phase = (localT % dur) / dur;
-  }
+  const turn = Math.floor(localT / dur);
+  let phase = (localT - turn * dur) / dur; // 0..1 within the active half-cycle
+  if (anim.direction === 'alternate' && turn % 2 === 1) phase = 1 - phase;
   const pct = phase * 100;
-  const stops = state.keyframes;
-  if (pct <= stops[0].pct) return stops[0].color;
-  if (pct >= stops[stops.length - 1].pct) return stops[stops.length - 1].color;
-  for (let i = 0; i < stops.length - 1; i++) {
-    if (stops[i].pct <= pct && pct < stops[i + 1].pct) {
-      if (anim.timing === 'steps') return stops[i].color;
-      const span = stops[i + 1].pct - stops[i].pct;
-      const frac = span > 0 ? (pct - stops[i].pct) / span : 0;
-      return lerpColor(stops[i].color, stops[i + 1].color, frac);
-    }
+  const next = stops.findIndex((s) => s.pct > pct);
+  if (next < 0) return stops[stops.length - 1].color;
+  const a = stops[next - 1], b = stops[next];
+  if (anim.timing === 'steps') return a.color;
+  return lerpColor(a.color, b.color, (pct - a.pct) / (b.pct - a.pct));
+}
+
+// The glyph of one cell at height h, `timeMs` after loading, and whether it is a blade glyph (drawn
+// larger). In the parcel's own loop `c` counts the ROWS and `r` the columns (`gridEls[r+c*32]`), so names
+// copied from it swap the two: until 2026-12-25 that drew every GIF of a parcel with its antenna on with
+// its ground (height 0) transposed. tests/gif-matches-page.test.mjs holds this to the on-chain script.
+export function glyphAt(state, h, row, col, timeMs) {
+  const { charSet, mainSet, constants } = state;
+  const airship = 0.1 * timeMs;
+  const SEED = constants.SEED || 0;
+  const pick = (set, i) => decodeEntity(set[((i % set.length) + set.length) % set.length] ?? ' ');
+  if (constants.version === 'v0') {
+    if (h > 0) return { ch: pick(charSet, Math.floor(airship / (SEED > 6500 ? 30 : 1) + row + h)), blade: false };
+    return { ch: pick(mainSet, Math.floor(SEED < 8000 ? airship / 1000 + 0.05 * row + 0.005 * col : airship / 2 + 0.05 * row)), blade: false };
   }
-  return stops[0].color;
+  if (h > 0) {
+    const i = Math.floor(airship * 0.15 - h) % charSet.length;
+    // Strict > mirrors the on-chain test: the first blade glyph stays base-size.
+    return { ch: pick(charSet, i), blade: i > state.coreCharsetLength };
+  }
+  // Antenna on: rings that depend on the cell. Off: one glyph for the whole parcel.
+  const m1 = constants.ANTENNA > 0
+    ? Math.hypot(col - row, row - 15.5) + airship * 0.05 * SEED * 0.00045
+    : Math.floor((airship * state.drive) % charSet.length);
+  return { ch: pick(mainSet, Math.abs(Math.floor(m1))), blade: false };
 }
 
 // Paint one frame onto ctx. timeMs is the simulated time-since-page-load that
@@ -589,74 +607,22 @@ export function renderFrame(ctx, state, heightmap, timeMs, opts = {}) {
   const bladeFontPx = Math.max(6, Math.round(cellH * ((isOrigin ? 18 : 22) / 16)));
   const bladeFont = `${weight}${bladeFontPx}px ${state.fontFamilyCss}`;
 
-  const airship = 0.1 * timeMs;
-  const charSetLen = state.charSet.length;
-  const mainSetLen = state.mainSet.length;
-  const SEED = state.constants.SEED || 0;
-  const isV0 = state.constants.version === 'v0';
-  const v0SpeedFac = isV0 && SEED > 6500 ? 30 : 1;
-  const v0HighSeedH0 = isV0 && SEED >= 8000;
-
-  // Cache per-class color and per-height character so we don't recompute them 1024×.
+  // Cache per-class color so we don't recompute it 1024×.
   const classColors = {};
-  for (const cls of HEIGHT_TO_CLASS) {
-    if (classColors[cls] == null) classColors[cls] = colorAtTime(cls, timeMs, state);
-  }
-  classColors.j = state.staticColors.j || state.bg || '#000';
-  // Per-height char precompute is only sound for v2 (depends on h + time only).
-  // V0's per-cell index depends on row, so it's computed inline below.
-  const heightChars = new Array(10);
-  const heightFonts = new Array(10);
-  if (!isV0) {
-    for (let h = 1; h < 10; h++) {
-      let idx = Math.floor(airship * 0.15 - h) % charSetLen;
-      if (idx < 0) idx += charSetLen;
-      heightChars[h] = decodeEntity(state.charSet[idx] ?? ' ');
-      // Strict > mirrors the on-chain test — the first blade glyph stays base-size.
-      heightFonts[h] = idx > state.coreCharsetLength ? bladeFont : baseFont;
-    }
-  }
+  for (const cls of HEIGHT_TO_CLASS) classColors[cls] = `rgb(${colorAtTime(cls, timeMs, state)})`;
 
   // ctx.font switches between base and blade size per cell; track the current
   // value so we only re-set it when it changes (each set re-parses the string).
   let curFont = baseFont;
-  for (let r = 0; r < 32; r++) {
-    for (let c = 0; c < 32; c++) {
-      const h = heightmap.charCodeAt(r * 32 + c) - 48;
+  for (let row = 0; row < 32; row++) {
+    for (let col = 0; col < 32; col++) {
+      const h = heightmap.charCodeAt(row * 32 + col) - 48;
       if (h < 0 || h >= 9) continue; // 9 is an empty cell on-chain
-      const cls = HEIGHT_TO_CLASS[h] || 'a';
-      const color = classColors[cls] || '#fff';
-      let ch;
-      let cellFont = baseFont; // h===0 and v0 paths stay at the base biome size
-      if (isV0) {
-        // V0 daydream branch — mirrors the on-chain script's setInterval body.
-        if (h === 0) {
-          const idxRaw = v0HighSeedH0
-            ? Math.floor(airship / 2 + 0.05 * r)
-            : Math.floor(airship / 1000 + 0.05 * r + 0.005 * c);
-          const len = Math.max(1, mainSetLen);
-          const idx = ((idxRaw % len) + len) % len;
-          ch = decodeEntity(state.mainSet[idx] ?? ' ');
-        } else {
-          const len = Math.max(1, charSetLen);
-          const idx = ((Math.floor(airship / v0SpeedFac + r + h) % len) + len) % len;
-          ch = decodeEntity(state.charSet[idx] ?? ' ');
-        }
-      } else if (h === 0) {
-        // V2 ANTENNA>0: per-cell m1 depends on position + airship. ANTENNA==0: one
-        // value for the whole parcel, stepping with time.
-        const m1 = state.constants.ANTENNA === 0
-          ? Math.floor((airship * state.drive) % Math.max(1, charSetLen))
-          : Math.hypot(r - c, c - 15.5) + airship * 0.05 * SEED * 0.00045;
-        const idx = Math.abs(Math.floor(m1)) % Math.max(1, mainSetLen);
-        ch = decodeEntity(state.mainSet[idx] ?? ' ');
-      } else {
-        ch = heightChars[h];
-        cellFont = heightFonts[h];
-      }
+      const { ch, blade } = glyphAt(state, h, row, col, timeMs);
+      const cellFont = blade ? bladeFont : baseFont;
       if (cellFont !== curFont) { ctx.font = cellFont; curFont = cellFont; }
-      ctx.fillStyle = color;
-      ctx.fillText(ch, padX + c * cellW + cellW / 2, padY + r * cellH + cellH / 2);
+      ctx.fillStyle = classColors[HEIGHT_TO_CLASS[h]];
+      ctx.fillText(ch, padX + col * cellW + cellW / 2, padY + row * cellH + cellH / 2);
     }
   }
 }
