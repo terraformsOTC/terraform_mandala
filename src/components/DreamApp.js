@@ -9,6 +9,7 @@ import ExportGifButton from '@/components/ExportGifButton';
 import CommitPanel from '@/components/CommitPanel';
 import HeightRow from '@/components/HeightRow';
 import { drawingFromParam, drawingToParam } from '@/lib/dreamLink';
+import { drawParts, partHeightsFromUrl, partsFromParam, partsToParam, writePartHeights } from '@/lib/dreamParts';
 import { FIGURE_NAME, FIGURES, OPTIONS } from '@/lib/dreamFigures';
 import { AMOUNT, MESSAGE_MAX, PATTERNS, cleanMessage, designFromUrl, drawDesign, sameDesign, sealDesign, writeDesignUrl } from '@/lib/dreamDesign';
 
@@ -20,7 +21,7 @@ const isToken = (n) => Number.isInteger(n) && n >= 1 && n <= MAX_TOKEN;
 const ERROR = { color: '#f87171' };
 
 // One drawing, one parcel, one commit (2026-12-16). The drawing is made here from the options and
-// sliders, or comes finished in the link (?d=, dreamLink.js).
+// sliders, or comes in the link: finished (?d=, dreamLink.js) or in parts with a slider each (?parts=, dreamParts.js).
 export default function DreamApp() {
   return (
     <ErrorBoundary>
@@ -34,6 +35,8 @@ export default function DreamApp() {
 function Dream() {
   const searchParams = useSearchParams();
   const [linked] = useState(() => (searchParams.has('d') ? { heightmap: drawingFromParam(searchParams.get('d')) } : null));
+  const [parts] = useState(() => (searchParams.has('parts') ? { cells: partsFromParam(searchParams.get('parts')) } : null));
+  const [heights, setHeights] = useState(() => partHeightsFromUrl(searchParams));
   const [design, setDesign] = useState(() => designFromUrl(searchParams));
   const [message, setMessage] = useState(() => cleanMessage(searchParams.get('message')));
   const [tokenId, setTokenId] = useState(() => {
@@ -43,20 +46,25 @@ function Dream() {
   const { wallet, walletError, connect, disconnect } = useWallet();
   const { animData, parcelError, renderer, setRenderer } = useParcel(tokenId);
   const made = useDrawing(design, message);
-  const { heightmap, waiting = false, error = null } = linked ?? made;
+  const inParts = useMemo(() => parts && { heightmap: parts.cells && drawParts(parts.cells, heights) }, [parts, heights]);
+  const { heightmap, waiting = false, error = null } = inParts ?? linked ?? made;
   const carried = useMessage(waiting ? null : heightmap);
 
   // The link always names what is on show.
   useEffect(() => {
     const next = new URLSearchParams({ token: String(tokenId) });
-    if (!linked) {
+    if (parts) {
+      if (!parts.cells) return;
+      next.set('parts', partsToParam(parts.cells));
+      writePartHeights(next, heights);
+    } else if (!linked) {
       writeDesignUrl(next, design);
       if (message.trim()) next.set('message', message);
     } else if (linked.heightmap) {
       next.set('d', drawingToParam(linked.heightmap));
     }
     window.history.replaceState(null, '', `${window.location.pathname}?${next}`);
-  }, [tokenId, linked, design, message]);
+  }, [tokenId, parts, heights, linked, design, message]);
 
   return (
     <div className="content-wrapper">
@@ -71,7 +79,7 @@ function Dream() {
         ) : (
           <div className="flex flex-wrap gap-10 items-start">
             <div className="flex flex-col gap-3 items-start" style={{ width: 388, maxWidth: '100%' }}>
-              <ParcelPreview animData={animData} heightmap={heightmap} fluid />
+              <ParcelPreview animData={animData} heightmap={heightmap} fluid live={!!parts} />
               <p className="text-sm">
                 <span className="opacity-60">message in the drawing: </span>
                 <span style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{waiting ? '…' : carried ?? 'none'}</span>
@@ -90,7 +98,8 @@ function Dream() {
             </div>
             <div className="flex flex-col gap-6 text-xs" style={{ width: 388, maxWidth: '100%' }}>
               <ParcelField tokenId={tokenId} onChange={setTokenId} />
-              {!linked && (
+              {parts && <PartSliders heights={heights} onChange={setHeights} />}
+              {!parts && !linked && (
                 <>
                   <Options design={design} onChange={setDesign} colors={animData?.colors} bg={animData?.bg} />
                   <label className="flex flex-col gap-2">
@@ -196,6 +205,25 @@ function Sliders({ design, onChange }) {
           <NumberRow label="pattern" value={design.pattern} min={0} max={PATTERNS - 1} onChange={(pattern) => set({ pattern })} />
         </Group>
       )}
+    </>
+  );
+}
+
+function PartSliders({ heights, onChange }) {
+  const height = (key, label, allowOff = false) => (
+    <HeightRow label={label} value={heights[key]} allowOff={allowOff} onChange={(v) => onChange({ ...heights, [key]: v })} />
+  );
+  return (
+    <>
+      <Group title="empty space">{height('back', 'height')}</Group>
+      <Group title="border along the edge">{height('edge', 'height', true)}</Group>
+      <Group title="border around the drawing">{height('gap', 'height', true)}</Group>
+      <Group title="outline">{height('outline', 'height', true)}</Group>
+      <Group title="inside, climbing row by row">
+        {height('from', 'from height')}
+        {height('to', 'to height')}
+        <NumberRow label="shift" value={heights.shift} min={0} max={9} onChange={(shift) => onChange({ ...heights, shift })} />
+      </Group>
     </>
   );
 }

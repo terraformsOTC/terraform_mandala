@@ -36,6 +36,27 @@ export function buildPreviewHtml(animData, heightmap) {
   return out;
 }
 
+// A preview that takes new heights while it runs, set as the parcel's own writeContractHeightmapToGrid sets them.
+// It starts 3 s in, and recoloured cells join the others' colour cycle. For parcels whose script has that grid (v1, v2).
+export const takesNewHeights = (animData) => /function writeContractHeightmapToGrid\(/.test(animData?.html ?? '') && /let airship\b|,airship\b/.test(animData.html);
+const NEW_HEIGHTS = `<script>
+airship = 300;
+addEventListener('message', (e) => {
+  if (e.source !== parent || !/^[0-9]{1024}$/.test(e.data)) return;
+  gridEls.forEach((el, i) => {
+    const h = Number(e.data[i]), cl = h === 9 ? 'j' : classIds[h];
+    el.h = h; el.activeClass = cl; el.originalClass = cl;
+    if (el.className !== cl) el.setAttribute('class', cl);
+    if (h === 9) el.textContent = ' ';
+    if (h === 0) el.style.fontSize = el.originalFontSize;
+  });
+  const all = document.getAnimations(), starts = all.map((a) => a.startTime).filter((t) => t !== null);
+  if (starts.length) { const t0 = Math.min(...starts); all.forEach((a) => { a.startTime = t0; }); }
+});
+parent.postMessage('ready', '*');
+</script>`;
+export const withNewHeights = (html) => html.replace(/<\/body>\s*<\/html>\s*$/, (end) => NEW_HEIGHTS + end);
+
 // The parcel's antenna as its v2 HTML sets it (`let ANTENNA=0|1`): 'on', 'off', or null
 // when the HTML has none (v0). An antenna is switched on-chain (see /antenna); a v2
 // parcel without one animates differently, so the designer can preview either.
