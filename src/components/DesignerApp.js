@@ -12,6 +12,7 @@ import { MINI_GLYPHS } from '@/lib/miniGlyphs';
 import { DEFAULTS, PATTERNS, TEMPLE_STYLES, RING_STYLES, WHEEL_SPINS, SEAL_MODES, SEAL_LAYOUTS, sealLayoutFor, isMiniSealLayout, normalizeGlyphSet, figureFor, MATHCASTLES_DREAMS } from '@/lib/mandala';
 import { ESCHER_DESIGNS, escherTones } from '@/lib/escher';
 import { EXPERIMENTAL_DESIGNS, normalizeExperimental } from '@/lib/experimental';
+import { parseParcelId } from '@/lib/parcelId';
 
 const SEARCH_PARAM_KEYS = [
   'token', 'seed', 'variance', 'peak', 'start', 'order', 'min',
@@ -51,8 +52,8 @@ function DesignerInner({ variant }) {
   const [selectedTokenId, setSelectedTokenId] = useState(() => {
     const raw = searchParams.get('token');
     if (!raw) return null;
-    const t = Number(raw);
-    return Number.isInteger(t) && t >= 1 && t <= 11104 ? t : null;
+    const parsed = parseParcelId(raw);
+    return parsed ? parsed.value : null;
   });
   const [tokenInput, setTokenInput] = useState(() => searchParams.get('token') || '');
   const [animData, setAnimData] = useState(null);
@@ -92,13 +93,13 @@ function DesignerInner({ variant }) {
   }, []);
 
   const submitTokenId = useCallback(() => {
-    const n = Number(tokenInput);
-    if (!Number.isInteger(n) || n < 1 || n > 11104) {
-      setError('parcel id must be between 1 and 11104');
+    const parsed = parseParcelId(tokenInput);
+    if (!parsed) {
+      setError('enter a parcel id (1–9911) or unminted coordinates (e.g. 1-0-3)');
       return;
     }
     setError(null);
-    setSelectedTokenId(n);
+    setSelectedTokenId(parsed.value);
   }, [tokenInput]);
 
   const connectWallet = useCallback(async () => {
@@ -167,12 +168,15 @@ function DesignerInner({ variant }) {
     let cancelled = false;
     setAnimLoading(true);
     setError(null);
-    fetch(`/api/parcel/${selectedTokenId}/animdata?renderer=${renderer}`)
+    fetch(`/api/parcel/${encodeURIComponent(String(selectedTokenId))}/animdata?renderer=${renderer}`)
       .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
       .then(({ ok, j }) => {
         if (cancelled) return;
         if (!ok) throw new Error(j.error || 'failed to load parcel');
         setAnimData(j);
+        if (j.isUnminted && j.coords) {
+          setTokenInput(j.coords);
+        }
       })
       .catch((err) => {
         if (!cancelled) setError(err.message);
@@ -185,11 +189,16 @@ function DesignerInner({ variant }) {
     };
   }, [selectedTokenId, renderer]);
 
+  const urlToken = (animData?.isUnminted && animData.coords
+    && (String(selectedTokenId) === animData.coords || Number(selectedTokenId) > 9911))
+    ? animData.coords
+    : selectedTokenId;
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const next = new URLSearchParams(window.location.search);
     SEARCH_PARAM_KEYS.forEach((k) => next.delete(k));
-    if (selectedTokenId != null) next.set('token', String(selectedTokenId));
+    if (urlToken != null) next.set('token', String(urlToken));
     if (isSealApp) {
       // The seal maker's URL: the parcel, the mode and the layout. The text, key, salt and the
       // sealed drawing never go into the URL.
@@ -252,7 +261,7 @@ function DesignerInner({ variant }) {
     const qs = next.toString();
     const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', url);
-  }, [params, selectedTokenId, renderer, antenna, isSealApp]);
+  }, [params, urlToken, renderer, antenna, isSealApp]);
 
   return (
     <div className="content-wrapper">
@@ -300,19 +309,19 @@ function DesignerInner({ variant }) {
           </>
         )}
         <div className="max-w-2xl flex flex-col gap-2 mb-2 mt-6">
-          <label className="text-xs opacity-60 uppercase tracking-wider">input parcel id</label>
+          <label className="text-xs opacity-60 uppercase tracking-wider">input parcel id or coordinates</label>
           <form
             onSubmit={(e) => { e.preventDefault(); submitTokenId(); }}
             className="flex gap-2 items-center"
           >
             <input
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={11104}
+              type="text"
+              inputMode="text"
+              autoComplete="off"
+              spellCheck="false"
               value={tokenInput}
               onChange={(e) => setTokenInput(e.target.value)}
-              placeholder="1 – 11104"
+              placeholder="1 – 9911 or 1-0-3"
               className="flex-1 max-w-xs"
             />
             <button type="submit" className="btn-primary btn-sm">

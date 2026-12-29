@@ -12,12 +12,11 @@ import { drawingFromParam, drawingToParam } from '@/lib/dreamLink';
 import { drawParts, partHeightsFromUrl, partsFromParam, partsToParam, writePartHeights } from '@/lib/dreamParts';
 import { FIGURE_NAME, FIGURES, OPTIONS } from '@/lib/dreamFigures';
 import { AMOUNT, MESSAGE_MAX, PATTERNS, cleanMessage, designFromUrl, drawDesign, sameDesign, sealDesign, writeDesignUrl } from '@/lib/dreamDesign';
+import { parseParcelId } from '@/lib/parcelId';
 
 const loadSeal = () => import('@/lib/seal');
 const DEFAULT_TOKEN = 1955;
-const MAX_TOKEN = 11104;
 const SEAL_AFTER_MS = 300;   // after the last change to the drawing or the message
-const isToken = (n) => Number.isInteger(n) && n >= 1 && n <= MAX_TOKEN;
 const ERROR = { color: '#f87171' };
 
 // One drawing, one parcel, one commit (2026-12-16). The drawing is made here from the options and
@@ -40,8 +39,8 @@ function Dream() {
   const [design, setDesign] = useState(() => designFromUrl(searchParams));
   const [message, setMessage] = useState(() => cleanMessage(searchParams.get('message')));
   const [tokenId, setTokenId] = useState(() => {
-    const t = Number(searchParams.get('token'));
-    return isToken(t) ? t : DEFAULT_TOKEN;
+    const parsed = parseParcelId(searchParams.get('token'));
+    return parsed ? parsed.value : DEFAULT_TOKEN;
   });
   const { wallet, walletError, connect, disconnect } = useWallet();
   const { animData, parcelError, renderer, setRenderer } = useParcel(tokenId);
@@ -50,9 +49,11 @@ function Dream() {
   const { heightmap, waiting = false, error = null } = inParts ?? linked ?? made;
   const carried = useMessage(waiting ? null : heightmap);
 
+  const urlToken = (animData?.isUnminted && animData.coords) ? animData.coords : tokenId;
+
   // The link always names what is on show.
   useEffect(() => {
-    const next = new URLSearchParams({ token: String(tokenId) });
+    const next = new URLSearchParams({ token: String(urlToken) });
     if (parts) {
       if (!parts.cells) return;
       next.set('parts', partsToParam(parts.cells));
@@ -64,7 +65,7 @@ function Dream() {
       next.set('d', drawingToParam(linked.heightmap));
     }
     window.history.replaceState(null, '', `${window.location.pathname}?${next}`);
-  }, [tokenId, parts, heights, linked, design, message]);
+  }, [urlToken, parts, heights, linked, design, message]);
 
   return (
     <div className="content-wrapper">
@@ -94,10 +95,10 @@ function Dream() {
                   blocked={error ?? (waiting ? 'Writing the message into the drawing…' : null)}
                 />
               )}
-              <ExportGifButton animData={animData} heightmap={heightmap} tokenId={tokenId} />
+              <ExportGifButton animData={animData} heightmap={heightmap} tokenId={urlToken} />
             </div>
             <div className="flex flex-col gap-6 text-xs" style={{ width: 388, maxWidth: '100%' }}>
-              <ParcelField tokenId={tokenId} onChange={setTokenId} />
+              <ParcelField tokenId={urlToken} onChange={setTokenId} />
               {parts && <PartSliders heights={heights} onChange={setHeights} />}
               {!parts && !linked && (
                 <>
@@ -248,12 +249,25 @@ function NumberRow({ label, unit = '', value, min, max, step = 1, onChange }) {
 
 function ParcelField({ tokenId, onChange }) {
   const [input, setInput] = useState(String(tokenId));
-  const n = Number(input);
+  useEffect(() => { setInput(String(tokenId)); }, [tokenId]);
+  const parsed = parseParcelId(input);
+  const unchanged = parsed && String(parsed.value) === String(tokenId);
   return (
-    <form className="flex gap-2 items-center text-sm" onSubmit={(e) => { e.preventDefault(); if (isToken(n)) onChange(n); }}>
+    <form className="flex gap-2 items-center text-sm" onSubmit={(e) => { e.preventDefault(); if (parsed) onChange(parsed.value); }}>
       <label htmlFor="parcel" className="opacity-60">parcel</label>
-      <input id="parcel" type="number" inputMode="numeric" min={1} max={MAX_TOKEN} value={input} onChange={(e) => setInput(e.target.value)} className="flex-1" style={{ minWidth: 0 }} />
-      <button type="submit" className="btn-primary btn-sm" disabled={!isToken(n) || n === tokenId}>load</button>
+      <input
+        id="parcel"
+        type="text"
+        inputMode="text"
+        autoComplete="off"
+        spellCheck="false"
+        placeholder="1 – 9911 or 1-0-3"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        className="flex-1"
+        style={{ minWidth: 0 }}
+      />
+      <button type="submit" className="btn-primary btn-sm" disabled={!parsed || unchanged}>load</button>
     </form>
   );
 }
@@ -308,7 +322,7 @@ function useParcel(tokenId) {
     setParcelError(null);
     if (tokenId == null) return undefined;
     let live = true;
-    fetch(`/api/parcel/${tokenId}/animdata?renderer=${renderer}`)
+    fetch(`/api/parcel/${encodeURIComponent(String(tokenId))}/animdata?renderer=${renderer}`)
       .then(async (res) => {
         const body = await res.json();
         if (!res.ok) throw new Error(body.error || 'failed to load parcel');

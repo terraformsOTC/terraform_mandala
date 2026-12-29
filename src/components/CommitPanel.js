@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CommitError, STATUS_NAMES } from '@/lib/commitShared';
 import { TERRAFORMS_ADDRESS } from '@/lib/addresses';
+import { isMintedTokenId } from '@/lib/parcelId';
 
 // commit.js brings ethers with it, which most visitors never need. It loads on
 // the first [check & commit] click; by the time the user confirms it is cached.
@@ -62,7 +63,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
     setMessage(null);
   }, [tokenId, heightmap, walletAddress, renderer]);
 
-  if (!walletAddress || !heightmap || tokenId == null || tokenId > 9911) return null;
+  if (!walletAddress || !heightmap || !isMintedTokenId(tokenId)) return null;
 
   const fail = (err, inChecks = true) => {
     setFailedInChecks(inChecks);

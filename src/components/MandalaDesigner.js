@@ -10,6 +10,7 @@ import ExportGifButton from './ExportGifButton';
 import { randomSeed } from '@/lib/seedrandom';
 import { originGlyphSet, isOriginStatus } from '@/lib/originGlyphs';
 import { antennaOf, withAntenna } from '@/lib/previewHtml';
+import { formatParcelHeading } from '@/lib/parcelId';
 
 // On-chain font shapes the BIOMECODE/BLADE glyphs into full-cell decorative
 // forms. Without it, biomes whose BIOMECODE chars sit in obscure Unicode
@@ -95,7 +96,7 @@ export default function MandalaDesigner({
         )}
       </div>
       <div className="flex flex-col gap-3 items-start">
-        <h2 className="text-lg opacity-90">[preview — #{animData?.tokenId}]</h2>
+        <h2 className="text-lg opacity-90">[preview — {formatParcelHeading(animData)}]</h2>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <RendererToggle renderer={renderer} own={parcelRenderer} onChange={onRendererChange} />

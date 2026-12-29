@@ -1,18 +1,31 @@
-// Unminted parcels (token IDs 9912–11104) don't exist on-chain so the contract
-// has no `tokenHTML` to fetch, and we can't derive a `placement` value to pass
-// directly to the v2 renderer. The Estimator API has the per-parcel animation
-// data (chars, colors, seed, biome, zone, chroma) baked from terrafans.
+// Unminted parcels don't exist on-chain yet, so the contract has no `tokenHTML`
+// to fetch by token ID. The Estimator API holds the deterministic on-chain data
+// for all 1,193 unminted parcels keyed by Hypercastle coordinates (L-x-y),
+// including exact on-chain CSS animation classes, easing (`steps(1)` vs
+// `linear alternate both`), Plague altColors, font weight, glyphs, and font.
 //
-// To force unminted parcels into the v2 daydream render with ANTENNA=1 just
-// like minted parcels, we:
-//   1. Fetch a v2 renderer "template" HTML from any minted token (cached).
-//   2. Patch the template's class colors, background, @keyframes palette
-//      cycle, and JS constants (SEED, BIOME, ZONE, CHROMA, BIOMECODE) with
-//      the unminted parcel's trait values.
-//   3. Return the patched HTML. ParcelPreview substitutes cells in as usual,
-//      and the embedded v2 JS runs terraLoop with MODE=1/ANTENNA=1.
+// To preview an unminted parcel with any committed mandala heightmap (and
+// ANTENNA=1 on v2, or v0 commit preview), we:
+//   1. Fetch a v2 or v0 renderer template HTML from a minted token (cached).
+//   2. Patch class colors, background, biome font-size + bold weight, exact
+//      per-class animation rules + easing, @keyframes palette/Plague stops,
+//      embedded font, and JS constants (SEED, BIOME, ZONE, CHROMA, BIOMECODE).
+//   3. Return the patched HTML. ParcelPreview substitutes the user's heightmap
+//      cells in as usual, and canvasRenderer exports matching GIFs.
 
 import { fetchV0TokenHTML, fetchV2TokenHTML } from './tokenHTML.js';
+import { formatUnmintedSlug, parseParcelId } from './parcelId.js';
+import {
+  CLASS_KEY,
+  HEX_COLOR,
+  safeColor,
+  safeChar,
+  sanitizeChars,
+  patchV0Template,
+  patchV2Template,
+} from './unmintedPatch.js';
+
+export { safeColor, safeChar, sanitizeChars, patchV0Template, patchV2Template };
 
 const ESTIMATOR_API_URL = process.env.ESTIMATOR_API_URL || 'https://terraform-estimator.onrender.com';
 const TOTAL_MINTED = 9911;
@@ -20,26 +33,6 @@ const TOTAL_MINTED = 9911;
 // Any minted v2 parcel works as the template — its placement-specific values
 // get patched out before returning. Picked an arbitrary mid-range mint.
 const V2_TEMPLATE_TOKEN_ID = 1627;
-
-// Per-biome font-size in px. The v2 contract picks a font-size for each biome
-// (the BIOMECODE glyphs are designed at biome-specific sizes so the resulting
-// p-tag fills its cell). Without this, every unminted parcel rendered at the
-// template's font-size (14px for biome 89) regardless of biome — biomes that
-// need 22px+ rendered at half size. Derived by sampling minted parcels via
-// the contract; gaps (73/74/77/78 + 92-99) fall back to BIOME_FONT_SIZE_DEFAULT.
-const BIOME_FONT_SIZE_DEFAULT = 14;
-const BIOME_FONT_SIZE = {
-  0: 27, 1: 18, 2: 18, 3: 18, 4: 26, 5: 23, 6: 23, 7: 18, 8: 22, 9: 18,
-  10: 18, 11: 18, 12: 22, 13: 18, 14: 17, 15: 18, 16: 18, 17: 26, 18: 14, 19: 18,
-  20: 20, 21: 20, 22: 22, 23: 18, 24: 13, 25: 20, 26: 22, 27: 22, 28: 22, 29: 22,
-  30: 20, 31: 22, 32: 15, 33: 15, 34: 18, 35: 24, 36: 23, 37: 14, 38: 18, 39: 18,
-  40: 16, 41: 20, 42: 25, 43: 14, 44: 15, 45: 16, 46: 12, 47: 12, 48: 12, 49: 18,
-  50: 15, 51: 16, 52: 16, 53: 16, 54: 11, 55: 12, 56: 15, 57: 12, 58: 14, 59: 14,
-  60: 16, 61: 16, 62: 13, 63: 13, 64: 14, 65: 12, 66: 13, 67: 11, 68: 12, 69: 12,
-  70: 10, 71: 9, 72: 9, 75: 12, 76: 14, 79: 12,
-  80: 12, 81: 14, 82: 14, 83: 12, 84: 14, 85: 15, 86: 17, 87: 22, 88: 17, 89: 14,
-  90: 14, 91: 14,
-};
 
 const CACHE_MAX = 200;
 const CACHE_TTL_MS = 5 * 60_000;
@@ -80,21 +73,26 @@ async function v0Template() {
 }
 
 export function isUnminted(tokenId) {
-  return tokenId > TOTAL_MINTED && tokenId <= 11104;
+  const parsed = parseParcelId(tokenId);
+  return Boolean(parsed?.isUnminted);
 }
 
 export function unmintedIdFor(tokenId) {
   return tokenId - TOTAL_MINTED;
 }
 
-export async function fetchUnmintedAnimData(tokenId, { renderer = 'v2' } = {}) {
-  const id = unmintedIdFor(tokenId);
-  const key = `${renderer}:${tokenId}`;
+export async function fetchUnmintedAnimData(parcelRef, { renderer = 'v2' } = {}) {
+  const parsed = typeof parcelRef === 'object' && parcelRef !== null && parcelRef.kind
+    ? parcelRef
+    : parseParcelId(parcelRef);
+  if (!parsed?.isUnminted) throw new Error('invalid unminted parcel reference');
+
+  const key = `${renderer}:${parsed.param}`;
   const hit = cacheGet(key);
   if (hit) return hit;
 
   const [estimator, template] = await Promise.all([
-    fetchEstimator(id),
+    fetchEstimator(parsed),
     renderer === 'v0' ? v0Template() : v2Template(),
   ]);
   if (!estimator?.animData) throw new Error('no animation data for this unminted parcel');
@@ -105,246 +103,45 @@ export async function fetchUnmintedAnimData(tokenId, { renderer = 'v2' } = {}) {
 
   const palette = {};
   for (const [k, v] of Object.entries(estimator.animData.colors || {})) {
-    if (CLASS_KEY.test(k) && HEX_COLOR.test(v)) palette[k] = v;
+    if (CLASS_KEY.test(k) && HEX_COLOR.test(v)) palette[k] = v.trim();
   }
+  const traits = estimator.traits || {};
+  const level = traits.level ?? parsed.level ?? null;
+  const x = traits.x ?? parsed.x ?? null;
+  const y = traits.y ?? parsed.y ?? null;
+  const coords = (level != null && x != null && y != null)
+    ? formatUnmintedSlug(level, x, y)
+    : (traits.coords || parsed.slug || String(parsed.param));
+
+  const safeChars = sanitizeChars(estimator.animData.chars);
+  const bg = safeColor(estimator.animData.colors?.bg, safeColor(estimator.animData.colors?.j, '#000'));
   const result = {
+    coords,
+    level,
+    x,
+    y,
     html,
-    chars: estimator.animData.chars || {},
-    bg: estimator.animData.colors?.bg || estimator.animData.colors?.j || '#000',
+    chars: safeChars,
+    bg,
     colors: palette,
     direction: 0,
-    traits: estimator.traits,
+    traits,
   };
   cacheSet(key, result);
+  if (coords && `${renderer}:${coords}` !== key) {
+    cacheSet(`${renderer}:${coords}`, result);
+  }
   return result;
 }
 
-async function fetchEstimator(id) {
-  const res = await fetch(`${ESTIMATOR_API_URL}/unminted/search?id=${id}`, {
+async function fetchEstimator(parsed) {
+  const url = parsed.kind === 'unminted-coords'
+    ? `${ESTIMATOR_API_URL}/unminted/search?level=${parsed.level}&x=${parsed.x}&y=${parsed.y}`
+    : `${ESTIMATOR_API_URL}/unminted/search?id=${parsed.unmintedId}`;
+  const res = await fetch(url, {
     cache: 'no-store',
     signal: AbortSignal.timeout(12_000),
   });
   if (!res.ok) throw new Error(`estimator unminted lookup failed (${res.status})`);
   return res.json();
-}
-
-// Validators for Estimator API payload — all inputs flow into an iframe srcDoc,
-// so anything that could break out of CSS rules, attribute quoting, or HTML
-// element structure must be rejected. Dashes and spaces ARE allowed in glyphs
-// (the v2 contract's own BIOMECODE arrays contain dashes for some biomes) —
-// JS-literal safety for BIOMECODE goes through jsLit, not this regex.
-const HEX_COLOR = /^#[0-9a-fA-F]{3,8}$/;
-const CLASS_KEY = /^[a-j]$/;
-const SAFE_CHAR = /^[^<>'"\\ ]{0,12}$/;
-const SAFE_IDENT = /^[A-Za-z0-9_-]{1,32}$/;
-const SAFE_BASE64 = /^[A-Za-z0-9+/=]+$/;
-const MAX_FONT_BYTES = 256 * 1024;
-
-function safeColor(c, fallback) {
-  return typeof c === 'string' && HEX_COLOR.test(c) ? c : fallback;
-}
-function safeUint(n, lo, hi, fallback) {
-  const v = Number(n);
-  if (!Number.isFinite(v)) return fallback;
-  return Math.max(lo, Math.min(hi, Math.floor(v)));
-}
-function safeChar(s) {
-  return typeof s === 'string' && SAFE_CHAR.test(s) ? s : '&#160;';
-}
-function safeIdent(s, fallback = '') {
-  return typeof s === 'string' && SAFE_IDENT.test(s) ? s : fallback;
-}
-
-// Decode an HTML entity to a raw char (for inclusion in a JS string literal).
-function decodeEntity(raw) {
-  if (raw == null) return ' ';
-  if (raw === '&#160;' || raw === '&nbsp;') return ' ';
-  const dec = String(raw).match(/^&#(\d+);$/);
-  if (dec) return String.fromCharCode(Number(dec[1]));
-  const hex = String(raw).match(/^&#x([0-9a-fA-F]+);$/i);
-  if (hex) return String.fromCharCode(parseInt(hex[1], 16));
-  return String(raw);
-}
-
-// JS-string-literal escape for a single (possibly multi-codepoint) char. Forbid
-// control characters to keep the iframe srcDoc well-formed.
-function jsLit(c) {
-  let out = '';
-  for (const ch of String(c)) {
-    const code = ch.codePointAt(0);
-    if (code < 0x20 || code === 0x7f) continue;
-    if (ch === '\\') out += '\\\\';
-    else if (ch === "'") out += "\\'";
-    else out += ch;
-  }
-  return out || ' ';
-}
-
-// Patch a v2 renderer template HTML so it renders the unminted parcel's
-// traits and palette. Keeps the template's font, animation class rules,
-// keyframe structure, and full daydream/terraLoop JS intact.
-function patchV2Template(template, est) {
-  const anim = est.animData || {};
-  const traits = est.traits || {};
-  const colors = anim.colors || {};
-  const chars = anim.chars || {};
-
-  // Sanitise inputs before any string interpolation.
-  const safeColors = {};
-  for (const cls of 'abcdefghij') {
-    const c = safeColor(colors[cls], null);
-    if (c) safeColors[cls] = c;
-  }
-  const bg = safeColor(colors.bg, safeColors.j || safeColors.a || '#000');
-
-  const safeChars = {};
-  for (const cls of 'abcdefghij') safeChars[cls] = safeChar(chars[cls]);
-
-  const trSeed = safeUint(traits.seed, 0, 99999, 0);
-  const trBiome = safeUint(traits.biome, 0, 255, 0);
-  const trZone = safeIdent(traits.zone, 'Plain');
-  const trChroma = safeIdent(traits.chroma, 'Mono');
-
-  let out = template;
-
-  // 1. Replace static .X{color:#YYY} class rules.
-  for (const cls of 'abcdefghij') {
-    if (!safeColors[cls]) continue;
-    out = out.replace(
-      new RegExp(`\\.${cls}\\{color:#[0-9a-fA-F]+;?\\}`),
-      `.${cls}{color:${safeColors[cls]};}`,
-    );
-  }
-
-  // 2. Replace .r background-color (keep all other .r rule contents).
-  out = out.replace(
-    /(\.r\{[^}]*?background-color:)#[0-9a-fA-F]+/,
-    `$1${bg}`,
-  );
-
-  // 2b. Replace .r font-size with the unminted biome's value. The v2 contract
-  // picks font-size per biome so BIOMECODE glyphs fill their cell — without
-  // this patch, biomes that should render at 22-27px were stuck at 14px (the
-  // template's biome-89 value), giving the "glyphs are too small" symptom.
-  const biomeFs = BIOME_FONT_SIZE[trBiome] ?? BIOME_FONT_SIZE_DEFAULT;
-  out = out.replace(
-    /(\.r\{[^}]*?font-size:)\d+px/,
-    `$1${biomeFs}px`,
-  );
-
-  // 3. Rewrite @keyframes x with a 10-stop cycle through the unminted palette.
-  // Mirror the v2 contract's structure: 0%..90% in 10% steps mapping to a..j.
-  const stops = 'abcdefghij'.split('').map((cls, i) => {
-    const c = safeColors[cls] || bg;
-    return `${i * 10}%{color:${c};}`;
-  }).join('');
-  out = out.replace(/@keyframes x\{[^@<]*?\}\s*\}/, `@keyframes x{${stops}}`);
-
-  // 4. Patch JS constants. The v2 template uses `const SEED=N;` (capitalised)
-  // and `let X=...;` for the rest.
-  out = out.replace(/const\s+SEED\s*=\s*\d+/, `const SEED=${trSeed}`);
-  out = out.replace(/let\s+BIOME\s*=\s*\d+/, `let BIOME=${trBiome}`);
-  out = out.replace(/let\s+ZONE\s*=\s*'[^']*'/, `let ZONE='${trZone}'`);
-  out = out.replace(/let\s+CHROMA\s*=\s*'[^']*'/, `let CHROMA='${trChroma}'`);
-
-  // 5. Replace BIOMECODE array with chars-derived literal (indices 0..8 map
-  //    to classes a..i; the v2 contract emits 9-entry arrays).
-  const biomecodeArr = 'abcdefghi'.split('').map((cls) => decodeEntity(safeChars[cls]));
-  const biomecodeJs = '[' + biomecodeArr.map((c) => `'${jsLit(c)}'`).join(',') + ']';
-  out = out.replace(/let\s+BIOMECODE\s*=\s*\[[^\]]+\]/, `let BIOMECODE=${biomecodeJs}`);
-
-  // 6. Swap in the unminted parcel's MathcastlesRemix-Regular font. The
-  // contract's embedded font is general-purpose; terrafans bakes a
-  // biome-specific font for each unminted parcel that shapes the BIOMECODE
-  // chars to full-cell — without this swap, biomes whose chars the contract
-  // font doesn't shape fall back to monospace and render at half-cell size.
-  if (typeof anim.fontData === 'string'
-      && anim.fontData.length > 0
-      && anim.fontData.length <= MAX_FONT_BYTES
-      && SAFE_BASE64.test(anim.fontData)) {
-    out = out.replace(
-      /(@font-face\s*\{font-family:'MathcastlesRemix-Regular';[^}]*src:url\()data:application\/font-woff2;charset=utf-8;base64,[A-Za-z0-9+/=]+(\))/,
-      `$1data:application/font-woff2;charset=utf-8;base64,${anim.fontData}$2`,
-    );
-  }
-
-  return out;
-}
-
-// V0 analog of patchV2Template. V0's script has far fewer constants (no BIOME,
-// ZONE, CHROMA, BIOMECODE, ANTENNA), and it reads per-class chars straight from
-// the DOM at runtime — so all we have to patch on the static side is the class
-// color rules, the .r background, the keyframe palette cycle, and SEED. Char
-// content is injected later by ParcelPreview.buildPreviewHtml using
-// animData.chars (Estimator-provided), exactly like the v2 path.
-function patchV0Template(template, est) {
-  const anim = est.animData || {};
-  const traits = est.traits || {};
-  const colors = anim.colors || {};
-
-  const safeColors = {};
-  for (const cls of 'abcdefghij') {
-    const c = safeColor(colors[cls], null);
-    if (c) safeColors[cls] = c;
-  }
-  const bg = safeColor(colors.bg, safeColors.j || safeColors.a || '#000');
-  const trSeed = safeUint(traits.seed, 0, 99999, 0);
-  const trBiome = safeUint(traits.biome, 0, 255, 0);
-
-  let out = template;
-
-  // 1. Class color rules.
-  for (const cls of 'abcdefghij') {
-    if (!safeColors[cls]) continue;
-    out = out.replace(
-      new RegExp(`\\.${cls}\\{color:#[0-9a-fA-F]+;?\\}`),
-      `.${cls}{color:${safeColors[cls]};}`,
-    );
-  }
-
-  // 2. Background (preserve the rest of the .r rule).
-  out = out.replace(
-    /(\.r\{[^}]*?background-color:)#[0-9a-fA-F]+/,
-    `$1${bg}`,
-  );
-
-  // 2b. Patch .r font-size to the biome's preferred value (same table v2
-  // unminted uses). The v0 template ships 12px because v0's built-in font
-  // was designed at 12px, but we're swapping in the Estimator's
-  // biome-specific MathcastlesRemix-Regular font whose glyphs are designed
-  // at the biome's v2 font-size (14–27px). At 12px those biome-baked block
-  // glyphs render at half their intended size — same "glyphs too small"
-  // symptom we fixed on v2 unminted. See [[project-v2-biome-fontsize]] for
-  // table provenance.
-  const biomeFs = BIOME_FONT_SIZE[trBiome] ?? BIOME_FONT_SIZE_DEFAULT;
-  out = out.replace(
-    /(\.r\{[^}]*?font-size:)\d+px/,
-    `$1${biomeFs}px`,
-  );
-
-  // 3. Keyframe palette cycle — same shape as v2 (10 stops a..j).
-  const stops = 'abcdefghij'.split('').map((cls, i) => {
-    const c = safeColors[cls] || bg;
-    return `${i * 10}%{color:${c};}`;
-  }).join('');
-  out = out.replace(/@keyframes x\{[^@<]*?\}\s*\}/, `@keyframes x{${stops}}`);
-
-  // 4. SEED — drives v0's charSet append-uni branches and speedFac.
-  out = out.replace(/const\s+SEED\s*=\s*\d+/, `const SEED=${trSeed}`);
-
-  // 5. Font swap — v0's @font-face declaration has the same shape as v2's,
-  // so the same regex picks it up. Without this, the biome-specific chars
-  // the Estimator returns won't be glyph-shaped by the v0 contract's
-  // general-purpose embedded font.
-  if (typeof anim.fontData === 'string'
-      && anim.fontData.length > 0
-      && anim.fontData.length <= MAX_FONT_BYTES
-      && SAFE_BASE64.test(anim.fontData)) {
-    out = out.replace(
-      /(@font-face\s*\{font-family:'MathcastlesRemix-Regular';[^}]*src:url\()data:application\/font-woff2;charset=utf-8;base64,[A-Za-z0-9+/=]+(\))/,
-      `$1data:application/font-woff2;charset=utf-8;base64,${anim.fontData}$2`,
-    );
-  }
-
-  return out;
 }
