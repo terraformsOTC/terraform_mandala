@@ -95,7 +95,7 @@ function DesignerInner({ variant }) {
   const submitTokenId = useCallback(() => {
     const parsed = parseParcelId(tokenInput);
     if (!parsed) {
-      setError('enter a parcel id (1–9911) or unminted coordinates (e.g. 1-0-3)');
+      setError('parcel id must be between 1 and 11104');
       return;
     }
     setError(null);
@@ -309,7 +309,7 @@ function DesignerInner({ variant }) {
           </>
         )}
         <div className="max-w-2xl flex flex-col gap-2 mb-2 mt-6">
-          <label className="text-xs opacity-60 uppercase tracking-wider">input parcel id or coordinates</label>
+          <label className="text-xs opacity-60 uppercase tracking-wider">input parcel id</label>
           <form
             onSubmit={(e) => { e.preventDefault(); submitTokenId(); }}
             className="flex gap-2 items-center"
@@ -321,7 +321,7 @@ function DesignerInner({ variant }) {
               spellCheck="false"
               value={tokenInput}
               onChange={(e) => setTokenInput(e.target.value)}
-              placeholder="1 – 9911 or 1-0-3"
+              placeholder="1 – 11104"
               className="flex-1 max-w-xs"
             />
             <button type="submit" className="btn-primary btn-sm">

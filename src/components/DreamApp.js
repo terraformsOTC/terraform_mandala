@@ -261,7 +261,7 @@ function ParcelField({ tokenId, onChange }) {
         inputMode="text"
         autoComplete="off"
         spellCheck="false"
-        placeholder="1 – 9911 or 1-0-3"
+        placeholder="1 – 11104"
         value={input}
         onChange={(e) => setInput(e.target.value)}
         className="flex-1"
