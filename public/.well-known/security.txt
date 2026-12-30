@@ -1,0 +1,5 @@
+Contact: mailto:terraformsotc@protonmail.com
+Expires: 2027-12-29T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.terraformmandala.xyz/.well-known/security.txt
+Policy: https://github.com/terraformsOTC/terraform_mandala/blob/main/SECURITY.md
