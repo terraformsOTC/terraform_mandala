@@ -1,7 +1,7 @@
 import zoneThemesData from '../data/zoneThemesData.js';
 
 export const ZONE_THEME_STORAGE_KEY = 'tf-zone-theme';
-export const ZONE_THEME_QUERY_PARAM = 'zone';
+export const ZONE_THEME_QUERY_PARAM = 'theme';
 export const DEFAULT_ZONE_THEME = 'standard';
 export const ZONE_THEME_SOURCE = zoneThemesData.source;
 
@@ -9,7 +9,7 @@ export const ZONE_THEME_SOURCE = zoneThemesData.source;
 // with U+FE0E text-presentation selectors so macOS/iOS never render color emoji.
 export const STANDARD_CHESS_ICON = '\u265C\uFE0E\u2658\uFE0E\u2656\uFE0E';
 
-// Sibling sites that share zone preference handoff via ?zone=<id> on link navigation.
+// Sibling sites that share zone preference handoff via ?theme=<id> on link navigation.
 export const CROSS_SITE_HOSTS = [
   'terraformlore.xyz',
   'www.terraformlore.xyz',
@@ -799,8 +799,8 @@ export function buildZoneThemeCss() {
 }
 
 // Runs synchronously before first paint in layout.js:
-// 1. Reads ?zone=<id> handed off from a sibling site, persists to localStorage,
-//    applies data-zone immediately, and strips ?zone= from the URL bar.
+// 1. Reads ?theme=<id> handed off from a sibling site, persists to localStorage,
+//    applies data-zone immediately, and strips ?theme= from the URL bar.
 // 2. Otherwise restores localStorage['tf-zone-theme'] if valid, defaulting to 'standard'.
 export const ZONE_THEME_INIT_SCRIPT = `(function(){try{var k=${JSON.stringify(
   ZONE_THEME_STORAGE_KEY

@@ -81,8 +81,8 @@ export default function ZoneThemeSwitcher({ onOpenChange }) {
     };
 
     // Carry the user's saved zone choice across Lore <-> Estimator <-> Mandalas
-    // links via ?zone=<id> (the destination site's pre-paint script saves it to
-    // its own localStorage and strips ?zone= from the URL bar).
+    // links via ?theme=<id> (the destination site's pre-paint script saves it to
+    // its own localStorage and strips ?theme= from the URL bar).
     const onCrossSiteLink = (e) => {
       if (e.defaultPrevented) return;
       const anchor = e.target?.closest?.('a[href]');

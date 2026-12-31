@@ -42,5 +42,6 @@ test('zone themes default to Standard (chess icons) and 10 on-chain zones use on
     assert.ok(contrastRatio(theme.vars['--text-primary'], theme.vars['--bg-primary']) >= 7.0);
     assert.ok(contrastRatio(theme.vars['--btn-active-fg'], theme.vars['--btn-active-bg']) >= 7.0);
   }
+  assert.equal(zoneThemesMod.ZONE_THEME_QUERY_PARAM, 'theme');
   assert.match(zoneThemesMod.ZONE_THEME_INIT_SCRIPT, /searchParams/);
 });

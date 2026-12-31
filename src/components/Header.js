@@ -19,7 +19,7 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
         <div className="flex items-center">
           <a className="md:my-0 no-underline" href="/">[terraform mandala]</a>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
           {/* Shown on phones too: the decoder works there (the designer does not). /seal is the choice of
               decode or make (2026-12-02). */}
           <a
@@ -39,7 +39,7 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
             href="https://terraformestimator.xyz"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden md:inline whitespace-nowrap"
+            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden lg:inline whitespace-nowrap"
           >
             [estimator ↗]
           </a>
@@ -47,7 +47,7 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
             href="https://terraformlore.xyz"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden md:inline whitespace-nowrap"
+            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden lg:inline whitespace-nowrap"
           >
             [lore ↗]
           </a>
@@ -55,7 +55,7 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
             href="https://terraformexplorer.xyz/dreams"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden md:inline whitespace-nowrap"
+            className="text-sm opacity-60 hover:opacity-100 transition-opacity no-underline hidden lg:inline whitespace-nowrap"
           >
             [dream timeline ↗]
           </a>
