@@ -15,7 +15,7 @@ import { TOKEN_URI_V1_ADDRESS, TOKEN_URI_V2_ADDRESS } from '@/lib/addresses';
 const loadCommit = () => import('@/lib/commit');
 
 const ETHERSCAN_TX = (hash) => `https://etherscan.io/tx/${hash}`;
-const BOX = { border: '1px solid var(--border-dim)' };
+const BOX = { border: '1px solid var(--border-dim)', borderRadius: '4px' };
 const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 const VERSIONS = ['v2', 'v1'];

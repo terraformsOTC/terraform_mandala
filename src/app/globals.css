@@ -61,6 +61,7 @@ a:hover {
   padding: 4px 6px;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-strong);
+  border-radius: 4px;
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
@@ -81,6 +82,7 @@ a:hover {
   width: 28px;
   height: 11px;
   border: 1px solid var(--border-strong);
+  border-radius: 2px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -116,6 +118,7 @@ a:hover {
   overflow-y: auto;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-strong);
+  border-radius: 4px;
   padding: 4px;
   display: flex;
   flex-direction: column;
@@ -129,6 +132,7 @@ a:hover {
   padding: 7px 8px;
   background: transparent;
   border: 1px solid transparent;
+  border-radius: 3px;
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 13px;
@@ -187,6 +191,7 @@ a:hover {
 .btn-primary {
   background: transparent;
   border: 1px solid var(--border-strong);
+  border-radius: 4px;
   color: var(--text-primary);
   cursor: pointer;
   font-family: 'Courier New', Courier, monospace;
@@ -218,6 +223,7 @@ input[type="search"],
 textarea {
   background: var(--bg-primary);
   border: 1px solid var(--border-strong);
+  border-radius: 4px;
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 15.6px;
@@ -245,6 +251,7 @@ select {
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
   border: 1px solid var(--border-strong);
+  border-radius: 4px;
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 15.6px;
@@ -282,6 +289,12 @@ input[type="number"]::-webkit-inner-spin-button {
 .bg-placeholder {
   background-color: var(--placeholder-bg);
   outline: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+/* Soften all four-sided bordered boxes slightly */
+.border:not(.rounded-none):not(.rounded-full) {
+  border-radius: 4px;
 }
 
 /* Borders */
@@ -290,22 +303,22 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 /* Strict on-chain zone overrides: replace alpha opacity fades with solid zone tokens */
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-30,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-35,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-40,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-45,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-50,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-55,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-60,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-65 {
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-30,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-35,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-40,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-45,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-50,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-55,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-60,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-65 {
   opacity: 1;
   color: var(--text-muted);
 }
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-70,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-75,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-80,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-85,
-[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-90 {
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-70,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-75,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-80,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-85,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, ul, ol, section, footer, label, button, summary, code, pre).opacity-90 {
   opacity: 1;
   color: var(--text-secondary);
 }

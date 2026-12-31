@@ -112,7 +112,7 @@ function Dream() {
                       spellCheck={false}
                       autoComplete="off"
                       className="w-full p-2"
-                      style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-strong)' }}
+                      style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-strong)', borderRadius: '4px' }}
                       onChange={(e) => setMessage(e.target.value)}
                     />
                   </label>

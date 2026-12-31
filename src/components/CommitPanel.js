@@ -10,7 +10,7 @@ import { isMintedTokenId } from '@/lib/parcelId';
 const loadCommit = () => import('@/lib/commit');
 
 const ETHERSCAN_TX = (hash) => `https://etherscan.io/tx/${hash}`;
-const BOX = { border: '1px solid var(--border-dim)' };
+const BOX = { border: '1px solid var(--border-dim)', borderRadius: '4px' };
 const SHORT_ADDRESS = `${TERRAFORMS_ADDRESS.slice(0, 6)}…${TERRAFORMS_ADDRESS.slice(-4)}`;
 
 /**

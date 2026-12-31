@@ -14,7 +14,7 @@ import ParcelPreview from './ParcelPreview';
 const loadSeal = () => import('@/lib/seal');
 const LAYOUT = { eighth: 'eight-fold', quarter: 'four-fold', pinwheel: 'pinwheel', mirror: 'mirror', rotation: 'half-turn', plain: 'none' };
 const KIND = { inscription: 'an inscription', sealed: 'a sealed message', commitment: 'a salted commitment', hash: 'a plain SHA-256 hash', list: 'a list commitment' };
-const BOX = { border: '1px solid var(--border-dim)' };
+const BOX = { border: '1px solid var(--border-dim)', borderRadius: '4px' };
 const TIMEOUT_MS = 45000;
 const get = (url) => fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS) });
 

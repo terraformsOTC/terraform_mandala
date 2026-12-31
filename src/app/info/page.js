@@ -15,7 +15,7 @@ export const metadata = {
 // page never signs; the antenna steps link to Etherscan's write functions.
 const TERRAFORMS = '0x4e1f41613c9084fdb9e34e11fae9412427480e56';
 const ANTENNA = '0x331512a28a4cf80221af949b5d43041ff0fc7f01';
-const BOX = { border: '1px solid var(--border-dim)' };
+const BOX = { border: '1px solid var(--border-dim)', borderRadius: '4px' };
 
 const etherscanWrite = (addr, fn) => `https://etherscan.io/address/${addr}#writeContract#${fn}`;
 const etherscanWriteProxy = (addr, fn) => `https://etherscan.io/address/${addr}#writeProxyContract#${fn}`;

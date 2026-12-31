@@ -55,6 +55,7 @@ export default function HeightmapInspector({ heightmap, part = null }) {
                 style={{
                   fontFamily: 'monospace',
                   border: '1px solid var(--border-dim)',
+                  borderRadius: '4px',
                   maxHeight: '180px',
                   overflowY: 'auto',
                 }}

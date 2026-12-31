@@ -30,7 +30,7 @@ const COVER_TRIES = 8;   // fresh speckles to try before a grain seal gives up (
 // for content that is no longer in the box.
 const AUTO_SEAL_MS = 600;
 const MAX_FILE = 256 * 1024 * 1024;
-const BOX = { border: '1px solid var(--border-dim)' };
+const BOX = { border: '1px solid var(--border-dim)', borderRadius: '4px' };
 
 // Kept short (2026-11-19: "slim the language down"); /seal explains the format.
 const HELP = {
