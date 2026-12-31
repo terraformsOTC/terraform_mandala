@@ -54,7 +54,7 @@ export default function HeightmapInspector({ heightmap, part = null }) {
                 className="text-[10px] whitespace-pre-wrap break-all opacity-90 p-2"
                 style={{
                   fontFamily: 'monospace',
-                  border: '1px solid rgba(232,232,232,0.15)',
+                  border: '1px solid var(--border-dim)',
                   maxHeight: '180px',
                   overflowY: 'auto',
                 }}

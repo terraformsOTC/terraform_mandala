@@ -15,7 +15,7 @@ export const metadata = {
 // page never signs; the antenna steps link to Etherscan's write functions.
 const TERRAFORMS = '0x4e1f41613c9084fdb9e34e11fae9412427480e56';
 const ANTENNA = '0x331512a28a4cf80221af949b5d43041ff0fc7f01';
-const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
+const BOX = { border: '1px solid var(--border-dim)' };
 
 const etherscanWrite = (addr, fn) => `https://etherscan.io/address/${addr}#writeContract#${fn}`;
 const etherscanWriteProxy = (addr, fn) => `https://etherscan.io/address/${addr}#writeProxyContract#${fn}`;
@@ -174,7 +174,7 @@ node decode.mjs 0x<commit transaction> --item tfs1:…`}</pre>
 
           <Step label="Step 2" title="Enter Daydream mode">
             <p>First, enter daydream mode for your parcel.</p>
-            <p className="opacity-100" style={{ color: '#f87171' }}>Warning: this is irreversible!</p>
+            <p className="opacity-100" style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>Warning: this is irreversible!</p>
             <p>
               Call the daydream write function on the Terraforms contract, passing your parcel ID. Contract:{' '}
               <code className="opacity-100 break-all">{TERRAFORMS}</code>

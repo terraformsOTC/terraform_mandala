@@ -273,7 +273,7 @@ function DesignerInner({ variant }) {
 
       <main className="px-6 flex-1">
         {error && (
-          <p className="text-sm mb-4" style={{ color: '#f87171' }}>
+          <p className="text-sm mb-4" style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>
             {error}
           </p>
         )}

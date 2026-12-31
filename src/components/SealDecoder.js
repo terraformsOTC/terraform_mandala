@@ -14,7 +14,7 @@ import ParcelPreview from './ParcelPreview';
 const loadSeal = () => import('@/lib/seal');
 const LAYOUT = { eighth: 'eight-fold', quarter: 'four-fold', pinwheel: 'pinwheel', mirror: 'mirror', rotation: 'half-turn', plain: 'none' };
 const KIND = { inscription: 'an inscription', sealed: 'a sealed message', commitment: 'a salted commitment', hash: 'a plain SHA-256 hash', list: 'a list commitment' };
-const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
+const BOX = { border: '1px solid var(--border-dim)' };
 const TIMEOUT_MS = 45000;
 const get = (url) => fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS) });
 
@@ -190,7 +190,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
       <button type="button" className="btn-primary btn-sm text-xs self-start" disabled={busy || !input.trim()} onClick={() => decode()}>
         {busy ? '[reading…]' : '[decode]'}
       </button>
-      {error && <p style={{ color: '#f87171' }}>{error}</p>}
+      {error && <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{error}</p>}
 
       {found && !seal && <p className="opacity-80">No seal in this drawing.</p>}
       {seal && (
@@ -198,7 +198,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
           <span>
             This drawing is <strong>{KIND[seal.mode]}</strong>
             {seal.carrier === 'grain' ? `, hidden in its grain (a ${seal.size}-byte frame)` : `, ${LAYOUT[seal.layout]} layout`}{seal.compressed ? ', stored compressed' : ''}.
-            {!seal.fillerIntact && <span style={{ color: '#fbbf24' }}> (Its payload checks out, but cells outside it were changed.)</span>}
+            {!seal.fillerIntact && <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}> (Its payload checks out, but cells outside it were changed.)</span>}
           </span>
           {src?.kind === 'tx' && (
             <span className="opacity-75">
@@ -252,7 +252,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
             ? <pre className="whitespace-pre-wrap p-2" style={BOX}>{answer.open}</pre>
             : (
               <>
-                <p style={{ color: answer.ok ? '#86efac' : '#f87171' }}>{answer.ok ? '✓ ' : '✗ '}{answer.message}</p>
+                <p style={{ color: answer.ok ? 'var(--status-good)' : 'var(--status-bad)', backgroundColor: answer.ok ? 'var(--status-good-bg)' : 'var(--status-bad-bg)' }}>{answer.ok ? '✓ ' : '✗ '}{answer.message}</p>
                 {answer.item != null && <pre className="whitespace-pre-wrap p-2" style={BOX}>{answer.item}</pre>}
               </>
             ))}

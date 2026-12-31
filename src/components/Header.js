@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { shortAddress } from './shared';
+import ZoneThemeSwitcher from './ZoneThemeSwitcher';
 
 export default function Header({ walletAddress, onConnect, onDisconnect }) {
   const short = shortAddress(walletAddress);
@@ -82,6 +83,7 @@ export default function Header({ walletAddress, onConnect, onDisconnect }) {
                 [connect wallet]
               </button>
             ))}
+          <ZoneThemeSwitcher />
         </div>
       </nav>
     </header>

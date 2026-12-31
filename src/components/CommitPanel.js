@@ -10,7 +10,7 @@ import { isMintedTokenId } from '@/lib/parcelId';
 const loadCommit = () => import('@/lib/commit');
 
 const ETHERSCAN_TX = (hash) => `https://etherscan.io/tx/${hash}`;
-const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
+const BOX = { border: '1px solid var(--border-dim)' };
 const SHORT_ADDRESS = `${TERRAFORMS_ADDRESS.slice(0, 6)}…${TERRAFORMS_ADDRESS.slice(-4)}`;
 
 /**
@@ -183,7 +183,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
         const last = i === steps.length - 1;
         const mark = done || !last ? '✓' : stage === 'error' ? '✗' : '…';
         return (
-          <li key={label} className={mark === '✗' ? '' : 'opacity-80'} style={mark === '✗' ? { color: '#f87171' } : undefined}>
+          <li key={label} className={mark === '✗' ? '' : 'opacity-80'} style={mark === '✗' ? { color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' } : undefined}>
             [{mark}] {label}
           </li>
         );
@@ -203,7 +203,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
             Write this mandala to parcel #{tokenId} from your wallet. The site checks everything
             before you sign; nothing is sent until you confirm.
           </p>
-          {blocked && <p className="opacity-75 leading-relaxed" style={{ color: '#fbbf24' }}>{blocked}</p>}
+          {blocked && <p className="opacity-75 leading-relaxed" style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>{blocked}</p>}
           <button type="button" className="btn-primary btn-sm text-xs self-start" disabled={!!blocked} onClick={() => runChecks('commit')}>
             [check & commit to #{tokenId}]
           </button>
@@ -214,7 +214,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
 
       {stage === 'error' && (
         <>
-          <p style={{ color: '#f87171' }} className="leading-relaxed">{message}</p>
+          <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }} className="leading-relaxed">{message}</p>
           {showRenderer && onRendererChange && (
             <button type="button" className="btn-primary btn-sm text-xs self-start" onClick={() => onRendererChange(showRenderer)}>
               [show the {showRenderer} preview]
@@ -299,7 +299,7 @@ export default function CommitPanel({ tokenId, heightmap, walletAddress, rendere
                 It stays that way unless the parcel enters daydream mode again and a new heightmap is
                 committed. Estimated gas: {prepared.gas.toString()} units, paid by you.
               </p>
-              {note && <p className="mt-1" style={{ color: '#fbbf24' }}>{note}</p>}
+              {note && <p className="mt-1" style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>{note}</p>}
               <p className="opacity-50 mt-1 break-all">
                 Terraforms.commitDreamToCanvas({prepared.tokenId}, uint256[16]) — contract {SHORT_ADDRESS}
               </p>

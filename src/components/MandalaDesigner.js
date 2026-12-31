@@ -90,7 +90,7 @@ export default function MandalaDesigner({
             : null}
         />
         {generated.error && (
-          <p className="text-xs" style={{ color: '#f87171' }}>
+          <p className="text-xs" style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>
             generator error: {generated.error}
           </p>
         )}

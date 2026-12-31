@@ -64,7 +64,7 @@ export default function ExportGifButton({ animData, heightmap, tokenId }) {
         {label}
       </button>
       {error && (
-        <p className="text-xs" style={{ color: '#f87171' }}>{error}</p>
+        <p className="text-xs" style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{error}</p>
       )}
     </div>
   );

@@ -30,7 +30,7 @@ const COVER_TRIES = 8;   // fresh speckles to try before a grain seal gives up (
 // for content that is no longer in the box.
 const AUTO_SEAL_MS = 600;
 const MAX_FILE = 256 * 1024 * 1024;
-const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
+const BOX = { border: '1px solid var(--border-dim)' };
 
 // Kept short (2026-11-19: "slim the language down"); /seal explains the format.
 const HELP = {
@@ -261,13 +261,13 @@ export default function SealControls({ params, update, lastCommit }) {
           aria-label="seal text"
         />
       )}
-      <span className="opacity-60" style={tooLong ? { color: '#f87171', opacity: 1 } : undefined}>
+      <span className="opacity-60" style={tooLong ? { color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)', opacity: 1 } : undefined}>
         {counter(kind, src, { cap, stored, items, layout, tooLong, cover })}
       </span>
       <button type="button" className="btn-primary btn-sm text-xs self-start" disabled={!ready} onClick={seal}>
         {busy ? '[sealing…]' : '[seal it]'}
       </button>
-      {error && <p style={{ color: '#f87171' }}>{error}</p>}
+      {error && <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{error}</p>}
 
       {!current && (
         <p className="opacity-50 leading-relaxed">
@@ -298,7 +298,7 @@ export default function SealControls({ params, update, lastCommit }) {
             </span>
           )}
           {(current.kind === 'sealed' || current.kind === 'commitment' || current.kind === 'list') && (
-            <span style={{ color: '#fbbf24' }}>
+            <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>
               This site keeps nothing: lose the reveal file and nobody can {current.kind === 'sealed' ? 'open' : 'prove'} this seal, you included.
             </span>
           )}
@@ -322,7 +322,7 @@ export default function SealControls({ params, update, lastCommit }) {
                 <a href={`https://etherscan.io/tx/${committed.txHash}`} target="_blank" rel="noopener noreferrer">{committed.txHash.slice(0, 10)}…</a>.
                 Save the reveal file again: it now includes the transaction.
               </span>
-              <span style={{ color: '#fbbf24' }}>
+              <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>
                 {current.kind === 'inscription' || current.kind === 'hash'
                   ? 'Reveal link — opens the decoder on this seal:'
                   : 'Reveal links: each one gives away what it holds, so keep them private until you reveal:'}

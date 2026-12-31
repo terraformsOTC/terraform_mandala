@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary: #0a0a0a;
-  --text-primary: #e8e8e8;
-  --border-color: rgba(232, 232, 232, 0.12);
-  --placeholder-bg: rgba(232, 232, 232, 0.05);
-}
-
 * {
   box-sizing: border-box;
 }
@@ -24,6 +17,11 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-fg);
 }
 
 .bg-primary {
@@ -45,7 +43,119 @@ a {
 }
 
 a:hover {
-  opacity: 0.7;
+  color: var(--link-hover);
+}
+[data-zone="greysunn"] a:hover,
+[data-zone="gemina"] a:hover,
+[data-zone="home"] a:hover,
+[data-zone="menu"] a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Zone palette switcher button & dropdown */
+.zone-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zone-trigger:hover,
+.zone-trigger:focus-visible {
+  border-color: var(--border-focus);
+  outline: none;
+}
+.zone-trigger-caret {
+  font-size: 10px;
+  line-height: 1;
+}
+.zone-swatch {
+  display: inline-flex;
+  width: 28px;
+  height: 11px;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.zone-swatch > span {
+  flex: 1 1 0;
+  height: 100%;
+  display: block;
+}
+.zone-swatch--menu {
+  width: 34px;
+  height: 12px;
+}
+.zone-chess-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 11px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+.zone-chess-icon--menu {
+  width: 34px;
+  height: 12px;
+  font-size: 12px;
+}
+.zone-menu {
+  min-width: 196px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.zone-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.zone-menu-item:hover,
+.zone-menu-item:focus-visible,
+.zone-menu-item--active {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  outline: none;
+}
+.zone-menu-item--active .zone-swatch,
+.zone-menu-item:hover .zone-swatch,
+.zone-menu-item:focus-visible .zone-swatch {
+  border-color: var(--btn-active-fg);
+}
+.zone-menu-name {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.zone-menu-mark {
+  width: 10px;
+  text-align: right;
+  font-size: 10px;
 }
 
 /* Navigation links */
@@ -60,27 +170,38 @@ a:hover {
 .switch-option-link--unselected {
   opacity: 0.55;
 }
+[data-zone]:not([data-zone="standard"]) .switch-option-link--unselected {
+  opacity: 1;
+  color: var(--text-muted);
+}
 
 .switch-option-link--unselected:hover {
   opacity: 0.7;
+}
+[data-zone]:not([data-zone="standard"]) .switch-option-link--unselected:hover {
+  opacity: 1;
+  color: var(--link-hover);
 }
 
 /* Buttons */
 .btn-primary {
   background: transparent;
-  border: 1px solid var(--text-primary);
+  border: 1px solid var(--border-strong);
   color: var(--text-primary);
   cursor: pointer;
   font-family: 'Courier New', Courier, monospace;
-  transition: opacity 0.15s;
 }
 
 .btn-primary:hover {
-  opacity: 0.7;
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  border-color: var(--btn-active-bg);
 }
 
 .btn-primary:disabled {
-  opacity: 0.3;
+  color: var(--text-disabled);
+  border-color: var(--border-subtle);
+  background: transparent;
   cursor: not-allowed;
 }
 
@@ -93,30 +214,37 @@ a:hover {
 /* Inputs */
 input[type="text"],
 input[type="number"],
-input[type="search"] {
-  background: transparent;
-  border: 1px solid rgba(232, 232, 232, 0.3);
+input[type="search"],
+textarea {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 15.6px;
   outline: none;
-  transition: border-color 0.15s;
   padding: 4px 10px;
   line-height: normal;
 }
 
 input[type="text"]:focus,
 input[type="number"]:focus,
-input[type="search"]:focus {
-  border-color: rgba(232, 232, 232, 0.7);
+input[type="search"]:focus,
+textarea:focus {
+  border-color: var(--border-focus);
 }
 
 /* Dropdowns (the pattern menu), styled like the text inputs */
 select {
   appearance: none;
   -webkit-appearance: none;
-  background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23e8e8e8'/></svg>") no-repeat right 8px center;
-  border: 1px solid rgba(232, 232, 232, 0.3);
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-primary) 50%),
+    linear-gradient(135deg, var(--text-primary) 50%, transparent 50%);
+  background-position: calc(100% - 13px) center, calc(100% - 8px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-family: 'Courier New', Courier, monospace;
   font-size: 15.6px;
@@ -125,12 +253,11 @@ select {
   line-height: normal;
   cursor: pointer;
   text-overflow: ellipsis;
-  transition: border-color 0.15s;
 }
 
 select:hover,
 select:focus {
-  border-color: rgba(232, 232, 232, 0.7);
+  border-color: var(--border-focus);
 }
 
 select option {
@@ -138,8 +265,10 @@ select option {
   color: var(--text-primary);
 }
 
-input::placeholder {
-  opacity: 0.35;
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 /* Remove number input arrows */
@@ -152,11 +281,40 @@ input[type="number"]::-webkit-inner-spin-button {
 /* Placeholder animation */
 .bg-placeholder {
   background-color: var(--placeholder-bg);
+  outline: 1px solid var(--border-subtle);
 }
 
 /* Borders */
 .border-current {
   border-color: currentColor;
+}
+
+/* Strict on-chain zone overrides: replace alpha opacity fades with solid zone tokens */
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-30,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-35,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-40,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-45,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-50,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-55,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-60,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-65 {
+  opacity: 1;
+  color: var(--text-muted);
+}
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-70,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-75,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-80,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-85,
+[data-zone]:not([data-zone="standard"]) :is(p, span, a, div, h1, h2, h3, h4, td, th, li, footer, label, button, summary, code, pre).opacity-90 {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+[data-zone]:not([data-zone="standard"]) .border-opacity-10,
+[data-zone]:not([data-zone="standard"]) .border-opacity-15,
+[data-zone]:not([data-zone="standard"]) .border-opacity-20,
+[data-zone]:not([data-zone="standard"]) .border-opacity-30 {
+  --tw-border-opacity: 1;
+  border-color: var(--border-subtle);
 }
 @font-face {
   font-family: 'MathcastlesRemix-Regular';

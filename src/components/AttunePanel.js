@@ -15,7 +15,7 @@ import { TOKEN_URI_V1_ADDRESS, TOKEN_URI_V2_ADDRESS } from '@/lib/addresses';
 const loadCommit = () => import('@/lib/commit');
 
 const ETHERSCAN_TX = (hash) => `https://etherscan.io/tx/${hash}`;
-const BOX = { border: '1px solid rgba(232,232,232,0.15)' };
+const BOX = { border: '1px solid var(--border-dim)' };
 const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 const VERSIONS = ['v2', 'v1'];
@@ -206,7 +206,7 @@ export default function AttunePanel() {
         const last = i === steps.length - 1;
         const mark = done || !last ? '✓' : stage === 'error' ? '✗' : '…';
         return (
-          <li key={label} className={mark === '✗' ? '' : 'opacity-80'} style={mark === '✗' ? { color: '#f87171' } : undefined}>
+          <li key={label} className={mark === '✗' ? '' : 'opacity-80'} style={mark === '✗' ? { color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' } : undefined}>
             [{mark}] {label}
           </li>
         );
@@ -240,7 +240,7 @@ export default function AttunePanel() {
           <button type="button" className="btn-primary btn-sm text-sm self-start" onClick={connectWallet}>
             [connect wallet]
           </button>
-          {walletError && <p style={{ color: '#f87171' }}>{walletError}</p>}
+          {walletError && <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{walletError}</p>}
         </div>
       ) : (
         <div className="flex flex-col gap-2 text-sm">
@@ -316,7 +316,7 @@ export default function AttunePanel() {
               value={value}
               onChange={(e) => setValue(e.target.value.trim())}
             />
-            {!isWhole(value) && <span style={{ color: '#fbbf24' }}>a whole number, like 42 or -1</span>}
+            {!isWhole(value) && <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>a whole number, like 42 or -1</span>}
           </label>
           <ul className="flex flex-col gap-1 mt-1">
             {PRESETS.map(([v, note]) => (
@@ -329,7 +329,7 @@ export default function AttunePanel() {
             ))}
           </ul>
           {value.startsWith('-') && (
-            <p className="opacity-75 leading-relaxed" style={{ color: '#fbbf24' }}>
+            <p className="opacity-75 leading-relaxed" style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>
               A negative number is the one kind the v1 and v2 scripts read differently: on a dreamed Flow
               parcel in the Alto, Holo or Radiant zones it keeps the glyphs flowing instead of stepping.
               Today both renderers pass 0, so nothing changes yet.
@@ -346,7 +346,7 @@ export default function AttunePanel() {
 
           {stage === 'error' && (
             <>
-              <p style={{ color: '#f87171' }} className="leading-relaxed">{message}</p>
+              <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }} className="leading-relaxed">{message}</p>
               <button type="button" className="btn-primary btn-sm text-xs self-start" onClick={runChecks}>
                 [run checks again]
               </button>

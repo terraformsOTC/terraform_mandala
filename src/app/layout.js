@@ -1,4 +1,11 @@
 import './globals.css';
+import {
+  DEFAULT_ZONE_THEME,
+  ZONE_THEME_INIT_SCRIPT,
+  buildZoneThemeCss,
+} from '@/lib/zoneThemes';
+
+const ZONE_THEME_CSS = buildZoneThemeCss();
 
 const SITE_URL = 'https://terraformmandala.xyz';
 const TITLE = 'Terraform Mandala';
@@ -80,16 +87,17 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0a0a0a',
-  colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" data-zone={DEFAULT_ZONE_THEME} suppressHydrationWarning>
       <head>
+        {/* Safe: generated strictly from contract-fetched src/data/zoneThemes.json */}
+        <style id="zone-theme-vars" dangerouslySetInnerHTML={{ __html: ZONE_THEME_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: ZONE_THEME_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           // Escape `<` so a future JSON_LD value containing "</script>" can't
