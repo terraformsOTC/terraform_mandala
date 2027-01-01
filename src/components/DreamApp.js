@@ -17,7 +17,7 @@ import { parseParcelId } from '@/lib/parcelId';
 const loadSeal = () => import('@/lib/seal');
 const DEFAULT_TOKEN = 1955;
 const SEAL_AFTER_MS = 300;   // after the last change to the drawing or the message
-const ERROR = { color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' };
+const ERROR_CLASS = 'status-bad inline-block';
 
 // One drawing, one parcel, one commit (2026-12-16). The drawing is made here from the options and
 // sliders, or comes in the link: finished (?d=, dreamLink.js) or in parts with a slider each (?parts=, dreamParts.js).
@@ -116,7 +116,7 @@ function Dream() {
                       onChange={(e) => setMessage(e.target.value)}
                     />
                   </label>
-                  {error && <p style={ERROR}>{error}</p>}
+                  {error && <p className={ERROR_CLASS}>{error}</p>}
                   <Sliders design={design} onChange={setDesign} />
                 </>
               )}

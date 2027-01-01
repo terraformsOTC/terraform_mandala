@@ -174,7 +174,7 @@ node decode.mjs 0x<commit transaction> --item tfs1:…`}</pre>
 
           <Step label="Step 2" title="Enter Daydream mode">
             <p>First, enter daydream mode for your parcel.</p>
-            <p className="opacity-100" style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>Warning: this is irreversible!</p>
+            <p className="opacity-100 status-bad inline-block">Warning: this is irreversible!</p>
             <p>
               Call the daydream write function on the Terraforms contract, passing your parcel ID. Contract:{' '}
               <code className="opacity-100 break-all">{TERRAFORMS}</code>

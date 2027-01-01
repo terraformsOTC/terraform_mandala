@@ -43,6 +43,10 @@ a {
 }
 
 a:hover {
+  opacity: 0.7;
+}
+[data-zone]:not([data-zone="standard"]) a:hover {
+  opacity: 1;
   color: var(--link-hover);
 }
 [data-zone="greysunn"] a:hover,
@@ -190,24 +194,74 @@ a:hover {
 /* Buttons */
 .btn-primary {
   background: transparent;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--text-primary);
   border-radius: 4px;
   color: var(--text-primary);
   cursor: pointer;
   font-family: 'Courier New', Courier, monospace;
+  transition: opacity 0.15s;
 }
 
 .btn-primary:hover {
+  opacity: 0.7;
+}
+
+.btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+[data-zone]:not([data-zone="standard"]) .btn-primary {
+  border-color: var(--border-strong);
+}
+
+[data-zone]:not([data-zone="standard"]) .btn-primary:hover {
+  opacity: 1;
   background-color: var(--btn-active-bg);
   color: var(--btn-active-fg);
   border-color: var(--btn-active-bg);
 }
 
-.btn-primary:disabled {
+[data-zone]:not([data-zone="standard"]) .btn-primary:disabled {
+  opacity: 1;
   color: var(--text-disabled);
   border-color: var(--border-subtle);
+  border-style: dashed;
   background: transparent;
-  cursor: not-allowed;
+}
+
+.btn-toggle-inactive {
+  opacity: 0.6;
+}
+[data-zone]:not([data-zone="standard"]) .btn-toggle-inactive {
+  opacity: 1;
+  color: var(--btn-inactive-text);
+  border-color: var(--btn-inactive-border);
+  border-style: dashed;
+}
+[data-zone]:not([data-zone="standard"]) .btn-toggle-inactive:hover {
+  border-style: solid;
+  border-color: var(--btn-active-bg);
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+}
+
+/* Status messages that stay legible & softly padded on inverted zones */
+.status-good {
+  color: var(--status-good);
+  background-color: var(--status-good-bg);
+}
+.status-warn {
+  color: var(--status-warn);
+  background-color: var(--status-warn-bg);
+}
+.status-bad {
+  color: var(--status-bad);
+  background-color: var(--status-bad-bg);
+}
+[data-zone]:not([data-zone="standard"]) :is(.status-good, .status-warn, .status-bad) {
+  padding: 1px 6px;
+  border-radius: 3px;
 }
 
 .btn-sm {
@@ -217,6 +271,7 @@ a:hover {
 }
 
 /* Inputs */
+input:not([type]),
 input[type="text"],
 input[type="number"],
 input[type="search"],
@@ -232,11 +287,17 @@ textarea {
   line-height: normal;
 }
 
+input:not([type]):focus,
 input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="search"]:focus,
 textarea:focus {
   border-color: var(--border-focus);
+}
+
+input[type="range"] {
+  accent-color: var(--text-primary);
+  background: transparent;
 }
 
 /* Dropdowns (the pattern menu), styled like the text inputs */
@@ -324,10 +385,23 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 [data-zone]:not([data-zone="standard"]) .border-opacity-10,
 [data-zone]:not([data-zone="standard"]) .border-opacity-15,
-[data-zone]:not([data-zone="standard"]) .border-opacity-20,
 [data-zone]:not([data-zone="standard"]) .border-opacity-30 {
   --tw-border-opacity: 1;
   border-color: var(--border-subtle);
+}
+[data-zone]:not([data-zone="standard"]) .border-opacity-20 {
+  --tw-border-opacity: 1;
+  border-color: var(--border-color);
+  border-style: dashed;
+}
+[data-zone]:not([data-zone="standard"]) .border-opacity-20:hover {
+  border-style: solid;
+  border-color: var(--border-focus);
+}
+[data-zone]:not([data-zone="standard"]) .border-opacity-80 {
+  --tw-border-opacity: 1;
+  border-color: var(--border-strong);
+  border-style: solid;
 }
 @font-face {
   font-family: 'MathcastlesRemix-Regular';

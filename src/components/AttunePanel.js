@@ -206,7 +206,7 @@ export default function AttunePanel() {
         const last = i === steps.length - 1;
         const mark = done || !last ? '✓' : stage === 'error' ? '✗' : '…';
         return (
-          <li key={label} className={mark === '✗' ? '' : 'opacity-80'} style={mark === '✗' ? { color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' } : undefined}>
+          <li key={label} className={mark === '✗' ? 'status-bad inline-block' : 'opacity-80'}>
             [{mark}] {label}
           </li>
         );
@@ -240,7 +240,7 @@ export default function AttunePanel() {
           <button type="button" className="btn-primary btn-sm text-sm self-start" onClick={connectWallet}>
             [connect wallet]
           </button>
-          {walletError && <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{walletError}</p>}
+          {walletError && <p className="status-bad inline-block">{walletError}</p>}
         </div>
       ) : (
         <div className="flex flex-col gap-2 text-sm">
@@ -296,8 +296,7 @@ export default function AttunePanel() {
               <button
                 key={v}
                 type="button"
-                className="btn-primary btn-sm text-xs"
-                style={{ opacity: version === v ? 1 : 0.6 }}
+                className={`btn-primary btn-sm text-xs${version === v ? '' : ' btn-toggle-inactive'}`}
                 aria-pressed={version === v}
                 disabled={busy}
                 onClick={() => setVersion(v)}
@@ -316,12 +315,12 @@ export default function AttunePanel() {
               value={value}
               onChange={(e) => setValue(e.target.value.trim())}
             />
-            {!isWhole(value) && <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>a whole number, like 42 or -1</span>}
+            {!isWhole(value) && <span className="status-warn">a whole number, like 42 or -1</span>}
           </label>
           <ul className="flex flex-col gap-1 mt-1">
             {PRESETS.map(([v, note]) => (
               <li key={v} className="flex items-baseline gap-2">
-                <button type="button" className="btn-primary btn-sm text-xs" style={{ opacity: value === v ? 1 : 0.6 }} onClick={() => setValue(v)}>
+                <button type="button" className={`btn-primary btn-sm text-xs${value === v ? '' : ' btn-toggle-inactive'}`} onClick={() => setValue(v)}>
                   {v}
                 </button>
                 <span className="opacity-60">{note}</span>
@@ -329,7 +328,7 @@ export default function AttunePanel() {
             ))}
           </ul>
           {value.startsWith('-') && (
-            <p className="opacity-75 leading-relaxed" style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}>
+            <p className="leading-relaxed status-warn">
               A negative number is the one kind the v1 and v2 scripts read differently: on a dreamed Flow
               parcel in the Alto, Holo or Radiant zones it keeps the glyphs flowing instead of stepping.
               Today both renderers pass 0, so nothing changes yet.
@@ -346,7 +345,7 @@ export default function AttunePanel() {
 
           {stage === 'error' && (
             <>
-              <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }} className="leading-relaxed">{message}</p>
+              <p className="leading-relaxed status-bad inline-block">{message}</p>
               <button type="button" className="btn-primary btn-sm text-xs self-start" onClick={runChecks}>
                 [run checks again]
               </button>

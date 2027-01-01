@@ -190,7 +190,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
       <button type="button" className="btn-primary btn-sm text-xs self-start" disabled={busy || !input.trim()} onClick={() => decode()}>
         {busy ? '[reading…]' : '[decode]'}
       </button>
-      {error && <p style={{ color: 'var(--status-bad)', backgroundColor: 'var(--status-bad-bg)' }}>{error}</p>}
+      {error && <p className="status-bad inline-block">{error}</p>}
 
       {found && !seal && <p className="opacity-80">No seal in this drawing.</p>}
       {seal && (
@@ -198,7 +198,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
           <span>
             This drawing is <strong>{KIND[seal.mode]}</strong>
             {seal.carrier === 'grain' ? `, hidden in its grain (a ${seal.size}-byte frame)` : `, ${LAYOUT[seal.layout]} layout`}{seal.compressed ? ', stored compressed' : ''}.
-            {!seal.fillerIntact && <span style={{ color: 'var(--status-warn)', backgroundColor: 'var(--status-warn-bg)' }}> (Its payload checks out, but cells outside it were changed.)</span>}
+            {!seal.fillerIntact && <span className="status-warn"> (Its payload checks out, but cells outside it were changed.)</span>}
           </span>
           {src?.kind === 'tx' && (
             <span className="opacity-75">
@@ -252,7 +252,7 @@ export default function SealDecoder({ tokenId = null, block = null }) {
             ? <pre className="whitespace-pre-wrap p-2" style={BOX}>{answer.open}</pre>
             : (
               <>
-                <p style={{ color: answer.ok ? 'var(--status-good)' : 'var(--status-bad)', backgroundColor: answer.ok ? 'var(--status-good-bg)' : 'var(--status-bad-bg)' }}>{answer.ok ? '✓ ' : '✗ '}{answer.message}</p>
+                <p className={`${answer.ok ? 'status-good' : 'status-bad'} inline-block`}>{answer.ok ? '✓ ' : '✗ '}{answer.message}</p>
                 {answer.item != null && <pre className="whitespace-pre-wrap p-2" style={BOX}>{answer.item}</pre>}
               </>
             ))}
